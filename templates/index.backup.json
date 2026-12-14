@@ -1,0 +1,68 @@
+{
+  "layout": "lumise",
+
+  "sections": {
+    "studio": {
+      "type": "lumise-home-studio",
+      "settings": {}
+    },
+    "brands": {
+      "type": "lumise-home-brands",
+      "settings": {}
+    },
+    "products": {
+      "type": "lumise-home-products",
+      "settings": {}
+    },
+    "how": {
+      "type": "lumise-home-how",
+      "settings": {}
+    },
+    "demos": {
+      "type": "lumise-home-demos",
+      "settings": {}
+    },
+    "options": {
+      "type": "lumise-home-options",
+      "settings": {}
+    },
+    "features": {
+      "type": "lumise-home-features",
+      "settings": {}
+    },
+    "ai_mockup": {
+      "type": "lumise-home-ai-mockup",
+      "settings": {}
+    },
+    "rotate": {
+      "type": "lumise-home-rotate",
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "lumise-home-testimonials",
+      "settings": {}
+    },
+    "faqs": {
+      "type": "lumise-home-faqs",
+      "settings": {}
+    },
+    "install": {
+      "type": "lumise-home-install",
+      "settings": {}
+    }
+  },
+  "order": [
+    "studio",
+    "brands",
+    "products",
+    "how",
+    "demos",
+    "options",
+    "features",
+    "ai_mockup",
+    "rotate",
+    "testimonials",
+    "faqs",
+    "install"
+  ]
+}
