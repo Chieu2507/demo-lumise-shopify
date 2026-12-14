@@ -64,24 +64,25 @@
 .lm-live-copy .lm-button { margin-block-start: auto; }
 .lm-live-art {
   display: grid;
-  place-items: center;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: var(--live-art-bg, #e6f0eb);
+  aspect-ratio: 1;
+  background: #f3f8f7;
 }
 .lm-live-art img {
-  width: 84%;
-  height: 84%;
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
   min-height: 0;
-  object-fit: contain;
-  filter: drop-shadow(0 8px 8px #17374224);
+  object-fit: cover;
 }
-.lm-live-art--photo { background: var(--lm-field); }
-.lm-live-art--photo img { width: 100%; height: 100%; filter: none; }
+.lm-live-art .lm-product-lifestyle { opacity: 0; }
+@media (hover: hover) {
+  .lm-live-card:hover .lm-product-lifestyle { opacity: 1; }
+}
 .lm-live-card:focus-within { border-color: var(--lm-accent); }
 @media (prefers-reduced-motion: no-preference) {
   .lm-live-card { transition: translate var(--lm-duration) var(--lm-ease), border-color var(--lm-duration) var(--lm-ease); }
-  .lm-live-art img { transition: scale var(--lm-duration) var(--lm-ease); }
+  .lm-live-art img { transition: opacity .3s ease, scale var(--lm-duration) var(--lm-ease); }
   @media (hover: hover) {
     .lm-live-card:hover { translate: 0 -2px; border-color: #a9c9bf; }
     .lm-live-card:hover .lm-live-art img { scale: 1.025; }
