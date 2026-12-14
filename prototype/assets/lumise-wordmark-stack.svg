@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 348" fill="none">
+  <!-- Clean geometric letterforms; curves and diagonals do not follow raster pixels. -->
+  <defs>
+    <linearGradient id="glass-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#d9fff6" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#d9fff6" stop-opacity=".035"/>
+    </linearGradient>
+    <linearGradient id="glass-edge" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#dcfff9" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#dcfff9" stop-opacity=".08"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#glass-fill)" stroke="url(#glass-edge)" stroke-width=".35" stroke-linejoin="round">
+    <path transform="translate(8 0)" d="M3 8H14V40H38L45 50H3Z"/>
+    <path transform="translate(-46 58)" d="M56 8H67V33C67 39 71 42 78 42S89 39 89 33V8H100V33C100 45 92 51 78 51S56 45 56 33Z"/>
+    <path transform="translate(-113.5 116)" d="M120 8L145 32L171 8V50H159V34L145 47L131 34V50H120Z"/>
+    <path transform="translate(-165 174)" d="M191 8H203V50H191Z"/>
+    <path transform="translate(-207 232)" d="M257 12L250 19C246 17 242 16 239 16C235 16 234 17 234 19C234 21 237 23 243 25C253 28 258 32 258 39C258 47 251 51 240 51C232 51 225 48 220 44L227 37C231 40 236 42 240 42C244 42 246 41 246 39C246 37 243 35 237 33C227 30 222 26 222 19C222 11 229 7 240 7C247 7 253 9 257 12Z"/>
+    <path transform="translate(-262.5 290)" d="M274 8H315L309 18H274Z M274 25H303V34H286V40H309L315 50H274Z"/>
+  </g>
+</svg>
