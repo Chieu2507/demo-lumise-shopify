@@ -1,68 +1,62 @@
 {
-  "layout": "lumise",
-
+  "layout": "lm-web",
   "sections": {
-    "studio": {
-      "type": "lumise-home-studio",
+    "slideshow": {
+      "type": "lm-web-slideshow",
       "settings": {}
     },
-    "brands": {
-      "type": "lumise-home-brands",
+    "customer_logos": {
+      "type": "lm-web-customer-logos",
       "settings": {}
     },
-    "products": {
-      "type": "lumise-home-products",
+    "categories": {
+      "type": "lm-web-categories",
       "settings": {}
     },
-    "how": {
-      "type": "lumise-home-how",
+    "how_it_works": {
+      "type": "lm-web-how-it-works",
       "settings": {}
     },
-    "demos": {
-      "type": "lumise-home-demos",
+    "featured_products": {
+      "type": "lm-web-featured-products",
       "settings": {}
     },
-    "options": {
-      "type": "lumise-home-options",
+    "holiday_designs": {
+      "type": "lm-web-holiday-designs",
       "settings": {}
     },
-    "features": {
-      "type": "lumise-home-features",
+    "custom_studio": {
+      "type": "lm-web-custom-studio",
       "settings": {}
     },
-    "ai_mockup": {
-      "type": "lumise-home-ai-mockup",
-      "settings": {}
-    },
-    "rotate": {
-      "type": "lumise-home-rotate",
+    "before_and_after": {
+      "type": "lm-web-before-and-after",
       "settings": {}
     },
     "testimonials": {
-      "type": "lumise-home-testimonials",
+      "type": "lm-web-testimonials",
+      "settings": {}
+    },
+    "install_lumise": {
+      "type": "lm-web-install-lumise",
       "settings": {}
     },
     "faqs": {
-      "type": "lumise-home-faqs",
-      "settings": {}
-    },
-    "install": {
-      "type": "lumise-home-install",
+      "type": "lm-web-faqs",
       "settings": {}
     }
   },
   "order": [
-    "studio",
-    "brands",
-    "products",
-    "how",
-    "demos",
-    "options",
-    "features",
-    "ai_mockup",
-    "rotate",
+    "slideshow",
+    "customer_logos",
+    "categories",
+    "how_it_works",
+    "featured_products",
+    "holiday_designs",
+    "custom_studio",
+    "before_and_after",
     "testimonials",
-    "faqs",
-    "install"
+    "install_lumise",
+    "faqs"
   ]
 }

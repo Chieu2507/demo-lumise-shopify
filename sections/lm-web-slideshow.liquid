@@ -1,0 +1,76 @@
+<section class="lm-shell lm-showcase-hero" data-showcase-hero aria-label="Lumise product demos">
+        <div class="lm-split-hero-content">
+          <div class="lm-split-hero-track" data-hero-copy-track>
+            <div class="lm-split-hero-copy lm-campaign-copy lm-christmas-campaign" data-hero-copy data-current>
+              <p class="lm-type-eyebrow lm-showcase-eyebrow">Christmas edit</p>
+              <h1>Christmas <span class="lm-title-outline">made personal.</span></h1>
+              <p class="lm-split-hero-summary">Put a familiar face on a festive mug or add a name to a gift they’ll unwrap on Christmas morning.</p>
+              <div class="lm-hero-actions">
+                <a class="lm-button lm-button--primary" href="#live-demos">Explore gifts <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#arrow-right"/></svg></a>
+                <a class="lm-button lm-button--secondary" href="#what-you-can-make">Free designs</a>
+              </div>
+            </div>
+            <div class="lm-split-hero-copy lm-campaign-copy lm-streetwear-copy" data-hero-copy inert>
+              <p class="lm-type-eyebrow lm-showcase-eyebrow">Custom apparel</p>
+              <h2>Your designs. <span class="lm-title-outline">In real life.</span></h2>
+              <p class="lm-split-hero-summary">See how a pet portrait looks on a loose-fitting tee and how varsity lettering stands out on a hoodie.</p>
+              <div class="lm-hero-actions">
+                <a class="lm-button lm-button--primary" href="#product-categories">Browse products <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#arrow-right"/></svg></a>
+                <a class="lm-button lm-button--secondary" href="#try-product-options">Try the editor</a>
+              </div>
+            </div>
+            <div class="lm-split-hero-copy lm-campaign-copy" data-hero-copy inert>
+              <p class="lm-type-eyebrow lm-showcase-eyebrow">Lumise Design Editor</p>
+              <h2>Your ideas. <span class="lm-title-outline">More control.</span></h2>
+              <p class="lm-split-hero-summary">Start with a template, add text or artwork, and arrange layers. Preview every change right on your product.</p>
+              <div class="lm-hero-actions">
+                <a class="lm-button lm-button--primary" href="#try-product-options">Try the editor <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#arrow-right"/></svg></a>
+                <a class="lm-button lm-button--secondary" href="#how-it-works">How it works</a>
+              </div>
+            </div>
+          </div>
+          <div class="lm-split-hero-controls" data-hero-controls hidden>
+            <div class="lm-split-hero-nav">
+              <button class="lm-button lm-button--secondary" type="button" data-hero-prev aria-label="Previous slide"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#arrow-left"/></svg></button>
+              <button class="lm-button lm-button--secondary" type="button" data-hero-next aria-label="Next slide"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#arrow-right"/></svg></button>
+            </div>
+            <button type="button" data-hero-toggle aria-label="Pause slideshow">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M4 2h3v12H4zm5 0h3v12H9z"/>
+                <path d="M4 2v12l10-6z"/>
+              </svg>
+            </button>
+            <div class="lm-split-hero-dots" role="group" aria-label="Choose a slide">
+              <button type="button" data-hero-dot="0" aria-pressed="true" aria-label="Show slide 1: Christmas edit"><span></span></button>
+              <button type="button" data-hero-dot="1" aria-pressed="false" aria-label="Show slide 2: Custom apparel in real life"><span></span></button>
+              <button type="button" data-hero-dot="2" aria-pressed="false" aria-label="Show slide 3: Lumise Design Editor"><span></span></button>
+            </div>
+          </div>
+          <p class="lm-visually-hidden" data-hero-status aria-live="polite"></p>
+        </div>
+        <div class="lm-split-hero-art">
+          <figure class="lm-split-hero-visual lm-campaign lm-collection-photo lm-christmas-campaign" data-hero-visual data-current>
+            <div class="lm-split-hero-products">
+              <img src="{{ 'lm-web-slideshow_1.webp' | asset_url }}" width="3840" height="1646" fetchpriority="high" decoding="async" alt="A model in a green hoodie printed with Milo the corgi beside a matching mug, a cream penguin T-shirt and a red gift box.">
+            </div>
+          </figure>
+          <figure class="lm-split-hero-visual lm-campaign lm-streetwear-photo" data-hero-visual inert>
+            <div class="lm-split-hero-products">
+              <img src="{{ 'lm-web-slideshow_2.webp' | asset_url }}" width="3840" height="1600" decoding="async" alt="Two models wearing a black tee printed with Milo’s portrait and a teal hoodie personalized with Maya and 07.">
+            </div>
+          </figure>
+          <figure class="lm-split-hero-visual lm-campaign lm-collection-photo lm-editor-campaign" data-hero-visual inert>
+            <div class="lm-split-hero-products">
+              <img src="{{ 'lm-web-lumise-design-desk.webp' | asset_url }}" width="1939" height="811" decoding="async" alt="">
+              <img class="lm-editor-screen" src="{{ 'lm-web-lumise-slideshow-neo-templates.webp' | asset_url }}" width="1080" height="708" decoding="async" alt="Lumise Design Editor with a template selected and its artwork positioned on a yellow T-shirt.">
+            </div>
+          </figure>
+        </div>
+      </section>
+{% schema %}
+{
+  "name": "Slideshow",
+  "class": "lm-web-section",
+  "settings": []
+}
+{% endschema %}

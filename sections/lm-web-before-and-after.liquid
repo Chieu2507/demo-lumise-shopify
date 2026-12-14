@@ -1,0 +1,41 @@
+<section class="lm-compare" id="before-after" aria-labelledby="LumiseCompareTitle" data-lm-compare>
+        <div class="lm-category-panel">
+          <div class="lm-shell lm-compare-inner">
+            <header class="lm-compare-heading">
+              <p class="lm-type-eyebrow lm-showcase-eyebrow">Before &amp; after</p>
+              <h2 class="lm-section-title" id="LumiseCompareTitle">See your print<br><span class="lm-title-outline">come to life.</span></h2>
+              <p class="lm-type-p">Drag to see how your design follows the folds and texture of the fabric.</p>
+              <a class="lm-button lm-button--primary" href="https://demo.lumise.com/woocommerce/product/tshirt/">Try Lumise <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#arrow-right"/></svg></a>
+            </header>
+            <div class="lm-compare-stage">
+              <img class="lm-compare-base" src="{{ 'lm-web-lumise-compare-ivory.webp' | asset_url }}" alt="Ivory cotton T-shirt against a seafoam wall" width="1448" height="1086" loading="lazy">
+              <svg class="lm-compare-print" viewBox="0 0 1448 1086" role="img" aria-label="Mia’s Tennis Club artwork following the fabric folds">
+                <defs>
+                  <filter id="LumiseFabric" x="0" y="0" width="1448" height="1086" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                    <feImage href="{{ 'lm-web-lumise-compare-ivory.webp' | asset_url }}" x="0" y="0" width="1448" height="1086"/>
+                    <feGaussianBlur stdDeviation="16"/>
+                    <feColorMatrix values="0 .85 0 0 -.16  0 1.35 0 0 -.54  0 0 0 0 0  0 0 0 0 1" result="creases"/>
+                    <feDisplacementMap in="SourceGraphic" in2="creases" scale="34" xChannelSelector="R" yChannelSelector="G"/>
+                  </filter>
+                </defs>
+                <image href="{{ 'lm-web-lumise-compare-tennis.webp' | asset_url }}" x="445" y="208" width="548" height="558" filter="url(#LumiseFabric)"/>
+              </svg>
+              <div class="lm-compare-flat" aria-hidden="true">
+                <img width="1448" height="1086" class="lm-compare-base" src="{{ 'lm-web-lumise-compare-ivory.webp' | asset_url }}" alt="" loading="lazy">
+                <img width="900" height="900" class="lm-compare-art" src="{{ 'lm-web-lumise-compare-tennis.webp' | asset_url }}" alt="" loading="lazy">
+              </div>
+              <button type="button" class="lm-compare-label lm-compare-label--flat" data-cut="100" hidden>Before</button>
+              <button type="button" class="lm-compare-label lm-compare-label--printed" data-cut="0" hidden>After</button>
+              <div class="lm-compare-divider" aria-hidden="true"><span><svg width="14" height="16" viewBox="0 0 14 16" stroke="currentColor" stroke-width="1.6"><path d="M2 0v16M7 0v16M12 0v16"/></svg></span></div>
+              <input class="lm-compare-range" type="range" min="0" max="100" value="50" aria-label="Compare the print before and after it follows the fabric folds" aria-valuetext="50% before, 50% after" hidden>
+            </div>
+          </div>
+        </div>
+      </section>
+{% schema %}
+{
+  "name": "Before and after",
+  "class": "lm-web-section",
+  "settings": []
+}
+{% endschema %}
