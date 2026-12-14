@@ -1,0 +1,164 @@
+{% liquid
+  assign scheme = section.settings.lm_palette | default: settings.color_schemes['scheme-lumise-cloud']
+  assign install_url = section.settings.install_url | default: 'https://apps.shopify.com/lumise-personalizer'
+  assign install_label = section.settings.install_label | default: 'Install on Shopify'
+%}
+{% capture demo_menu %}
+  <details class="lm-demo-menu" data-lumise-demos>
+    <summary class="lm-demo-toggle">
+      Live Demos
+      <svg class="lm-demo-chevron" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="m4.5 6.5 3.5 3.5 3.5-3.5" />
+      </svg>
+    </summary>
+    <div class="lm-demo-flyout">
+      <div class="lm-demo-panel">
+        <ul class="lm-demo-grid" aria-label="Product demos">
+          <li>
+            <a class="lm-demo-item" href="{{ section.settings.demo_full_design_studio | default: '#demo-full-design-studio' | escape }}">
+              <span class="lm-demo-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-accordion icon-box" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.695.679a1 1 0 0 1 .674.003l7.846 2.859a1 1 0 0 1 .658.94v9.948a1 1 0 0 1-.553.894l-7.847 3.924a1 1 0 0 1-.882.006l-8.137-3.929a1 1 0 0 1-.565-.9v-9.94a1 1 0 0 1 .668-.943zM6.08 3.01 2.535 4.257l7.614 3.378 3.42-1.517zm.706-.248L14.2 5.838l3.337-1.48-7.51-2.736zM1.89 14.424v-9.36l7.76 3.444v9.662zm15.984.005-7.224 3.612V8.508l7.224-3.205z"/></svg></span>
+              <span class="lm-demo-copy">
+                <span class="lm-demo-title">Personalized T-Shirt</span>
+                <span class="lm-demo-description">Add text or artwork to a classic crewneck.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="lm-demo-item" href="{{ section.settings.demo_guided_personalization | default: '#demo-guided-personalization' | escape }}">
+              <span class="lm-demo-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="icon icon-accordion icon-clipboard" viewBox="0 0 20 20"><path d="M6.311 9.136a.25.25 0 0 1 .25-.25h7.185a.25.25 0 0 1 0 .5H6.561a.25.25 0 0 1-.25-.25M6.311 14.054a.25.25 0 0 1 .25-.25h6.878a.25.25 0 0 1 0 .5H6.561a.25.25 0 0 1-.25-.25M6.926 11.595a.25.25 0 0 1 .25-.25h5.648a.25.25 0 1 1 0 .5H7.176a.25.25 0 0 1-.25-.25M5.196 1.778a1.5 1.5 0 0 1 1.5-1.5h6.608a1.5 1.5 0 0 1 1.5 1.5v1.69a1.5 1.5 0 0 1-1.5 1.5H6.696a1.5 1.5 0 0 1-1.5-1.5zm1.5-.5a.5.5 0 0 0-.5.5v1.69a.5.5 0 0 0 .5.5h6.608a.5.5 0 0 0 .5-.5v-1.69a.5.5 0 0 0-.5-.5z"/><path d="M3.737 2.508v16.215h12.526V2.508h-1.765v-1h1.765a1 1 0 0 1 1 1v16.215a1 1 0 0 1-1 1H3.737a1 1 0 0 1-1-1V2.508a1 1 0 0 1 1-1H5.76v1z"/></svg></span>
+              <span class="lm-demo-copy">
+                <span class="lm-demo-title">Custom Greeting Card</span>
+                <span class="lm-demo-description">Make a greeting card with your own message.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="lm-demo-item" href="{{ section.settings.demo_front_back_printing | default: '#demo-front-back-printing' | escape }}">
+              <span class="lm-demo-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-cart" viewBox="0 0 40 40"><path fill="currentColor" fill-rule="evenodd" d="M20.5 6.5a4.75 4.75 0 0 0-4.75 4.75v.56h-3.16l-.77 11.6a5 5 0 0 0 4.99 5.34h7.38a5 5 0 0 0 4.99-5.33l-.77-11.6h-3.16v-.57A4.75 4.75 0 0 0 20.5 6.5m3.75 5.31v-.56a3.75 3.75 0 1 0-7.5 0v.56zm-7.5 1h7.5v.56a3.75 3.75 0 1 1-7.5 0zm-1 0v.56a4.75 4.75 0 1 0 9.5 0v-.56h2.22l.71 10.67a4 4 0 0 1-3.99 4.27h-7.38a4 4 0 0 1-4-4.27l.72-10.67z"/></svg></span>
+              <span class="lm-demo-copy">
+                <span class="lm-demo-title">Custom Tote Bag</span>
+                <span class="lm-demo-description">Explore a personalized canvas tote.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="lm-demo-item" href="{{ section.settings.demo_personalize_with_masking_image | default: '#demo-ai-color-mask' | escape }}">
+              <span class="lm-demo-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-accordion icon-shirt" viewBox="0 0 20 20"><path d="M5.82 2.096a.5.5 0 0 0-.376.158l-4.233 4.4a.6.6 0 0 0-.157.397c0 .156.054.29.152.39l2.124 2.21a.54.54 0 0 0 .381.163q.22.002.376-.158l.004-.004.611-.622a.51.51 0 0 1 .583-.11.55.55 0 0 1 .313.522l-.284 7.911a.54.54 0 0 0 .527.54h.347l7.992.01a.54.54 0 0 0 .527-.538l-.305-7.922a.55.55 0 0 1 .313-.523.51.51 0 0 1 .583.11l.608.619c.115.113.25.165.383.165q.22.002.376-.158l2.124-2.208a.6.6 0 0 0 .157-.397.55.55 0 0 0-.152-.39L14.562 2.26a.55.55 0 0 0-.382-.164h-1.539c-.107 0-.315.098-.45.246l-.01.01a3 3 0 0 1-2.186.94c-.833 0-1.61-.338-2.243-1.01l-.006-.006a.53.53 0 0 0-.387-.18zm-1.122-.618A1.54 1.54 0 0 1 5.82 1h1.54c.447 0 .855.2 1.148.518.441.467.95.677 1.487.677.545 0 1.052-.216 1.436-.614.266-.288.73-.581 1.21-.581h1.54c.43 0 .82.183 1.11.468l.01.01 4.239 4.407c.303.315.46.73.46 1.166 0 .448-.176.854-.45 1.155l-.01.011-2.13 2.214a1.546 1.546 0 0 1-1.905.264l.256 6.639v.022c0 .905-.71 1.644-1.58 1.644l-7.993-.011h-.347c-.871 0-1.582-.739-1.582-1.644v-.02l.239-6.627a1.54 1.54 0 0 1-.787.212c-.414 0-.806-.167-1.111-.469l-.01-.01L.46 8.218A1.67 1.67 0 0 1 0 7.051c0-.448.176-.854.45-1.155l.01-.01z"/></svg></span>
+              <span class="lm-demo-copy">
+                <span class="lm-demo-title">Personalized Cap</span>
+                <span class="lm-demo-description">Add your own design to a cap.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="lm-demo-item" href="{{ section.settings.demo_personalization_pricing | default: '#demo-personalization-pricing' | escape }}">
+              <span class="lm-demo-icon" aria-hidden="true"><svg
+            class="icon icon-clipboard"
+            width="11"
+            height="13"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 11 13"
+          >
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M2 1a1 1 0 011-1h7a1 1 0 011 1v9a1 1 0 01-1 1V1H2zM1 2a1 1 0 00-1 1v9a1 1 0 001 1h7a1 1 0 001-1V3a1 1 0 00-1-1H1zm0 10V3h7v9H1z" fill="currentColor"/>
+          </svg></span>
+              <span class="lm-demo-copy">
+                <span class="lm-demo-title">Custom Ceramic Mug</span>
+                <span class="lm-demo-description">Create a design for a ceramic mug.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="lm-demo-item" href="{{ section.settings.demo_print_ready_files | default: '#demo-print-ready-files' | escape }}">
+              <span class="lm-demo-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-filter" viewBox="0 0 20 20"><path fill="currentColor" fill-rule="evenodd" d="M4.833 6.5a1.667 1.667 0 1 1 3.334 0 1.667 1.667 0 0 1-3.334 0M4.05 7H2.5a.5.5 0 0 1 0-1h1.55a2.5 2.5 0 0 1 4.9 0h8.55a.5.5 0 0 1 0 1H8.95a2.5 2.5 0 0 1-4.9 0m11.117 6.5a1.667 1.667 0 1 0-3.334 0 1.667 1.667 0 0 0 3.334 0M13.5 11a2.5 2.5 0 0 1 2.45 2h1.55a.5.5 0 0 1 0 1h-1.55a2.5 2.5 0 0 1-4.9 0H2.5a.5.5 0 0 1 0-1h8.55a2.5 2.5 0 0 1 2.45-2"/></svg></span>
+              <span class="lm-demo-copy">
+                <span class="lm-demo-title">Personalized Phone Case</span>
+                <span class="lm-demo-description">Design a case with your own artwork.</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </details>
+{% endcapture %}
+{% capture navigation_links %}
+  {{ demo_menu }}
+  {% if section.settings.menu.links != blank %}
+    {% for link in section.settings.menu.links %}
+      <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+    {% endfor %}
+  {% else %}
+    <a href="https://lumise.com/docs/product-personalizer/">Docs</a>
+    <a href="https://lumise.com/changelog/product-personalizer/#shopify">Changelog</a>
+    <a href="https://lumise.com/pricing/">Pricing</a>
+  {% endif %}
+{% endcapture %}
+
+{% capture install_arrow %}
+  <svg class="lm-header-install-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="m4 12 8-8M7 4h5v5" />
+  </svg>
+{% endcapture %}
+
+<header class="lm-header lm-scheme lm-scheme--{{ scheme.id | default: 'scheme-lumise-cloud' }}" lang="en">
+  <div class="lm-shell lm-header-row">
+    <div class="lm-header-start">
+      <span class="lm-header-join" aria-hidden="true"></span>
+      <details class="lm-mobile-menu" data-lumise-menu>
+        <summary class="lm-header-pill" aria-label="Menu">
+          <svg class="lm-menu-symbol" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <line class="lm-menu-line-top" x1="3" y1="10" x2="17" y2="10" />
+            <line class="lm-menu-line-middle" x1="3" y1="10" x2="17" y2="10" />
+            <line class="lm-menu-line-bottom" x1="3" y1="10" x2="17" y2="10" />
+          </svg>
+        </summary>
+        <nav class="lm-mobile-links" aria-label="Mobile navigation">
+          {{ navigation_links }}
+        </nav>
+      </details>
+      <a class="lm-chrome-logo lm-header-brand lm-header-pill" href="#top" aria-label="Lumise home">
+        {% render 'lumise-brand-logo', scheme: scheme, legacy_logo: section.settings.logo, image_sizes: '(max-width: 380px) 88px, (max-width: 520px) 104px, 132px' %}
+      </a>
+    </div>
+
+    <nav class="lm-header-nav lm-header-pill" aria-label="Main navigation">
+      {{ navigation_links }}
+    </nav>
+
+    <a class="lm-button lm-header-install" href="{{ install_url }}">
+      <span class="lm-header-install-label">{{ install_label | escape }}</span>
+      <span class="lm-header-install-icon">{{ install_arrow }}</span>
+    </a>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Lumise · Header",
+  "class": "lm-header-section",
+  "limit": 1,
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "color_scheme", "id": "lm_palette", "label": "Color scheme", "default": "scheme-lumise-cloud" },
+    { "type": "image_picker", "id": "logo", "label": "Custom logo for dark backgrounds" },
+    { "type": "link_list", "id": "menu", "label": "Main menu" },
+    { "type": "text", "id": "install_label", "label": "Install button label", "default": "Install on Shopify" },
+    { "type": "url", "id": "install_url", "label": "Install button link" },
+    { "type": "header", "content": "Live Demos links" },
+    { "type": "url", "id": "demo_full_design_studio", "label": "Full Design Studio" },
+    { "type": "url", "id": "demo_on_page_widget", "label": "On-Page Widget (legacy)" },
+    { "type": "url", "id": "demo_bulk_add_to_cart", "label": "Bulk Add to Cart (legacy)" },
+    { "type": "url", "id": "demo_personalize_with_masking_image", "label": "Personalize With Masking Image" },
+    { "type": "url", "id": "demo_multiple_printable_area", "label": "Multiple Printable Area (legacy)" },
+    { "type": "url", "id": "demo_custom_options", "label": "Custom Options (legacy)" },
+    { "type": "url", "id": "demo_guided_personalization", "label": "Guided Personalization" },
+    { "type": "url", "id": "demo_front_back_printing", "label": "Front & Back Printing" },
+    { "type": "url", "id": "demo_personalization_pricing", "label": "Personalization Pricing" },
+    { "type": "url", "id": "demo_print_ready_files", "label": "Print-Ready Files" }
+  ],
+  "presets": [{ "name": "Lumise · Header" }]
+}
+{% endschema %}

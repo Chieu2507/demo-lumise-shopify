@@ -1,0 +1,55 @@
+<section class="lm-services" id="dich-vu" aria-labelledby="LumiseServices-{{ section.id }}">
+  <div class="lm-shell lm-service-shell lm-scheme lm-scheme--{{ section.settings.lm_palette.id | default: 'scheme-lumise-mint' }}">
+    <div class="lm-split lm-services-content">
+      <div class="lm-photo lm-process-photo">
+        {% if section.settings.image != blank %}
+          {{ section.settings.image | image_url: width: 1200 | image_tag: widths: '480, 720, 960, 1200', sizes: '(min-width: 760px) 48vw, 95vw', loading: 'lazy' }}
+        {% else %}
+          <img src="{{ 'lumise-print-studio.webp' | asset_url }}" width="1080" height="720" loading="lazy" alt="Bản phác và mẫu in cobalt trên bàn làm việc">
+        {% endif %}
+      </div>
+      <div>
+        <h2 class="lm-type-h2" id="LumiseServices-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+        <p class="lm-type-p">{{ section.settings.description | escape }}</p>
+        <ul class="lm-services-list">
+          {% for block in section.blocks %}
+            <li {{ block.shopify_attributes }}>
+              <h3 class="lm-type-h6">{{ block.settings.title | escape }}</h3>
+              <p>{{ block.settings.description | escape }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+        {% assign services_url = section.settings.services_url | default: 'https://lumise.com/lumise-custom-services/' %}
+        <a class="lm-button lm-button--primary lm-button-light" href="{{ services_url }}">{{ section.settings.action | escape }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lumise · Dịch vụ",
+  "limit": 1,
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    {"type": "color_scheme", "id": "lm_palette", "label": "Bảng màu khung dịch vụ", "default": "scheme-lumise-mint"},
+    { "type": "text", "id": "heading", "label": "Tiêu đề", "default": "Đưa Lumise vào cửa hàng của bạn." },
+    { "type": "textarea", "id": "description", "label": "Giới thiệu", "default": "Làm việc với đội ngũ Lumise để thiết lập cách khách cá nhân hóa và cách bạn đưa thiết kế vào sản xuất." },
+    { "type": "image_picker", "id": "image", "label": "Ảnh dịch vụ" },
+    { "type": "text", "id": "action", "label": "Nhãn liên kết", "default": "Xem dịch vụ Lumise" },
+    { "type": "url", "id": "services_url", "label": "Đường dẫn dịch vụ" }
+  ],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Dịch vụ",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Tên dịch vụ", "default": "Thiết lập cửa hàng" },
+        { "type": "textarea", "id": "description", "label": "Mô tả" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Lumise · Dịch vụ", "blocks": [{ "type": "service" }] }]
+}
+{% endschema %}

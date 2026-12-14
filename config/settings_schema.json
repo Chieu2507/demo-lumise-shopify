@@ -81,6 +81,31 @@
             "id": "shadow",
             "label": "t:settings_schema.colors.settings.shadow.label",
             "default": "#121212"
+          },
+          {
+            "type": "color",
+            "id": "lm_muted",
+            "label": "Lumise · Chữ phụ"
+          },
+          {
+            "type": "color",
+            "id": "lm_border",
+            "label": "Lumise · Viền điều khiển"
+          },
+          {
+            "type": "color",
+            "id": "lm_field",
+            "label": "Lumise · Nền trường nhập"
+          },
+          {
+            "type": "color",
+            "id": "lm_button_end",
+            "label": "Lumise · Màu cuối nút chính"
+          },
+          {
+            "type": "color",
+            "id": "lm_error",
+            "label": "Lumise · Màu báo lỗi"
           }
         ],
         "role": {
@@ -1449,6 +1474,321 @@
         "id": "cart_color_scheme",
         "label": "t:sections.all.colors.label",
         "default": "scheme-1"
+      }
+    ]
+  },
+  {
+    "name": "Lumise · Chữ Desktop",
+    "settings": [
+      {
+        "type": "range",
+        "id": "lm_h1_desktop",
+        "label": "H1",
+        "min": 12,
+        "max": 96,
+        "step": 1,
+        "default": 80,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_h2_desktop",
+        "label": "H2",
+        "min": 12,
+        "max": 96,
+        "step": 1,
+        "default": 64,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_h3_desktop",
+        "label": "H3",
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "default": 38,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_h4_desktop",
+        "label": "H4",
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "default": 28,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_h5_desktop",
+        "label": "H5",
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "default": 20,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_h6_desktop",
+        "label": "H6",
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "default": 16,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_p_desktop",
+        "label": "Paragraph",
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "default": 18,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_eyebrow_desktop",
+        "label": "Eyebrow",
+        "min": 10,
+        "max": 48,
+        "step": 1,
+        "default": 12,
+        "unit": "px"
+      }
+    ]
+  },
+  {
+    "name": "Lumise · Chữ Tablet",
+    "settings": [
+      {
+        "type": "range",
+        "id": "lm_h1_tablet",
+        "label": "H1",
+        "min": 12,
+        "max": 96,
+        "step": 1,
+        "default": 56,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_h2_tablet",
+        "label": "H2",
+        "min": 12,
+        "max": 96,
+        "step": 1,
+        "default": 46,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_h3_tablet",
+        "label": "H3",
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "default": 32,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_h4_tablet",
+        "label": "H4",
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "default": 24,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_h5_tablet",
+        "label": "H5",
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "default": 19,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_h6_tablet",
+        "label": "H6",
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "default": 16,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_p_tablet",
+        "label": "Paragraph",
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "default": 17,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_eyebrow_tablet",
+        "label": "Eyebrow",
+        "min": 10,
+        "max": 48,
+        "step": 1,
+        "default": 12,
+        "unit": "px"
+      }
+    ]
+  },
+  {
+    "name": "Lumise · Chữ Mobile",
+    "settings": [
+      {
+        "type": "range",
+        "id": "lm_h1_mobile",
+        "label": "H1",
+        "min": 12,
+        "max": 96,
+        "step": 1,
+        "default": 38,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_h2_mobile",
+        "label": "H2",
+        "min": 12,
+        "max": 96,
+        "step": 1,
+        "default": 34,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_h3_mobile",
+        "label": "H3",
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "default": 26,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_h4_mobile",
+        "label": "H4",
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "default": 22,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_h5_mobile",
+        "label": "H5",
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "default": 18,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_h6_mobile",
+        "label": "H6",
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "default": 15,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_p_mobile",
+        "label": "Paragraph",
+        "min": 12,
+        "max": 48,
+        "step": 1,
+        "default": 16,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_eyebrow_mobile",
+        "label": "Eyebrow",
+        "min": 10,
+        "max": 48,
+        "step": 1,
+        "default": 11,
+        "unit": "px"
+      }
+    ]
+  },
+  {
+    "name": "Lumise · Nhận diện",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "lm_logo_light",
+        "label": "Logo trên nền sáng"
+      },
+      {
+        "type": "image_picker",
+        "id": "lm_logo_dark",
+        "label": "Logo trên nền tối"
+      }
+    ]
+  },
+  {
+    "name": "Lumise · Giao diện",
+    "settings": [
+      {
+        "type": "range",
+        "id": "lm_radius",
+        "label": "Bo góc cơ sở",
+        "min": 0,
+        "max": 32,
+        "step": 1,
+        "default": 16,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_width",
+        "label": "Chiều rộng khung (gồm lề ngang)",
+        "min": 960,
+        "max": 1728,
+        "step": 8,
+        "default": 1560,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "lm_motion",
+        "label": "Thời lượng hiệu ứng nút",
+        "min": 100,
+        "max": 400,
+        "step": 10,
+        "default": 200,
+        "unit": "ms"
+      },
+      {
+        "type": "range",
+        "id": "lm_lift",
+        "label": "Độ nâng khi hover",
+        "min": 0,
+        "max": 6,
+        "step": 1,
+        "default": 3,
+        "unit": "px"
       }
     ]
   }

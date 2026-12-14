@@ -1,0 +1,139 @@
+<section class="lm-shell lm-options" id="try-product-options" aria-labelledby="LumiseOptionsTitle">
+  <header class="lm-category-heading lm-options-heading">
+    <p class="lm-type-eyebrow lm-section-eyebrow">Live Preview</p>
+    <h2 class="lm-type-h2" id="LumiseOptionsTitle">Make it yours. <span class="lm-title-line">Preview it instantly.</span></h2>
+    <p class="lm-type-p">Pick a product, add text or upload artwork, and see the changes as you make them.</p>
+  </header>
+  <div class="lm-options-panel">
+    <div class="lm-options-tabs" role="tablist" aria-label="Products to personalize">
+      <span class="lm-options-tab-highlight" aria-hidden="true"></span>
+      <button class="lm-options-tab" id="LumiseOptionTee" type="button" role="tab" data-product="tee" data-mockup-url="{{ 'lumise-studio-tee.webp' | asset_url }}" aria-selected="true" aria-controls="LumiseOptionsEditor">T-shirt</button>
+      <button class="lm-options-tab" id="LumiseOptionBag" type="button" role="tab" data-product="bag" data-mockup-url="{{ 'lumise-studio-tote.webp' | asset_url }}" aria-selected="false" aria-controls="LumiseOptionsEditor" tabindex="-1">Bags</button>
+      <button class="lm-options-tab" id="LumiseOptionMug" type="button" role="tab" data-product="mug" data-mockup-url="{{ 'lumise-mug.webp' | asset_url }}" aria-selected="false" aria-controls="LumiseOptionsEditor" tabindex="-1">Mugs</button>
+      <button class="lm-options-tab" id="LumiseOptionPhone" type="button" role="tab" data-product="phone" data-mockup-url="{{ 'lumise-studio-phone.webp' | asset_url }}" aria-selected="false" aria-controls="LumiseOptionsEditor" tabindex="-1">Phone case</button>
+      <button class="lm-options-tab" id="LumiseOptionCard" type="button" role="tab" data-product="card" data-mockup-url="{{ 'lumise-studio-card.webp' | asset_url }}" aria-selected="false" aria-controls="LumiseOptionsEditor" tabindex="-1">Card &amp; prints</button>
+    </div>
+    <div class="lm-options-editor" id="LumiseOptionsEditor" role="tabpanel" aria-labelledby="LumiseOptionTee" tabindex="0">
+      <div class="lm-options-stage">
+        <div class="lm-options-product" data-product="tee">
+          <img class="lm-options-mockup" src="{{ 'lumise-studio-tee.webp' | asset_url }}" width="800" height="800" alt="T-shirt mockup" loading="lazy" decoding="async">
+          <div class="lm-options-print">
+            <svg viewBox="0 0 96 57" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="69" cy="13" r="8"/><path d="m5 48 26-31 14 17L59 22l28 26M19 36l12-4 10 8m9-2 9-4 12 7M4 53h88"/>
+            </svg>
+            <img data-options-art width="800" height="800" alt="Uploaded design" hidden>
+            <p data-options-text>Outside is calling</p>
+          </div>
+        </div>
+      </div>
+      <form class="lm-options-controls" id="LumiseOptionsForm">
+        <h3 class="lm-type-h4" id="LumiseOptionsProductTitle">Customize your T-shirt</h3>
+        <fieldset class="lm-options-fieldset">
+          <legend class="lm-field-label">Print size</legend>
+          <div class="lm-options-choices">
+            <label class="lm-options-choice"><input type="radio" name="printSize" value="small" aria-label="Small">S</label>
+            <label class="lm-options-choice"><input type="radio" name="printSize" value="medium" aria-label="Medium" checked>M</label>
+            <label class="lm-options-choice"><input type="radio" name="printSize" value="large" aria-label="Large">L</label>
+          </div>
+        </fieldset>
+        <div class="lm-options-field-group">
+          <div>
+            <label class="lm-field-label" for="LumiseOptionsText">Custom text</label>
+            <input class="lm-control" id="LumiseOptionsText" name="customText" type="text" value="Outside is calling" maxlength="42">
+          </div>
+          <div>
+            <label class="lm-field-label" for="LumiseOptionsImage">Design image</label>
+            <input class="lm-control lm-options-upload" id="LumiseOptionsImage" name="artwork" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="LumiseOptionsUploadStatus">
+            <p class="lm-field-note lm-options-status" id="LumiseOptionsUploadStatus" role="status"></p>
+            <button class="lm-options-remove" type="button" data-options-remove hidden>Remove image</button>
+          </div>
+        </div>
+        <div class="lm-options-field-group">
+          <div>
+            <label class="lm-field-label" for="LumiseOptionsFont">Font family</label>
+            <select class="lm-control" id="LumiseOptionsFont" name="font">
+              <option value="sans">Modern</option>
+              <option value="serif">Classic</option>
+              <option value="mono">Monospace</option>
+            </select>
+          </div>
+          <div class="lm-options-font-size">
+            <label class="lm-field-label" for="LumiseOptionsFontSize">Font size</label>
+            <div class="lm-options-range">
+              <input type="range" id="LumiseOptionsFontSize" name="fontSize" min="14" max="44" value="30">
+              <output for="LumiseOptionsFontSize">30</output>
+            </div>
+          </div>
+        </div>
+        <div class="lm-options-color-row">
+          <fieldset class="lm-options-fieldset">
+            <legend class="lm-field-label">Product color</legend>
+            <div class="lm-options-swatches">
+              <label class="lm-options-swatch" title="Original">
+                <input type="radio" name="productColor" value="original" aria-label="Original" checked>
+                <span style="--swatch: #eee9df" aria-hidden="true"></span>
+              </label>
+              <label class="lm-options-swatch" title="Sage">
+                <input type="radio" name="productColor" value="sage" aria-label="Sage">
+                <span style="--swatch: #a6b59f" aria-hidden="true"></span>
+              </label>
+              <label class="lm-options-swatch" title="Slate blue">
+                <input type="radio" name="productColor" value="blue" aria-label="Slate blue">
+                <span style="--swatch: #9eafc3" aria-hidden="true"></span>
+              </label>
+              <label class="lm-options-swatch" title="Dusty rose">
+                <input type="radio" name="productColor" value="rose" aria-label="Dusty rose">
+                <span style="--swatch: #cdb2ba" aria-hidden="true"></span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="lm-options-fieldset">
+            <legend class="lm-field-label">Text color</legend>
+            <div class="lm-options-swatches">
+              <label class="lm-options-swatch" title="Deep green">
+                <input type="radio" name="textColor" value="#193831" aria-label="Deep green" checked>
+                <span style="--swatch: #193831" aria-hidden="true"></span>
+              </label>
+              <label class="lm-options-swatch" title="Ink">
+                <input type="radio" name="textColor" value="#152b38" aria-label="Ink">
+                <span style="--swatch: #152b38" aria-hidden="true"></span>
+              </label>
+              <label class="lm-options-swatch" title="Berry">
+                <input type="radio" name="textColor" value="#8b373d" aria-label="Berry">
+                <span style="--swatch: #8b373d" aria-hidden="true"></span>
+              </label>
+              <label class="lm-options-swatch" title="Cobalt">
+                <input type="radio" name="textColor" value="#193f79" aria-label="Cobalt">
+                <span style="--swatch: #193f79" aria-hidden="true"></span>
+              </label>
+              <label class="lm-options-swatch" title="Ivory">
+                <input type="radio" name="textColor" value="#fffdf7" aria-label="Ivory">
+                <span style="--swatch: #fffdf7" aria-hidden="true"></span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="lm-options-actions">
+          <a class="lm-button lm-button--primary lm-options-install" href="https://apps.shopify.com/lumise-personalizer">Install Lumise <span aria-hidden="true">↗</span></a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lumise · Product options",
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Lumise · Product options"
+    }
+  ]
+}
+{% endschema %}

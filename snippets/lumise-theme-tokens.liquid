@@ -1,0 +1,40 @@
+{% style %}
+  :root {
+    --lm-radius: {{ settings.lm_radius | default: 16 }}px;
+    --lm-max-width: {{ settings.lm_width | default: 1560 }}px;
+    --lm-duration: {{ settings.lm_motion | default: 200 }}ms;
+    --lm-lift: {{ settings.lm_lift | default: 3 }}px;
+    {%- assign lm_devices = 'desktop,tablet,mobile' | split: ',' -%}
+    {%- assign lm_roles = 'h1,h2,h3,h4,h5,h6,p,eyebrow' | split: ',' -%}
+    {% for device in lm_devices %}
+      {% for role in lm_roles %}
+        {% assign setting_id = 'lm_' | append: role | append: '_' | append: device %}
+        {% if settings[setting_id] != blank %}
+          --lm-size-{{ role }}-{{ device }}: {{ settings[setting_id] }}px;
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  }
+  {% for scheme in settings.color_schemes %}
+    .lm-scheme--{{ scheme.id }} {
+      {% assign brightness = scheme.settings.background | color_brightness %}
+      {% if brightness < 128 %}
+        color-scheme: dark;
+        --lm-product-bridge: transparent;
+      {% else %}
+        color-scheme: light;
+        --lm-product-bridge: #dce8e8;
+      {% endif %}
+      --lm-surface: {{ scheme.settings.background }};
+      --lm-text: {{ scheme.settings.text }};
+      --lm-muted: {{ scheme.settings.lm_muted | default: scheme.settings.text }};
+      --lm-border: {{ scheme.settings.lm_border | default: scheme.settings.secondary_button_label }};
+      --lm-accent: {{ scheme.settings.secondary_button_label }};
+      --lm-field: {{ scheme.settings.lm_field | default: scheme.settings.background }};
+      --lm-primary: {{ scheme.settings.button }};
+      --lm-primary-end: {{ scheme.settings.lm_button_end | default: scheme.settings.button }};
+      --lm-on-primary: {{ scheme.settings.button_label }};
+      --lm-error: {{ scheme.settings.lm_error | default: scheme.settings.secondary_button_label }};
+    }
+  {% endfor %}
+{% endstyle %}

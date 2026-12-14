@@ -1,0 +1,14 @@
+{
+  "type": "header",
+  "name": "Lumise · Header",
+  "sections": {
+    "header": {
+      "type": "lumise-header",
+      "settings": {
+        "lm_palette": "scheme-lumise-cloud",
+        "install_label": "Install on Shopify"
+      }
+    }
+  },
+  "order": ["header"]
+}

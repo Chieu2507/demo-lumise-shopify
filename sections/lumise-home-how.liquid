@@ -1,0 +1,76 @@
+<section class="lm-how" id="how-it-works" aria-labelledby="LumiseHowTitle">
+  <div class="lm-shell lm-how-shell">
+    <header class="lm-how-heading">
+      <p class="lm-type-eyebrow lm-section-eyebrow">How it works</p>
+      <h2 class="lm-type-h2" id="LumiseHowTitle">From their design <span class="lm-title-line">to your print queue.</span></h2>
+      <p class="lm-type-p">Shoppers personalize products and preview their designs before buying. Each personalized order includes a print-ready file.</p>
+    </header>
+
+    <ol class="lm-how-steps" role="list">
+      <li class="lm-how-step">
+        <div class="lm-how-step-copy">
+          <span class="lm-how-step-number" aria-hidden="true">01</span>
+          <div>
+            <h3 id="LumiseHowDesignTitle">Make it personal</h3>
+            <p id="LumiseHowDesignDescription">Shoppers add text, upload a photo, or pick a template.</p>
+          </div>
+        </div>
+        <div class="lm-how-media" id="LumiseHowDesignImage">
+          <div class="lm-how-image">
+            <img src="{{ 'lumise-how-editor.webp' | asset_url }}" width="1280" height="854" alt="The Lumise editor showing a personalized T-shirt on a laptop in a print studio" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <button class="lm-how-step-trigger" type="button" aria-labelledby="LumiseHowDesignTitle" aria-describedby="LumiseHowDesignDescription" aria-controls="LumiseHowDesignImage" aria-expanded="true" hidden></button>
+      </li>
+      <li class="lm-how-step">
+        <div class="lm-how-step-copy">
+          <span class="lm-how-step-number" aria-hidden="true">02</span>
+          <div>
+            <h3 id="LumiseHowPreviewTitle">Preview before ordering</h3>
+            <p id="LumiseHowPreviewDescription">They see their design on the product before placing an order.</p>
+          </div>
+        </div>
+        <div class="lm-how-media" id="LumiseHowPreviewImage">
+          <div class="lm-how-image">
+            <img src="{{ 'lumise-how-preview.webp' | asset_url }}" width="1280" height="960" alt="A T-shirt mockup showing a colorful print across the front" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <button class="lm-how-step-trigger" type="button" aria-labelledby="LumiseHowPreviewTitle" aria-describedby="LumiseHowPreviewDescription" aria-controls="LumiseHowPreviewImage" aria-expanded="false" hidden></button>
+      </li>
+      <li class="lm-how-step">
+        <div class="lm-how-step-copy">
+          <span class="lm-how-step-number" aria-hidden="true">03</span>
+          <div>
+            <h3 id="LumiseHowPrintTitle">Get the file ready to print</h3>
+            <p id="LumiseHowPrintDescription">You receive a print-ready file with the personalized order.</p>
+          </div>
+        </div>
+        <div class="lm-how-media" id="LumiseHowPrintImage">
+          <div class="lm-how-image">
+            <img class="lm-how-print-image" src="{{ 'lumise-how-print.webp' | asset_url }}" width="1280" height="960" alt="A garment printer printing the design on an ivory T-shirt" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <button class="lm-how-step-trigger" type="button" aria-labelledby="LumiseHowPrintTitle" aria-describedby="LumiseHowPrintDescription" aria-controls="LumiseHowPrintImage" aria-expanded="false" hidden></button>
+      </li>
+    </ol>
+
+    <a class="lm-button lm-button--primary" href="#thu-thiet-ke">Try the Designer</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lumise · How it works",
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Lumise · How it works"
+    }
+  ]
+}
+{% endschema %}

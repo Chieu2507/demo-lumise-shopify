@@ -1,0 +1,141 @@
+<section class="lm-ai-mockup" id="ai-mockup" aria-labelledby="LumiseAiMockupTitle">
+  <div class="lm-category-panel">
+    <div class="lm-shell lm-ai-mockup-layout">
+      <header class="lm-ai-mockup-copy">
+        <p class="lm-type-eyebrow lm-section-eyebrow">AI Mockup</p>
+        <h2 class="lm-type-h2" id="LumiseAiMockupTitle">Turn a product photo <span class="lm-title-line">into a mockup.</span></h2>
+        <p class="lm-type-p">Try the complete setup on a sample T-shirt, from the original photo to a defined print area.</p>
+      </header>
+
+      <fieldset class="lm-ai-mockup-steps" aria-label="Explore the mockup setup">
+        <label class="lm-ai-mockup-step"><input type="radio" name="ai-mockup-step" value="photo" aria-describedby="LumiseAiPhotoHelp" checked>Your photo</label>
+        <label class="lm-ai-mockup-step"><input type="radio" name="ai-mockup-step" id="LumiseAiMaskStep" value="mask" aria-describedby="LumiseAiMaskHelp">AI mask</label>
+        <label class="lm-ai-mockup-step"><input type="radio" name="ai-mockup-step" value="colours" aria-describedby="LumiseAiColoursHelp">Colours</label>
+        <label class="lm-ai-mockup-step"><input type="radio" name="ai-mockup-step" value="size" aria-describedby="LumiseAiSizeHelp">Surface size</label>
+        <label class="lm-ai-mockup-step"><input type="radio" name="ai-mockup-step" value="print" aria-describedby="LumiseAiPrintHelp">Print area</label>
+      </fieldset>
+
+      <div class="lm-ai-mockup-detail">
+        <div class="lm-ai-mockup-controls">
+          <div class="lm-ai-mockup-note" data-ai-step-panel="photo">
+            <h3 class="lm-type-h4">Start with a clear photo.</h3>
+            <p id="LumiseAiPhotoHelp">Use an evenly lit front view against a plain background so the product edges are easy to identify.</p>
+            <div class="lm-ai-mockup-context lm-ai-mockup-context--photo">
+              <img src="{{ 'lumise-ai-mockup-shirt.webp' | asset_url }}" width="640" height="640" alt="" loading="lazy" decoding="async">
+              <div>
+                <strong>Sample T-shirt</strong>
+                <span>Prepared front-view photo</span>
+              </div>
+            </div>
+            <p class="lm-ai-mockup-photo-tip">Suggested source: JPEG, PNG or WebP, 1,080 px or larger.</p>
+            <button class="lm-button lm-button--primary" type="button" data-ai-start-scan hidden>Preview AI mask <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="lm-ai-mockup-note" data-ai-step-panel="mask">
+            <h3 class="lm-type-h4">Isolate the shirt.</h3>
+            <p id="LumiseAiMaskHelp">Compare the mask with the original photo to check which parts of the shirt will change colour.</p>
+            <dl class="lm-ai-mockup-context lm-ai-mockup-key">
+              <div class="lm-ai-mockup-key-mark--mask">
+                <dt>Masked fabric</dt><dd>The collar, sleeves and body can be recoloured.</dd>
+              </div>
+              <div class="lm-ai-mockup-key-mark--background">
+                <dt>Background</dt><dd>Outside the mask, the photo stays unchanged.</dd>
+              </div>
+            </dl>
+            <div class="lm-ai-mockup-actions">
+              <label class="lm-ai-mockup-compare"><input type="checkbox" data-ai-original> Show original</label>
+              <button class="lm-ai-mockup-replay" type="button" data-ai-replay hidden>Replay scan <span aria-hidden="true">↻</span></button>
+            </div>
+          </div>
+          <div class="lm-ai-mockup-note" data-ai-step-panel="colours">
+            <h3 class="lm-type-h4">Preview fabric colours.</h3>
+            <p id="LumiseAiColoursHelp">Choose a fabric colour to preview it on the same shirt, with the folds and shadows still visible.</p>
+            <fieldset class="lm-ai-mockup-swatches" aria-label="Preview shirt colour">
+              <label class="lm-ai-mockup-swatch" style="--lm-tee-swatch: #f0eeea"><input type="radio" name="ai-mockup-colour" value="white" checked>White</label>
+              <label class="lm-ai-mockup-swatch" style="--lm-tee-swatch: #6597b3"><input type="radio" name="ai-mockup-colour" value="blue">Blue</label>
+              <label class="lm-ai-mockup-swatch" style="--lm-tee-swatch: #333c46"><input type="radio" name="ai-mockup-colour" value="charcoal">Charcoal</label>
+            </fieldset>
+            <div class="lm-ai-mockup-context">
+              <strong>Keep your colour as you work</strong>
+              <span>Your selection carries through to Surface size and Print area.</span>
+            </div>
+          </div>
+          <div class="lm-ai-mockup-note" data-ai-step-panel="size">
+            <h3 class="lm-type-h4">Measure the surface.</h3>
+            <p id="LumiseAiSizeHelp">Enter the width and height in millimetres. The grid shows the flat area on the front of the shirt.</p>
+            <div class="lm-ai-mockup-inputs" data-ai-dimensions hidden>
+              <label class="lm-field-label">Width (mm)
+                <input class="lm-control" type="number" min="180" max="380" step="1" value="300" inputmode="numeric" aria-describedby="LumiseAiWidthRange" data-ai-width>
+              </label>
+              <label class="lm-field-label">Height (mm)
+                <input class="lm-control" type="number" min="240" max="460" step="1" value="400" inputmode="numeric" aria-describedby="LumiseAiHeightRange" data-ai-height>
+              </label>
+            </div>
+            <dl class="lm-ai-mockup-context lm-ai-mockup-limits">
+              <div><dt>Sample width range</dt><dd id="LumiseAiWidthRange">180–380 mm</dd></div>
+              <div><dt>Sample height range</dt><dd id="LumiseAiHeightRange">240–460 mm</dd></div>
+            </dl>
+          </div>
+          <div class="lm-ai-mockup-note" data-ai-step-panel="print">
+            <h3 class="lm-type-h4">Choose a print area.</h3>
+            <p id="LumiseAiPrintHelp">Pick a placement inside the measured surface. Show a sample design to check how it fits.</p>
+            <fieldset class="lm-ai-mockup-presets" aria-label="Print area preset">
+              <label><input type="radio" name="ai-mockup-area" value="front" checked> Full front</label>
+              <label><input type="radio" name="ai-mockup-area" value="chest"> Small chest</label>
+            </fieldset>
+            <label class="lm-ai-mockup-artwork-toggle"><input type="checkbox" data-ai-artwork-preview> Show sample artwork</label>
+            <dl class="lm-ai-mockup-context lm-ai-mockup-key">
+              <div class="lm-ai-mockup-key-mark--grid">
+                <dt>Surface grid</dt><dd>The area you measured in the previous step.</dd>
+              </div>
+              <div class="lm-ai-mockup-key-mark--boundary">
+                <dt>Dashed outline</dt><dd>Where the selected artwork can print.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <figure class="lm-ai-mockup-stage lm-scheme lm-scheme--scheme-lumise-studio" aria-label="Sample T-shirt preview">
+          <figcaption class="lm-ai-mockup-frame-label"><span>Product mockup</span><span>Sample demo</span></figcaption>
+          <div class="lm-ai-mockup-canvas">
+            <span class="lm-ai-mockup-description" data-ai-preview="photo" role="img" aria-label="Front view of a neutral white cotton T-shirt on a dark background."></span>
+            <span class="lm-ai-mockup-description" data-ai-preview="mask" role="img" aria-label="A blue and violet mask traces the shirt from its collar to its hem, with the fabric folds still visible."></span>
+            <span class="lm-ai-mockup-description" data-ai-preview="white" role="img" aria-label="White T-shirt preview. The original folds and shadows are visible."></span>
+            <span class="lm-ai-mockup-description" data-ai-preview="blue" role="img" aria-label="Blue T-shirt preview. The original folds and shadows are visible."></span>
+            <span class="lm-ai-mockup-description" data-ai-preview="charcoal" role="img" aria-label="Charcoal T-shirt preview. The original folds and shadows are visible."></span>
+            <span class="lm-ai-mockup-description" data-ai-preview="size" role="img" aria-label="Example surface guides on the shirt front mark 300 millimetres across and 400 millimetres down."></span>
+            <span class="lm-ai-mockup-description" data-ai-preview="print" role="img" aria-label="Full front print boundary inside the measured shirt surface."></span>
+            <span class="lm-ai-mockup-description" data-ai-preview="chest" role="img" aria-label="Small chest print boundary inside the measured shirt surface."></span>
+            <div class="lm-ai-mockup-product">
+              <img class="lm-ai-mockup-photo" src="{{ 'lumise-ai-mockup-shirt.webp' | asset_url }}" width="640" height="640" alt="" loading="lazy" decoding="async">
+              <span class="lm-ai-mockup-overlay" aria-hidden="true"></span>
+              <div class="lm-ai-mockup-measure" aria-hidden="true"><span data-ai-width-label>300 mm</span><span data-ai-height-label>400 mm</span></div>
+              <div class="lm-ai-mockup-boundary" aria-hidden="true">
+                <span class="lm-ai-mockup-print-label">Print area</span>
+                <span class="lm-ai-mockup-artwork"><span>MAKE IT</span><span>YOURS</span></span>
+              </div>
+            </div>
+            <span class="lm-ai-mockup-side" aria-hidden="true">Front view</span>
+            <span class="lm-ai-mockup-scan-status" data-ai-scan-status role="status"></span>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lumise · AI mockup",
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Lumise · AI mockup"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,69 @@
+<section class="lm-rotate" id="3d-rotate-preview" aria-labelledby="LumiseRotateTitle" data-lumise-rotate>
+  <div class="lm-shell lm-rotate-layout">
+    <div class="lm-rotate-copy">
+      <header>
+        <p class="lm-type-eyebrow lm-section-eyebrow">3D Rotate View</p>
+        <h2 class="lm-type-h2" id="LumiseRotateTitle">Send one photo. <span class="lm-title-line">We make it rotate.</span></h2>
+        <p class="lm-type-p">Send us a product photo. Lumise prepares a rotating preview that shoppers can personalise in your store.</p>
+      </header>
+      <ol class="lm-rotate-steps" role="list">
+        <li>
+          <span class="lm-rotate-step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg>
+          </span>
+          <div><h3>Send your product photo.</h3><p>Start with a single, clear image.</p></div>
+        </li>
+        <li>
+          <span class="lm-rotate-step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5M4 17v-5h5M5.6 8a7.5 7.5 0 0 1 12.2-1.7L20 9M4 15l2.2 2.7A7.5 7.5 0 0 0 18.4 16"/></svg>
+          </span>
+          <div><h3>Lumise prepares the views.</h3><p>We map artwork and colour to the product’s surface.</p></div>
+        </li>
+        <li>
+          <span class="lm-rotate-step-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16 11.3-11.3a2.1 2.1 0 0 1 3 0l1 1a2.1 2.1 0 0 1 0 3L8 20H4zM13.5 6.5l4 4"/></svg>
+          </span>
+          <div><h3>Shoppers make it theirs.</h3><p>They can turn the product and preview their own design.</p></div>
+        </li>
+      </ol>
+      <a class="lm-button lm-button--primary" href="https://demo.lumise.com/">Try the demo <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <figure class="lm-rotate-viewer lm-scheme lm-scheme--scheme-lumise-studio">
+      <div class="lm-rotate-toolbar">
+        <span>One photo, multiple views</span>
+        <div class="lm-rotate-playback" hidden>
+          <button type="button" data-rotate-toggle aria-controls="LumiseRotateVideo">Play</button>
+          <button type="button" data-rotate-replay aria-controls="LumiseRotateVideo"><span aria-hidden="true">↻</span> Replay</button>
+        </div>
+      </div>
+      <div class="lm-rotate-stage">
+        <video id="LumiseRotateVideo" class="lm-rotate-video" controls muted loop playsinline preload="none"
+          width="800" height="800" aria-label="A personalised ceramic mug rotating and changing colours"
+          poster="{{ 'lumise-rotate-poster.webp' | asset_url }}" src="{{ 'lumise-rotate-preview.mp4' | asset_url }}"></video>
+        <figure class="lm-rotate-origin" data-rotate-origin>
+          <img src="{{ 'lumise-rotate-source.webp' | asset_url }}" width="640" height="640" alt="Original photo of the white mug" loading="lazy" decoding="async">
+          <figcaption>Your photo</figcaption>
+        </figure>
+        <span class="lm-rotate-result" data-rotate-result>Rotating preview by Lumise</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lumise · 3D preview",
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Lumise · 3D preview"
+    }
+  ]
+}
+{% endschema %}

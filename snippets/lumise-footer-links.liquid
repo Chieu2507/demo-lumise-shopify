@@ -1,0 +1,13 @@
+<ul class="lm-footer-links">
+  {% if menu.links != blank %}
+    {% for link in menu.links %}
+      <li><a href="{{ link.url | escape }}"{% if link.current %} aria-current="page"{% endif %}><span class="lm-footer-link-label">{{ link.title | escape }}</span></a></li>
+    {% endfor %}
+  {% else %}
+    {% assign items = fallback_links | strip | split: '|' %}
+    {% for item in items %}
+      {% assign link_parts = item | split: '::' %}
+      <li><a href="{{ link_parts[1] | escape }}"><span class="lm-footer-link-label">{{ link_parts[0] | escape }}</span></a></li>
+    {% endfor %}
+  {% endif %}
+</ul>

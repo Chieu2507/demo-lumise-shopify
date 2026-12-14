@@ -1,0 +1,17 @@
+{%- liquid
+  assign background = scheme.settings.background | default: '#0B1018'
+  assign brightness = background | color_brightness
+  if brightness >= 128
+    assign logo_asset = 'lumise-logo-light.webp'
+    assign logo = settings.lm_logo_light
+  else
+    assign logo_asset = 'lumise-logo-dark.webp'
+    assign logo = settings.lm_logo_dark | default: legacy_logo
+  endif
+-%}
+{% if logo != blank %}
+  {%- assign image_sizes = image_sizes | default: '145px' -%}
+  {{ logo | image_url: width: 480 | image_tag: widths: '104, 132, 145, 264, 320, 480', sizes: image_sizes, alt: '' }}
+{% else %}
+  <img src="{{ logo_asset | asset_url }}" width="480" height="149" alt="">
+{% endif %}

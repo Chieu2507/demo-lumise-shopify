@@ -1,0 +1,15 @@
+{
+  "type": "footer",
+  "name": "Lumise · Footer",
+  "sections": {
+    "footer": {
+      "type": "lumise-footer",
+      "settings": {
+        "lm_palette": "scheme-lumise-cloud"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

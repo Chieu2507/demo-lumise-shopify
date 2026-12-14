@@ -1,0 +1,60 @@
+<section class="lm-products lm-scheme lm-scheme--{{ section.settings.lm_palette.id | default: 'scheme-lumise-cloud' }}" id="san-pham" aria-labelledby="LumiseProducts-{{ section.id }}">
+  <div class="lm-shell lm-split">
+    <div class="lm-product-copy">
+      <h2 class="lm-type-h2" id="LumiseProducts-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      <p class="lm-type-p">{{ section.settings.description | escape }}</p>
+      <ul class="lm-product-list">
+        {% for block in section.blocks %}
+          {% assign product_url = block.settings.product.url | default: block.settings.link %}
+          <li {{ block.shopify_attributes }}>
+            <div>
+              <h3 class="lm-type-h6">{{ block.settings.title | escape }}</h3>
+              <p>{{ block.settings.description | escape }}</p>
+            </div>
+            {% if product_url != blank %}
+              <a class="lm-button lm-button--tertiary" href="{{ product_url }}" aria-label="{{ block.settings.action | escape }} {{ block.settings.title | escape }}">
+                <span class="lm-button-label">{{ block.settings.action | escape }}</span> <span class="lm-button-icon" aria-hidden="true">↗</span>
+              </a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="lm-photo">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: widths: '480, 720, 960, 1200', sizes: '(min-width: 760px) 48vw, 95vw', loading: 'lazy' }}
+      {% else %}
+        <img src="{{ 'lumise-product-story.webp' | asset_url }}" width="1080" height="720" loading="lazy" alt="Cốc men ngà với họa tiết mặt trời màu cobalt">
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lumise · Sản phẩm",
+  "limit": 1,
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    {"type": "color_scheme", "id": "lm_palette", "label": "Bảng màu sản phẩm", "default": "scheme-lumise-cloud"},
+    { "type": "text", "id": "heading", "label": "Tiêu đề", "default": "Ý tưởng của khách. Sản phẩm của bạn." },
+    { "type": "textarea", "id": "description", "label": "Giới thiệu", "default": "Một trình thiết kế cho nhiều bề mặt in. Mỗi sản phẩm có thể có mẫu, vùng in và lựa chọn cá nhân hóa riêng." },
+    { "type": "image_picker", "id": "image", "label": "Ảnh sản phẩm" }
+  ],
+  "blocks": [
+    {
+      "type": "example",
+      "name": "Sản phẩm mẫu",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Tên sản phẩm", "default": "Cốc sứ" },
+        { "type": "textarea", "id": "description", "label": "Mô tả" },
+        { "type": "text", "id": "action", "label": "Nhãn liên kết", "default": "Xem demo" },
+        { "type": "product", "id": "product", "label": "Sản phẩm trong cửa hàng" },
+        { "type": "url", "id": "link", "label": "Đường dẫn demo thay thế" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Lumise · Sản phẩm", "blocks": [{ "type": "example" }] }]
+}
+{% endschema %}

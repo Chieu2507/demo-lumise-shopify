@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bảy section mẫu để so sánh ngôn ngữ thiết kế cho website Lumise Product Personalizer.">
+  <title>Bảy phong cách web · Lumise</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="lumise-mascot-favicon.png">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="sections.css">
+  <script src="sections.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung</a>
+  <header class="gallery-header">
+    <div class="shell gallery-header-row">
+      <a class="wordmark" href="#top"><img src="lumise-icon.jpg" width="34" height="34" alt="">Lumise</a>
+      <nav class="header-links" aria-label="Điều hướng demo">
+        <a class="back-link" href="#top">Các phong cách</a>
+        <a class="back-link" href="./">Style Guide</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="shell introduction" id="top">
+      <h1>Bảy phong cách cho Lumise</h1>
+      <p>Cùng một sản phẩm cá nhân hóa, từ ảnh editorial đến bản xem trước 3D. Chọn một phong cách để nhảy tới section mẫu.</p>
+      <nav class="gallery-nav" aria-label="Các section mẫu">
+        <a href="#editorial">Editorial</a>
+        <a href="#process">Creative Process</a>
+        <a href="#archive">Archival Index</a>
+        <a href="#typography">Expressive Typography</a>
+        <a href="#brutalist">Neo-brutalism</a>
+        <a href="#open-canvas">Open Canvas</a>
+        <a href="#immersive">Immersive 3D</a>
+      </nav>
+    </div>
+
+    <section class="sample" id="editorial" aria-labelledby="editorial-title">
+      <div class="shell">
+        <div class="sample-label"><span>Editorial</span><span>Giới thiệu sản phẩm</span></div>
+        <div class="editorial">
+          <div class="editorial-copy">
+            <h2 id="editorial-title">Một chiếc cốc, mang tên bạn.</h2>
+            <p>Chọn mẫu, thêm tên và xem thiết kế trên cốc sứ trước khi in.</p>
+            <a class="editorial-link" href="#open-canvas">Cá nhân hóa cốc <span aria-hidden="true">↗</span></a>
+          </div>
+          <img class="editorial-image" src="section-editorial.webp" width="1080" height="720" fetchpriority="high" alt="Cốc sứ men ngà in hình mặt trời cobalt, đặt trên nền xanh dịu">
+        </div>
+      </div>
+    </section>
+
+    <section class="sample" id="process" aria-labelledby="process-title">
+      <div class="shell">
+        <div class="sample-label"><span>Creative Process</span><span>Từ phác thảo đến thành phẩm</span></div>
+        <div class="process">
+          <div class="process-image">
+            <img id="process-image" src="section-process.webp" width="1080" height="720" loading="lazy" alt="Bàn làm việc với bản phác bút chì và mẫu in xanh cobalt">
+          </div>
+          <div class="process-copy">
+            <h2 id="process-title">Từ nét bút đến bản in.</h2>
+            <p id="process-description" aria-live="polite">Bản thử để chọn hình, màu mực và tỷ lệ trước khi đưa thiết kế lên cốc.</p>
+            <div class="process-switch" role="group" aria-label="Giai đoạn thiết kế">
+              <button type="button" data-process="proof" aria-pressed="true">Bản thử</button>
+              <button type="button" data-process="finished" aria-pressed="false">Thành phẩm</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sample" id="archive" aria-labelledby="archive-title">
+      <div class="shell">
+        <div class="sample-label"><span>Archival Index</span><span>Thư viện mẫu</span></div>
+        <div class="archive">
+          <div class="archive-heading">
+            <h2 id="archive-title">Thư viện thiết kế</h2>
+            <p>Chọn một mẫu để xem nó trên cốc sứ.</p>
+          </div>
+          <div class="archive-grid">
+            <div class="archive-list">
+              <div class="archive-label"><span>Mẫu in</span><span>Màu chữ</span></div>
+              <button type="button" data-template="morning" aria-pressed="true"><span>Nắng sớm</span><span>Cobalt</span></button>
+              <button type="button" data-template="weekend" aria-pressed="false"><span>Cuối tuần</span><span>Xanh rêu</span></button>
+              <button type="button" data-template="home" aria-pressed="false"><span>Ở nhà</span><span>Đỏ gạch</span></button>
+            </div>
+            <div class="archive-preview" id="archive-preview" data-template="morning">
+              <div class="mug">
+                <img src="mug-ivory.webp" width="960" height="640" loading="lazy" alt="Cốc sứ trắng ngà">
+                <p class="mug-print" id="archive-art" aria-live="polite">Nắng sớm</p>
+              </div>
+              <a class="quiet-link" id="apply-template" href="#open-canvas">Chỉnh mẫu này <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sample" id="typography" aria-labelledby="type-title">
+      <div class="shell">
+        <div class="sample-label"><span>Expressive Typography</span><span>Chữ là artwork</span></div>
+        <div class="type-demo">
+          <h2 id="type-title">Chữ cũng là thiết kế.</h2>
+          <p class="type-art" id="type-art" lang="en">Make it yours.</p>
+          <div class="type-controls">
+            <div>
+              <label for="type-input">Dòng chữ của bạn</label>
+              <input type="text" id="type-input" value="Make it yours." maxlength="24">
+            </div>
+            <div>
+              <label for="type-weight">Độ đậm <output for="type-weight" id="type-weight-output">800</output></label>
+              <input type="range" id="type-weight" min="600" max="800" step="10" value="800">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sample" id="brutalist" aria-labelledby="brutalist-title">
+      <div class="shell">
+        <div class="sample-label"><span>Neo-brutalism</span><span>Mảng màu và viền đậm</span></div>
+        <div class="brutalist" id="brutalist-panel" data-color="yellow">
+          <div class="brutalist-copy">
+            <h2 id="brutalist-title">In to.<br>In đậm.</h2>
+            <p>Thử đổi màu để xem cùng một mẫu in trông khác nhau thế nào.</p>
+            <button class="brutalist-button" id="brutalist-color" type="button">Đổi màu nền</button>
+            <span class="visually-hidden" id="brutalist-status" role="status"></span>
+          </div>
+          <div class="brutalist-product">
+            <div class="mug">
+              <img src="mug-ivory.webp" width="960" height="640" loading="lazy" alt="Cốc sứ trắng ngà với hình in In đậm">
+              <p class="mug-print" aria-hidden="true">IN<br>ĐẬM!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sample" id="open-canvas" aria-labelledby="canvas-title">
+      <div class="shell">
+        <div class="sample-label"><span>Open Canvas</span><span>Dùng thử trình thiết kế</span></div>
+        <div class="open-canvas">
+          <div class="open-heading">
+            <h2 id="canvas-title">Thử thiết kế ngay</h2>
+            <p>Đổi chữ và màu mực. Kết quả hiện trực tiếp trên cốc.</p>
+          </div>
+          <div class="open-workspace">
+            <div class="open-controls">
+              <label for="canvas-text">Chữ trên cốc</label>
+              <input type="text" id="canvas-text" maxlength="24" value="Dấu ấn của bạn">
+              <fieldset class="inks">
+                <legend>Màu mực</legend>
+                <label><input type="radio" name="ink" value="cobalt" checked><span class="ink-dot cobalt"></span>Cobalt</label>
+                <label><input type="radio" name="ink" value="green"><span class="ink-dot green"></span>Xanh rêu</label>
+                <label><input type="radio" name="ink" value="brick"><span class="ink-dot brick"></span>Đỏ gạch</label>
+              </fieldset>
+              <button class="quiet-button" id="reset-canvas" type="button">Đặt lại thiết kế</button>
+            </div>
+            <div class="open-stage" id="open-stage" data-ink="cobalt">
+              <span class="surface-label">Cốc sứ · Mặt trước</span>
+              <div class="mug">
+                <img src="mug-ivory.webp" width="960" height="640" loading="lazy" alt="Cốc sứ trắng ngà trong vùng xem trước">
+                <div class="mug-print selection"><i></i><i></i><i></i><i></i><span id="canvas-art">Dấu ấn của bạn</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sample" id="immersive" aria-labelledby="immersive-title">
+      <div class="shell">
+        <div class="sample-label"><span>Immersive 3D</span><span>Xem từ nhiều góc</span></div>
+        <div class="immersive">
+          <div class="immersive-copy">
+            <h2 id="immersive-title">Xoay để xem mặt in.</h2>
+            <p>Kéo trên mô hình hoặc dùng thanh trượt để xem hình in nằm ở đâu trên bề mặt cốc.</p>
+            <div class="rotation-control">
+              <label for="rotation">Góc xoay <output for="rotation" id="rotation-value">20°</output></label>
+              <input type="range" id="rotation" min="0" max="360" step="1" value="20">
+              <button type="button" id="reset-rotation">Về góc ban đầu</button>
+            </div>
+          </div>
+          <div class="model-stage">
+            <canvas id="mug-model" width="720" height="520" role="img" aria-label="Mô hình cốc sứ 3D với hình in xanh cobalt">Trình duyệt cần hỗ trợ canvas để hiển thị mô hình.</canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="shell gallery-footer">
+      <a href="#top">So sánh lại các phong cách</a>
+      <a href="./">Xem Style Guide</a>
+    </footer>
+  </main>
+</body>
+</html>

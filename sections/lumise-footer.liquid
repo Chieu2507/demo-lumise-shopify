@@ -1,0 +1,80 @@
+{% liquid
+  assign scheme = section.settings.lm_palette | default: settings.color_schemes['scheme-lumise-cloud']
+  assign links_to_home = routes.root_url
+  if request.page_type == 'index'
+    assign links_to_home = ''
+  endif
+%}
+{% capture product_links %}
+Live Demos::{{ links_to_home }}#live-demos|Pricing::https://lumise.com/pricing/|Install on Shopify::https://apps.shopify.com/lumise-personalizer
+{% endcapture %}
+{% assign resources_links = 'Documentation::https://lumise.com/docs/product-personalizer/|Changelog::https://lumise.com/changelog/product-personalizer/#shopify|Blog::https://lumise.com/blog/' %}
+{% assign services_links = 'Custom Services::https://lumise.com/lumise-custom-services/|Contact Support::https://lumise.com/contact/' %}
+{% assign company_links = 'About Lumise::https://lumise.com/|Affiliate Program::https://lumise.com/affiliates/' %}
+{% assign legal_links = 'Terms of Service::https://lumise.com/term-services/|Privacy Policy::https://lumise.com/privacy-policy/' %}
+
+<footer class="lm-footer lm-scheme lm-scheme--{{ scheme.id | default: 'scheme-lumise-cloud' }}" lang="en">
+  <div class="lm-shell lm-footer-card">
+    <div class="lm-footer-top">
+      <div class="lm-footer-brand">
+        <a class="lm-chrome-logo" href="{% if request.page_type == 'index' %}#top{% else %}{{ routes.root_url }}{% endif %}" aria-label="Lumise home">
+          {% render 'lumise-brand-logo', scheme: scheme %}
+        </a>
+        {% if section.settings.description != blank %}
+          <p>{{ section.settings.description | escape }}</p>
+        {% endif %}
+      </div>
+
+      <nav class="lm-footer-navigation" aria-label="Footer navigation">
+        <div class="lm-footer-group">
+          <h2>Product</h2>
+          {% render 'lumise-footer-links', menu: section.settings.menu, fallback_links: product_links %}
+        </div>
+        <div class="lm-footer-group">
+          <h2>Resources</h2>
+          {% render 'lumise-footer-links', menu: section.settings.resources_menu, fallback_links: resources_links %}
+        </div>
+        <div class="lm-footer-group">
+          <h2>Services</h2>
+          {% render 'lumise-footer-links', menu: section.settings.services_menu, fallback_links: services_links %}
+        </div>
+        <div class="lm-footer-group">
+          <h2>Company</h2>
+          {% render 'lumise-footer-links', menu: section.settings.company_menu, fallback_links: company_links %}
+        </div>
+      </nav>
+    </div>
+
+    <div class="lm-footer-wordmark" aria-hidden="true">
+      {{ 'lumise-footer-wordmark.svg' | inline_asset_content }}
+    </div>
+
+    <div class="lm-footer-bottom">
+      <div class="lm-footer-credit">
+        <small>© {{ 'now' | date: '%Y' }} Lumise</small>
+        <a href="https://www.shopify.com/?utm_campaign=poweredby&amp;utm_medium=shopify&amp;utm_source=onlinestore"><span class="lm-footer-link-label">Powered by Shopify</span></a>
+      </div>
+      <nav aria-label="Legal">
+        {% render 'lumise-footer-links', menu: section.settings.legal_menu, fallback_links: legal_links %}
+      </nav>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Lumise · Footer",
+  "limit": 1,
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "color_scheme", "id": "lm_palette", "label": "Color scheme", "default": "scheme-lumise-cloud" },
+    { "type": "textarea", "id": "description", "label": "Brand description", "default": "Give customers the tools to personalize products with their own text, photos, and artwork." },
+    { "type": "link_list", "id": "menu", "label": "Product menu" },
+    { "type": "link_list", "id": "resources_menu", "label": "Resources menu" },
+    { "type": "link_list", "id": "services_menu", "label": "Services menu" },
+    { "type": "link_list", "id": "company_menu", "label": "Company menu" },
+    { "type": "link_list", "id": "legal_menu", "label": "Legal menu" }
+  ],
+  "presets": [{ "name": "Lumise · Footer" }]
+}
+{% endschema %}

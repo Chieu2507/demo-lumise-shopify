@@ -1,0 +1,68 @@
+<section class="lm-products" id="san-pham" aria-labelledby="LumiseProducts-examples">
+  <div class="lm-category-panel">
+    <div class="lm-category-ribbon" aria-hidden="true">
+      <div class="lm-category-ribbon-track">
+        <span>Make it personal</span><span>Make it personal</span><span>Make it personal</span>
+      </div>
+    </div>
+    <div class="lm-shell lm-category-heading">
+      <p class="lm-type-eyebrow lm-section-eyebrow">Product categories</p>
+      <h2 class="lm-type-h2" id="LumiseProducts-examples">What will your <span class="lm-category-title-accent">customers make?</span></h2>
+      <p class="lm-type-p">Explore five ways shoppers can make a product their own with Lumise.</p>
+    </div>
+    <ul class="lm-shell lm-category-grid">
+      <li class="lm-category-card lm-category-card--bag">
+        <a href="https://demo.lumise.com/showcase/bag/">
+          <h3>Bags</h3>
+          <span class="lm-category-arrow" aria-hidden="true">↗</span>
+          <img src="{{ 'lumise-studio-tote.webp' | asset_url }}" width="440" height="440" alt="" loading="lazy" decoding="async">
+        </a>
+      </li>
+      <li class="lm-category-card lm-category-card--mug">
+        <a href="https://demo.lumise.com/showcase/mug/">
+          <h3>Mugs</h3>
+          <span class="lm-category-arrow" aria-hidden="true">↗</span>
+          <img src="{{ 'lumise-mug.webp' | asset_url }}" width="960" height="640" alt="" loading="lazy" decoding="async">
+        </a>
+      </li>
+      <li class="lm-category-card lm-category-card--tee">
+        <a href="https://demo.lumise.com/showcase/t-shirts/">
+          <h3>T-shirt</h3>
+          <span class="lm-category-arrow" aria-hidden="true">↗</span>
+          <img src="{{ 'lumise-studio-tee.webp' | asset_url }}" width="800" height="800" alt="" loading="lazy" decoding="async">
+        </a>
+      </li>
+      <li class="lm-category-card lm-category-card--phone">
+        <a href="https://demo.lumise.com/woocommerce/product/phone-case/">
+          <h3>Phone case</h3>
+          <span class="lm-category-arrow" aria-hidden="true">↗</span>
+          <img src="{{ 'lumise-studio-phone.webp' | asset_url }}" width="440" height="440" alt="" loading="lazy" decoding="async">
+        </a>
+      </li>
+      <li class="lm-category-card lm-category-card--print">
+        <a href="https://demo.lumise.com/woocommerce/product-category/card/">
+          <h3>Card &amp; Prints</h3>
+          <span class="lm-category-arrow" aria-hidden="true">↗</span>
+          <img src="{{ 'lumise-studio-card.webp' | asset_url }}" width="440" height="440" alt="" loading="lazy" decoding="async">
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lumise · Featured items",
+  "limit": 1,
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  },
+  "presets": [
+    {
+      "name": "Lumise · Featured items"
+    }
+  ]
+}
+{% endschema %}
