@@ -1,8 +1,9 @@
 :root { --lm-header-height: 84px; }
 
 .lm-header-section {
-  position: sticky;
+  position: fixed;
   inset-block-start: 0;
+  inset-inline: 0;
   z-index: 3;
   pointer-events: none;
 }
@@ -82,9 +83,9 @@
 .lm-mobile-links > a:is(:hover, :focus-visible, [aria-current]),
 .lm-demo-toggle:is(:hover, :focus-visible), .lm-demo-menu[open] > .lm-demo-toggle {
   background-color: color-mix(in srgb, var(--lm-accent) 14%, transparent);
-  color: var(--lm-accent);
+  color: var(--lm-accent-ink);
 }
-.lm-demo-item:is(:hover, :focus-visible) {
+a.lm-demo-item:is(:hover, :focus-visible) {
   background-color: color-mix(in srgb, var(--lm-accent) 8%, transparent);
 }
 .lm-header-nav a[aria-current], .lm-mobile-links a[aria-current] {
@@ -127,7 +128,7 @@
 .lm-mobile-menu:not([open]) .lm-mobile-links { pointer-events: none; }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports selector(.lm-demo-menu::details-content) {
+  @supports (transition-behavior: allow-discrete) and selector(.lm-demo-menu::details-content) {
     :is(.lm-demo-menu, .lm-mobile-menu)::details-content {
       opacity: 0;
       transition: opacity var(--lm-duration) var(--lm-ease), content-visibility var(--lm-duration) allow-discrete;
@@ -152,7 +153,7 @@
     .lm-mobile-links .lm-demo-menu[open]::details-content { grid-template-rows: 1fr; }
     .lm-mobile-links .lm-demo-flyout { min-block-size: 0; }
   }
-  @supports not selector(.lm-demo-menu::details-content) {
+  @supports not ((transition-behavior: allow-discrete) and selector(.lm-demo-menu::details-content)) {
     .lm-demo-menu[open] .lm-demo-panel, .lm-mobile-menu[open] > .lm-mobile-links {
       animation: lm-demo-reveal var(--lm-duration) var(--lm-ease);
     }
@@ -186,10 +187,10 @@
   aspect-ratio: 1;
   border-radius: calc(var(--lm-radius) * .75);
   background: color-mix(in srgb, var(--lm-accent) 10%, var(--lm-header-pill-surface));
-  color: var(--lm-accent);
+  color: var(--lm-accent-ink);
   transition: transform var(--lm-duration) var(--lm-ease), background-color var(--lm-duration) var(--lm-ease);
 }
-.lm-demo-item:is(:hover, :focus-visible) .lm-demo-icon {
+a.lm-demo-item:is(:hover, :focus-visible) .lm-demo-icon {
   background-color: color-mix(in srgb, var(--lm-accent) 18%, var(--lm-header-pill-surface));
   transform: translateY(-2px);
 }
@@ -227,7 +228,7 @@
   flex: none;
   transition: transform var(--lm-duration) var(--lm-ease);
 }
-.lm-header-install:hover {
+.lm-header-install:is(:hover, :focus-visible) {
   background-color: light-dark(var(--lm-primary-end), var(--lm-header-pill-surface));
 }
 .lm-header-install:is(:hover, :focus-visible) .lm-header-install-arrow {
@@ -244,9 +245,17 @@
   cursor: pointer;
   list-style: none;
 }
+.lm-mobile-menu > summary {
+  transition: background-color var(--lm-duration) var(--lm-ease), color var(--lm-duration) var(--lm-ease);
+}
+.lm-mobile-menu > summary:is(:hover, :focus-visible) {
+  background-color: var(--lm-header-pill-highlight);
+  color: var(--lm-accent-ink);
+}
 .lm-mobile-menu > summary::-webkit-details-marker { display: none; }
 .lm-menu-symbol { display: block; }
 .lm-menu-symbol line {
+  transform-box: view-box;
   transform-origin: center;
   transition: transform var(--lm-duration) var(--lm-ease), opacity var(--lm-duration) var(--lm-ease);
 }
@@ -294,7 +303,7 @@
   padding: clamp(20px, 3.5vw, 52px);
   padding-block-end: clamp(16px, 2vw, 28px);
   border-radius: calc(var(--lm-radius) * 2);
-  background: var(--lm-field);
+  background: var(--lm-surface);
 }
 .lm-footer-top {
   display: grid;
@@ -324,7 +333,7 @@
   font-weight: 500;
 }
 .lm-footer-links { padding: 0; list-style: none; }
-.lm-footer a:is(:hover, [aria-current]) { color: var(--lm-accent); text-decoration: underline; }
+.lm-footer a:is(:hover, :focus-visible, [aria-current]) { color: var(--lm-accent-ink); }
 .lm-footer-links a, .lm-footer-credit a {
   display: inline-flex;
   align-items: center;
@@ -332,7 +341,25 @@
   font-size: 14px;
   line-height: 1.4;
   text-decoration: none;
+  transition: color var(--lm-duration) var(--lm-ease);
   overflow-wrap: anywhere;
+}
+.lm-footer-link-label { position: relative; }
+.lm-footer-link-label::after {
+  position: absolute;
+  inset: auto 0 -2px;
+  block-size: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--lm-duration) var(--lm-ease);
+  content: '';
+}
+.lm-footer a:is(:hover, :focus-visible, [aria-current]) .lm-footer-link-label::after {
+  transform: scaleX(1);
+}
+@media (forced-colors: active) {
+  .lm-footer-link-label::after { background-color: LinkText; forced-color-adjust: none; }
 }
 .lm-footer-wordmark {
   aspect-ratio: 975 / 139;
@@ -419,18 +446,23 @@
   .lm-header-brand img { width: 104px; }
   .lm-header-brand, .lm-header-install { min-height: 44px; }
   .lm-header-start { --lm-menu-target: 44px; }
-  .lm-header-install { gap: 6px; padding: 4px 5px 4px 10px; font-size: 12px; }
+  .lm-header-install {
+    gap: 6px;
+    padding-block: 4px;
+    padding-inline: clamp(8px, 10vw - 24px, 14px) clamp(5px, 5vw - 11px, 8px);
+    font-size: 12px;
+  }
   .lm-header-install-icon { inline-size: 29px; block-size: 29px; }
   .lm-header-install-arrow { width: 14px; height: 14px; }
 }
 @media (max-width: 380px) {
-  .lm-header-row { width: calc(100% - 28px); }
   .lm-header-brand { padding-inline-end: 8px; }
   .lm-header-brand img { width: 88px; }
-  .lm-header-install { padding-inline-start: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lm-header-brand, .lm-header-join::after, .lm-header-nav a, .lm-mobile-links a, .lm-demo-toggle, .lm-demo-chevron,
-  .lm-demo-item, .lm-demo-icon, .lm-header-install-arrow, .lm-menu-symbol line { transition: none; }
-  .lm-demo-item:is(:hover, :focus-visible) .lm-demo-icon { transform: none; }
+  .lm-demo-item, .lm-demo-icon, .lm-header-install-arrow, .lm-menu-symbol line,
+  .lm-mobile-menu > summary, .lm-footer a, .lm-footer-link-label::after { transition: none; }
+  .lm-demo-item:is(:hover, :focus-visible) .lm-demo-icon,
+  .lm-header-install:is(:hover, :focus-visible) .lm-header-install-arrow { transform: none; }
 }
