@@ -189,5 +189,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .lm-sort-picker button { transition: background-color .2s, color .2s, border-color .2s; }
   .lm-sort-trigger svg:last-child { transition: transform .22s ease; }
-  .lm-sort-picker [role=group] { transition: opacity .2s, transform .24s ease, visibility .2s; }
+  .lm-sort-picker [role=group] { transition: opacity .2s, transform .24s ease; }
+  .lm-sort-trigger[aria-expanded=false] + [role=group] {
+    transition: opacity .2s, transform .24s ease, visibility 0s .2s;
+  }
 }
