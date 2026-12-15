@@ -129,7 +129,7 @@ function line(id, qty, onPage = false) {
   const photo = (preview || image.parentElement).querySelector('img').cloneNode();
   const label = document.createElement('span');
   const cost = document.createElement('small');
-  cost.textContent = qty > 1 ? qty + ' × ' + price(cents) + ' = ' + price(cents * qty) : price(cents);
+  cost.textContent = !onPage && qty > 1 ? qty + ' × ' + price(cents) + ' = ' + price(cents * qty) : price(cents);
   label.append(name, cost);
   product.append(photo, label);
   row.append(product);

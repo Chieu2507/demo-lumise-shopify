@@ -1,7 +1,7 @@
 .lm-basket { padding-top: 24px; }
 .lm-basket nav { font-size: 14px; color: var(--lm-muted); word-spacing: 6px; }
 .lm-basket nav a, .lm-basket header a { color: var(--lm-accent-ink); text-decoration: none; }
-.lm-basket a:not(.lm-button):hover { text-decoration: underline; text-underline-offset: 4px; }
+.lm-basket :is(nav, header) a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .lm-basket header, .lm-basket-total { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .lm-basket header { margin: 20px 0 32px; }
 .lm-basket h1 { margin: 0; font-size: clamp(38px,4.5vw,76px); }
