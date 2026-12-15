@@ -20,7 +20,7 @@ const orders = {
 const more = catalog.querySelector('.lm-catalog-more');
 const loadMore = more.querySelector('button');
 const progress = more.querySelector('progress');
-const pageSize = 10;
+const pageSize = 20;
 let limit = pageSize;
 let results = products;
 
