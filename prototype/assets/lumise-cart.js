@@ -167,12 +167,19 @@ function shopPhoto(value) {
 
 function setPet(frame, src) {
   let pet = frame.querySelector('.lm-pet-print');
-  if (!src) return pet?.remove();
+  if (!src) {
+    frame.querySelector('.lm-fabric')?.remove();
+    return pet?.remove();
+  }
   if (!pet) {
     pet = new Image();
     pet.alt = 'Custom pet print';
     pet.className = 'lm-pet-print';
-    frame.append(pet);
+    // Sample the plain fabric below the existing print, preserving the shirt texture.
+    const fabric = document.createElement('div');
+    fabric.className = 'lm-fabric';
+    fabric.style.backgroundImage = 'url("' + frame.querySelector('img').src + '")';
+    frame.append(fabric, pet);
   }
   if (pet.src !== src) pet.src = src;
 }
@@ -324,6 +331,16 @@ function setupTee() {
   const thumb = uploader.querySelector('img');
   const hint = uploader.querySelector('small');
   const originalHint = hint.textContent;
+  const processing = tee.querySelector('.tee-process');
+  const status = processing.querySelector('span');
+  const toggle = processing.querySelector('button');
+  let original, transparent;
+  function progress(text, action = '') {
+    processing.hidden = !text;
+    status.textContent = text;
+    toggle.hidden = !action;
+    toggle.textContent = action;
+  }
   let savedPhoto = shopPhoto(item?.properties['Pet photo']);
   let file = null;
   let localPhoto = '';
@@ -335,7 +352,7 @@ function setupTee() {
     sample.hidden = !!src;
     uploader.querySelector('svg').toggleAttribute('hidden', !!src);
     uploader.querySelector('b').textContent = src ? 'Change photo' : 'Upload a pet photo';
-    hint.textContent = src ? 'Center crop · Check preview' : originalHint;
+    hint.textContent = src ? 'Check your print in Preview' : originalHint;
     if (src) thumb.src = src;
     else thumb.removeAttribute('src');
   }
@@ -365,6 +382,11 @@ function setupTee() {
       submit.disabled = !item && tee.dataset.available !== 'true';
     }
   };
+  function selectVersion(useCutout) {
+    const chosen = useCutout ? transparent : original;
+    replacePhoto(chosen, URL.createObjectURL(chosen));
+    progress(useCutout ? 'Background removed' : 'Original photo', useCutout ? 'Use original' : 'Use cutout');
+  }
   async function selectPet(next) {
     if (!next) return;
     const current = ++version;
@@ -376,22 +398,45 @@ function setupTee() {
       const check = new Image();
       check.src = src;
       await check.decode();
-      if (version === current) replacePhoto(next, src);
-      else URL.revokeObjectURL(src);
+      if (current !== version) return;
+      original = next;
+      transparent = null;
+      replacePhoto(next, URL.createObjectURL(next));
+      progress('Removing background…', 'Use original');
+      try {
+        const {cutout} = await import(uploader.dataset.cutout);
+        const png = await cutout(check, uploader.dataset.model);
+        if (current !== version) return;
+        transparent = png;
+        selectVersion(true);
+      } catch {
+        if (current === version) progress('Could not isolate your pet. Original kept.', 'Retry');
+      }
     } catch {
-      URL.revokeObjectURL(src);
       if (version === current) report('Choose a readable JPG, PNG or WebP under 5 MB.');
     } finally {
+      URL.revokeObjectURL(src);
       if (version === current) submit.disabled = !item && tee.dataset.available !== 'true';
     }
   }
+  toggle.onclick = () => {
+    if (transparent) return selectVersion(file !== transparent);
+    if (submit.disabled) {
+      version++;
+      progress('Original photo', 'Remove background');
+      submit.disabled = !item && tee.dataset.available !== 'true';
+    } else selectPet(original);
+  };
   remove.onclick = () => {
     version++;
+    original = transparent = null;
+    progress('');
     replacePhoto(null, '');
     report('');
     submit.disabled = !item && tee.dataset.available !== 'true';
     picker.focus();
   };
+  progress('');
   displayPhoto();
   const views = [...gallery.querySelectorAll('.tee-thumbs button')];
   function showView(view) {
@@ -441,7 +486,7 @@ function setupTee() {
   tee.querySelector('.tee-custom').oninput = () => { showView('front'); sync(); };
   document.fonts.ready.then(sync);
   if (editKey && !item) {
-    sample.disabled = picker.disabled = remove.disabled = submit.disabled = true;
+    toggle.disabled = sample.disabled = picker.disabled = remove.disabled = submit.disabled = true;
     return report('This design has changed. Please reopen it from your cart.');
   }
   if (item) {
@@ -464,7 +509,7 @@ function setupTee() {
       delete properties['Pet photo'];
       if (savedPhoto) properties['Pet photo'] = savedPhoto;
       const count = quantity.valueAsNumber;
-      sample.disabled = picker.disabled = remove.disabled = submit.disabled = true;
+      toggle.disabled = sample.disabled = picker.disabled = remove.disabled = submit.disabled = true;
       tee.setAttribute('aria-busy', 'true');
       try {
         if (file) {
@@ -482,7 +527,7 @@ function setupTee() {
         location.assign(root + 'cart');
       } finally {
         tee.removeAttribute('aria-busy');
-        sample.disabled = picker.disabled = remove.disabled = submit.disabled = false;
+        toggle.disabled = sample.disabled = picker.disabled = remove.disabled = submit.disabled = false;
       }
     });
   };

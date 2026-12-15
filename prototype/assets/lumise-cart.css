@@ -77,8 +77,14 @@
 :is(.lm-tee,.lm-design-preview) span[data-lettering="Bold"] { font-family:Impact,'Arial Black',sans-serif; font-weight:900; text-transform:uppercase; }
 .lm-pet-thumb { flex:none; position:relative; }
 .lm-cart-line .lm-pet-thumb > img:first-child { height:auto; aspect-ratio:1; display:block; }
-.lm-tee-photo img.lm-pet-print, .lm-cart-line .lm-pet-thumb img.lm-pet-print {
-  position:absolute; inset:29% auto auto 34%; display:block; width:32%; height:32%; object-fit:cover;
-  border-radius:7%; box-sizing:border-box; background:#ede3cd; border:0.45cqw solid #ede3cd;
+.lm-fabric {
+  position:absolute; inset:26% 31% 34%; pointer-events:none;
+  background-size:263.16% 650%; background-position:center 74%;
+  mask-image:linear-gradient(transparent,#000 8% 91%,transparent),linear-gradient(90deg,transparent,#000 12% 88%,transparent);
+  mask-composite:intersect;
 }
-.lm-cart-line .lm-pet-thumb img.lm-pet-print { border-width:1px; }
+.lm-tee-photo img.lm-pet-print, .lm-cart-line .lm-pet-thumb img.lm-pet-print {
+  position:absolute; inset:29% auto auto 34%; display:block; width:32%; height:31%;
+  object-fit:contain; border-radius:0; background:transparent; pointer-events:none;
+}
+.lm-tee-photo:has(.lm-pet-print) span { z-index:1; }

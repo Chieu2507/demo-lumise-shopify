@@ -118,3 +118,6 @@
 .tee-upload button { min-height:44px; font-size:14px; }
 .tee-upload [hidden] { display:none; }
 .lm-tee [aria-busy=true] .tee-buy button { cursor:wait; }
+.tee-process:not([hidden]) { display:flex; gap:12px; justify-content:space-between; align-items:center; margin:-12px 0 8px; min-height:42px; font-size:14px; color:var(--lm-muted); }
+.tee-process button { flex:none; color:var(--lm-accent); min-height:44px; text-decoration:underline; text-underline-offset:3px; }
+.tee-process [hidden], .tee-process[hidden] { display:none; }
