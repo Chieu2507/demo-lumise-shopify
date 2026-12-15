@@ -77,3 +77,83 @@ document.addEventListener('click', event => {
   if (cardsByUrl.has(event.target.closest('a')?.href)) setTimeout(refreshRecent, 0);
 }, true);
 refreshRecent();
+
+// Keep the select as the source of labels, values and change events.
+function setupSort(select) {
+  const picker = document.createElement('div');
+  picker.className = 'lm-sort-picker';
+  picker.innerHTML = `
+    <button type="button" class="lm-sort-trigger" aria-expanded="false" aria-controls="CatalogSortOptions">
+      <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+        <path d="M3 7.5 7.5 3m0 0L12 7.5M7.5 3v18m13.5-4.5L16.5 21m0 0L12 16.5m4.5 4.5V3"/>
+      </svg>
+      <span></span>
+      <svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+        <path d="m5 9 7 7 7-7"/>
+      </svg>
+    </button>
+    <div id="CatalogSortOptions" role="group"></div>`;
+  const trigger = picker.querySelector('button');
+  const panel = picker.querySelector('[role=group]');
+  const label = select.getAttribute('aria-label');
+  panel.setAttribute('aria-label', label);
+  const buttons = Array.from(select.options, option => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = option.textContent;
+    button.addEventListener('click', () => {
+      select.value = option.value;
+      select.dispatchEvent(new Event('change'));
+      close();
+      trigger.focus({preventScroll:true});
+    });
+    panel.append(button);
+    return button;
+  });
+  function sync() {
+    const text = select.selectedOptions[0].textContent;
+    trigger.querySelector('span').textContent = text;
+    trigger.setAttribute('aria-label', label + ', ' + text);
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === select.selectedIndex));
+  }
+  function close() {
+    trigger.setAttribute('aria-expanded', 'false');
+    panel.inert = true;
+  }
+  function open() {
+    const rect = trigger.getBoundingClientRect();
+    const space = innerHeight - rect.bottom - (innerWidth <= 810 ? 80 : 0);
+    picker.toggleAttribute('data-above', space < panel.offsetHeight + 8 && rect.top > space);
+    panel.inert = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    buttons[select.selectedIndex].focus({preventScroll:true});
+  }
+  trigger.addEventListener('click', () => panel.inert ? open() : close());
+  picker.addEventListener('keydown', event => {
+    const key = event.key;
+    if (key === 'Escape' && !panel.inert) {
+      event.preventDefault();
+      close();
+      trigger.focus({preventScroll:true});
+    }
+    if (!['ArrowDown','ArrowUp','Home','End'].includes(key)) return;
+    event.preventDefault();
+    if (panel.inert) return open();
+    const index = buttons.indexOf(document.activeElement);
+    const next = key === 'Home' ? 0 : key === 'End' ? buttons.length - 1 :
+      (index + (key === 'ArrowUp' ? -1 : 1) + buttons.length) % buttons.length;
+    buttons[next].focus({preventScroll:true});
+  });
+  for (const type of ['pointerdown', 'focusin']) {
+    document.addEventListener(type, event => {
+      if (!panel.inert && !picker.contains(event.target)) close();
+    });
+  }
+  select.addEventListener('change', sync);
+  window.addEventListener('pageshow', sync);
+  close();
+  sync();
+  select.hidden = true;
+  select.after(picker);
+}
+setupSort(sort);

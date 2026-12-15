@@ -110,3 +110,84 @@
   .lm-post-grid p { margin: 14px 0 6px; }
   .lm-post-grid h3 { font-size: 18px; letter-spacing: -.3px; }
 }
+
+.lm-sort-picker {
+  position: relative;
+  color: var(--lm-text);
+  font: 500 14px/1.4 var(--lm-font);
+}
+.lm-sort-picker button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.lm-sort-picker .lm-sort-trigger {
+  min-width: 176px;
+  padding: 0 16px;
+  border: 1px solid var(--lm-border);
+  border-radius: var(--lm-radius-pill);
+  background: white;
+}
+.lm-sort-trigger svg:last-child { margin-left: auto; }
+.lm-sort-trigger:is(:hover,[aria-expanded=true]) {
+  color: var(--lm-accent-ink);
+  border-color: var(--lm-accent);
+  background: #f3faf8;
+}
+.lm-sort-trigger[aria-expanded=true] svg:last-child { transform: rotate(180deg); }
+.lm-sort-picker [role=group] {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  top: calc(100% + 8px);
+  width: max(100%, 220px);
+  background: white;
+  border: 1px solid var(--lm-border);
+  border-radius: 18px;
+  padding: 6px;
+  box-shadow: 0 12px 36px rgb(22 10 44 / 12%);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-5px);
+}
+.lm-sort-picker[data-above] [role=group] {
+  top: auto;
+  bottom: calc(100% + 8px);
+  transform: translateY(5px);
+}
+.lm-sort-picker .lm-sort-trigger[aria-expanded=true] + [role=group] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.lm-sort-picker [role=group] button {
+  width: 100%;
+  border-radius: 12px;
+  padding: 0 14px;
+}
+.lm-sort-picker [role=group] button:hover { background: #f3f8f7; }
+.lm-sort-picker [role=group] button[aria-pressed=true] {
+  color: var(--lm-accent-ink);
+  background: #e0f8f2;
+}
+.lm-sort-picker [aria-pressed=true]::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  margin: 0 4px 3px auto;
+  border: solid currentColor;
+  border-width: 0 1.7px 1.7px 0;
+  transform: rotate(45deg);
+}
+.lm-sort-picker button:focus-visible { outline: 2px solid var(--lm-accent); outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .lm-sort-picker button { transition: background-color .2s, color .2s, border-color .2s; }
+  .lm-sort-trigger svg:last-child { transition: transform .22s ease; }
+  .lm-sort-picker [role=group] { transition: opacity .2s, transform .24s ease, visibility .2s; }
+}
