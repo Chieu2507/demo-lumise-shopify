@@ -241,6 +241,6 @@ if (page) {
     });
   });
   import('./lumise-search.js').then(({setupSearch}) => {
-    setupSearch(cards, matches => display(matches, 'Search results'));
+    setupSearch(cards);
   });
 }

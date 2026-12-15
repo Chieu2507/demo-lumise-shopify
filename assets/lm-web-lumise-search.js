@@ -15,7 +15,23 @@ function normalize(value) {
     .replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
-export function setupSearch(products, showAll) {
+function createSearch(products) {
+  const catalog = products.map(product => {
+    const href = product.querySelector('a').href;
+    const slug = new URL(href).pathname.split('/').filter(Boolean).pop();
+    const name = product.querySelector('h3').textContent;
+    const category = product.dataset.productCategory;
+    const plural = /\bmug\b/i.test(name) ? 'mugs' : /\btote\b/i.test(name) ? 'tote bags' : '';
+    const terms = normalize([name, aliases[slug], plural, category, category === 'accessories' ? 'gifts' : ''].join(' '));
+    return { product, href, name, terms };
+  });
+  return query => {
+    const words = normalize(query).split(' ').filter(Boolean);
+    return words.length ? catalog.filter(entry => words.every(word => entry.terms.includes(word))) : [];
+  };
+}
+
+export function setupSearch(products) {
   const dialog = document.querySelector('#LumiseSearch');
   const input = dialog.querySelector('input');
   const clear = dialog.querySelector('[data-search-clear]');
@@ -25,20 +41,11 @@ export function setupSearch(products, showAll) {
   const empty = dialog.querySelector('[data-search-empty]');
   const status = dialog.querySelector('[data-search-status]');
   const footer = dialog.querySelector('footer');
-  const catalog = products.map(product => {
-    const href = product.querySelector('a').href;
-    const slug = new URL(href).pathname.split('/').filter(Boolean).pop();
-    const name = product.querySelector('h3').textContent;
-    const category = product.dataset.productCategory;
-    const terms = normalize([name, aliases[slug], category, category === 'accessories' ? 'gifts' : ''].join(' '));
-    return { product, href, name, terms };
-  });
-  let matches = [];
-
+  const extras = document.querySelector('[data-cart-extras]')?.content;
+  const search = createSearch([...products, ...(extras?.querySelectorAll('[data-product-category]') || [])]);
   function render() {
     const query = input.value.trim();
-    const words = normalize(query).split(' ').filter(Boolean);
-    matches = words.length ? catalog.filter(entry => words.every(word => entry.terms.includes(word))) : [];
+    const matches = search(query);
     suggestions.hidden = Boolean(query);
     results.hidden = !query;
     clear.hidden = !input.value;
@@ -104,10 +111,12 @@ export function setupSearch(products, showAll) {
     button.addEventListener('click', () => searchFor(button.textContent));
   });
   dialog.querySelector('form').addEventListener('submit', event => {
-    event.preventDefault();
-    if (!matches.length) return;
-    dialog.close();
-    showAll(matches.map(match => match.product), input.value.trim());
+    input.value = input.value.trim();
+    if (!input.value) {
+      event.preventDefault();
+      input.focus();
+      render();
+    }
   });
   dialog.addEventListener('keydown', event => {
     if (event.isComposing) return;
@@ -123,4 +132,5 @@ export function setupSearch(products, showAll) {
     const next = index + (event.key === 'ArrowDown' ? 1 : -1);
     (items[next] || input).focus();
   });
+  return search;
 }

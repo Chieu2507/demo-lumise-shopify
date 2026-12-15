@@ -1,11 +1,16 @@
-import { setupSearch } from './lm-web-lumise-search.js';
+import { setupSearch } from './lm-web-lumise-search.js?v=search-page-1';
 
 const catalog = document.querySelector('.lm-catalog');
 const grid = catalog.querySelector('.lm-featured-grid');
 const products = Array.from(grid.children);
 const filters = [...catalog.querySelectorAll('[data-featured-filter]')];
 const sort = catalog.querySelector('select');
-const reset = catalog.querySelector('.lm-search-reset');
+const search = setupSearch(products);
+const input = catalog.querySelector('.lm-results-intro input');
+const empty = catalog.querySelector('.lm-results-empty');
+const query = input ? (new URLSearchParams(location.search).get('q') || '').trim() : '';
+if (input) input.value = query;
+const matching = new Set(query ? search(query).map(entry => entry.product) : products);
 const details = products.map(card => ({
   card,
   title: card.querySelector('h3').textContent,
@@ -49,28 +54,23 @@ function reorder() {
   results = ordered.map(item => item.card).filter(card => selected.has(card));
   showPage();
 }
-function filter(category, matches, query) {
+function filter(category) {
   for (const button of filters) button.setAttribute('aria-pressed', button.dataset.featuredFilter === category);
-  reset.hidden = !matches;
-  reset.textContent = matches ? 'Clear search “' + query + '” ×' : '';
   limit = pageSize;
   results = Array.from(grid.children).filter(card =>
-    matches ? matches.includes(card) : category === 'all' || card.dataset.productCategory === category);
+    matching.has(card) && (category === 'all' || card.dataset.productCategory === category));
+  if (empty) {
+    empty.hidden = results.length > 0;
+    empty.querySelector('p').textContent = matching.size
+      ? 'Try another category or select All to see every match.'
+      : 'Try a different keyword or browse all product demos.';
+  }
   showPage();
   const count = results.length;
   catalog.querySelector('[role=status]').textContent = count + (count === 1 ? ' product' : ' products');
 }
 filters.forEach(button => button.addEventListener('click', () => filter(button.dataset.featuredFilter)));
 sort.addEventListener('change', reorder);
-reset.addEventListener('click', () => {
-  filter('all');
-  filters[0].focus();
-});
-setupSearch(products, (matches, query) => {
-  filter(null, matches, query);
-  reset.focus({preventScroll:true});
-  catalog.scrollIntoView({block:'start'});
-});
 catalog.querySelector('.lm-catalog-tools').hidden = false;
 filter('all');
 reorder();

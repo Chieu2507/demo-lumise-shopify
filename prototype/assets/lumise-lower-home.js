@@ -41,14 +41,11 @@ const products = [...featured.querySelectorAll('[data-product-category]')];
 const productCount = featured.querySelector('[data-featured-count]');
 featured.querySelector('.lm-featured-toolbar').hidden = false;
 
-const searchReset = featured.querySelector('.lm-search-reset');
-function filterProducts(category, matches = null, query = '') {
-  searchReset.hidden = !matches;
-  searchReset.textContent = matches ? 'Clear search “' + query + '” ×' : '';
+function filterProducts(category) {
   let shown = 0;
   for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.featuredFilter === category));
   for (const product of products) {
-    product.hidden = matches ? !matches.includes(product) : category !== 'all' && category !== product.dataset.productCategory;
+    product.hidden = category !== 'all' && category !== product.dataset.productCategory;
     if (!product.hidden) shown++;
   }
   productCount.textContent = 'Showing ' + shown + ' products';
@@ -58,15 +55,7 @@ for (const filter of filters) {
   filter.addEventListener('click', () => filterProducts(filter.dataset.featuredFilter));
 }
 
-searchReset.addEventListener('click', () => {
-  filterProducts('all');
-  filters[0].focus();
-});
-setupSearch(products, (matches, query) => {
-  filterProducts(null, matches, query);
-  searchReset.focus({ preventScroll: true });
-  featured.scrollIntoView({ block: 'start' });
-});
+setupSearch(products);
 
 // Scrub the same loop in either direction, including while hover pauses autoplay.
 const holidayTrack = document.querySelector('.lm-holiday-track');

@@ -1,4 +1,4 @@
-import { setupSearch } from './lm-web-lumise-search.js';
+import { setupSearch } from './lm-web-lumise-search.js?v=search-page-1';
 
 const section = document.querySelector('.lm-missing-products');
 const heading = section.querySelector('h2');
@@ -14,7 +14,7 @@ function showResults(matches, title) {
   section.scrollIntoView();
 }
 
-setupSearch(products, matches => showResults(matches, 'Search results'));
+setupSearch(products);
 
 document.querySelectorAll('[data-view-group]').forEach(link => {
   link.addEventListener('click', () => {

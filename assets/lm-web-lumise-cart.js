@@ -240,7 +240,7 @@ if (page) {
       if (matches.length) display(matches, link.textContent.replace('→', '').trim());
     });
   });
-  import('./lm-web-lumise-search.js').then(({setupSearch}) => {
-    setupSearch(cards, matches => display(matches, 'Search results'));
+  import('./lm-web-lumise-search.js?v=search-page-1').then(({setupSearch}) => {
+    setupSearch(cards);
   });
 }

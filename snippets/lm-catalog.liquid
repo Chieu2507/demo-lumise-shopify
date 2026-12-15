@@ -1,11 +1,24 @@
-{% doc %}All Lumise product demos, using the same cards as Featured Products.{% enddoc %}
+{% doc %}All Lumise product demos, using the same cards as Featured Products.
+  @param {boolean} [search_page] - Show search results instead of the full catalog.
+{% enddoc %}
 <section class="lm-shell lm-featured lm-catalog" id="live-demos" aria-labelledby="CatalogTitle">
   <header class="lm-catalog-banner">
+    {% if search_page %}
+    <div class="lm-results-intro">
+      <nav aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> <span aria-hidden="true">/</span> Search</nav>
+      <h1 class="lm-section-title" id="CatalogTitle">Search <span class="lm-title-accent">products</span></h1>
+      <form action="{{ routes.search_url }}" method="get" role="search" aria-label="Search catalog">
+        <input aria-label="Search all products" type="search" name="q" maxlength="80" placeholder="T-shirts, mugs, tote bags…" value="{{ search.terms | escape }}">
+        <button class="lm-button lm-button--primary" type="submit">Search</button>
+      </form>
+    </div>
+    {% else %}
     <div>
       <nav aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> <span aria-hidden="true">/</span> Live demos</nav>
       <h1 class="lm-section-title" id="CatalogTitle">All <span class="lm-title-accent">products</span></h1>
       <p>Pick a product and try your own photo, text or artwork.</p>
     </div>
+    {% endif %}
     <div class="lm-catalog-prints" aria-hidden="true">
       {% for item in (1..3) %}
         {% case item %}
@@ -34,7 +47,13 @@
       </select>
     </div>
   </div>
-  <button type="button" class="lm-search-reset" hidden></button>
+  {% if search_page %}
+    <div class="lm-results-empty" hidden>
+      <h2>No products found</h2>
+      <p>Try a different keyword or browse all product demos.</p>
+      <a class="lm-button lm-button--secondary lm-button--outline" href="{{ routes.all_products_collection_url }}">Explore products</a>
+    </div>
+  {% endif %}
   <ul id="CatalogGrid" class="lm-featured-grid" role="list">
     {% render 'lm-catalog-cards' %}
     {% render 'lm-catalog-extras' %}

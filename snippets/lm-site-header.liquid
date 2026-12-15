@@ -259,9 +259,9 @@
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </header>
-      <form role="search" id="LumiseSearchForm">
+      <form role="search" id="LumiseSearchForm" method="get" action="{{ routes.search_url }}">
         <label for="LumiseQuickSearch" class="lm-visually-hidden">Search products</label>
-        <input id="LumiseQuickSearch" type="search" placeholder="T-shirts, mugs, tote bags…" autocomplete="off" enterkeyhint="search" autofocus maxlength="80">
+        <input id="LumiseQuickSearch" name="q" type="search" placeholder="T-shirts, mugs, tote bags…" autocomplete="off" enterkeyhint="search" autofocus maxlength="80">
         <button type="button" data-search-clear hidden>Clear</button>
       </form>
       <div class="lm-search-body">

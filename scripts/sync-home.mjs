@@ -41,6 +41,7 @@ function share(name, pattern) {
   html = html.replace(fragment, "{% render '" + name + "' %}");
 }
 html = html.replaceAll('https://demo.lumise.com/woocommerce/shop/', '{{ routes.all_products_collection_url }}')
+  .replaceAll('action="/search"', 'action="{{ routes.search_url }}"')
   .replaceAll('href="/cart"', 'href="{{ routes.cart_url }}"')
   .replaceAll('href="#live-demos" data-view-group="all"', 'href="{{ routes.all_products_collection_url }}"');
 share('lm-catalog-cards', /<li class="lm-featured-product"[\s\S]*?(?=\s*<\/ul>)/);
