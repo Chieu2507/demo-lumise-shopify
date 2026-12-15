@@ -129,7 +129,7 @@ function line(id, qty, onPage = false) {
   const photo = (preview || image.parentElement).querySelector('img').cloneNode();
   const label = document.createElement('span');
   const cost = document.createElement('small');
-  cost.textContent = !onPage && qty > 1 ? qty + ' × ' + price(cents) + ' = ' + price(cents * qty) : price(cents);
+  cost.textContent = price(cents);
   label.append(name, cost);
   product.append(photo, label);
   row.append(product);
@@ -140,7 +140,11 @@ function line(id, qty, onPage = false) {
       review = false;
       tabs[0].focus();
     }, 'Add ' + name + ' to cart'));
-  } else if (onPage || !review) {
+  } else if (review && !onPage) {
+    const quantity = document.createElement('span');
+    quantity.textContent = 'Qty: ' + qty;
+    row.append(quantity);
+  } else {
     const controls = document.createElement('div');
     controls.className = 'lm-qty';
     const adjust = delta => {
