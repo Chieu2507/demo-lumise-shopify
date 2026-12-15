@@ -113,7 +113,7 @@
 .lm-post-grid p { margin: 20px 0 10px; color: var(--lm-accent-ink); }
 .lm-post-grid h3 {
   margin: 0;
-  font: 500 22px/1.35 var(--lm-display-font);
+  font: 500 18px/1.35 var(--lm-display-font);
   letter-spacing: -.5px;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -132,7 +132,7 @@
   .lm-catalog-extra > header .lm-button { padding-inline: 0; border: none; min-height: 44px; background: transparent; color: var(--lm-accent-ink); }
   .lm-post-grid { grid-template-columns: 1fr; gap: 24px; }
   .lm-post-grid p { margin: 14px 0 6px; }
-  .lm-post-grid h3 { font-size: 18px; letter-spacing: -.3px; }
+  .lm-post-grid h3 { letter-spacing: -.3px; }
 }
 
 .lm-sort-picker {
