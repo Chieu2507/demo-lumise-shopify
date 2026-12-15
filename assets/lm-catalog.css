@@ -59,9 +59,13 @@
   .lm-catalog-banner h1 { margin: 12px 0 8px; }
   .lm-catalog-banner nav { font-size: 13px; }
   .lm-catalog-prints { display: none; }
-  .lm-catalog .lm-featured-filters { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .lm-catalog .lm-featured-filters button { flex: none; padding: 10px 15px; font-size: 14px; }
+  .lm-catalog .lm-featured-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lm-catalog .lm-featured-filters button { flex: 1 0 auto; padding: 10px 9px; font-size: 13px; }
   .lm-catalog-tools { margin-block: 16px; }
   .lm-catalog-sort select { font-size: 16px; }
   .lm-catalog .lm-featured-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 389px) {
+  .lm-catalog .lm-featured-filters { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .lm-catalog .lm-featured-filters button { padding-inline: 4px; }
 }
