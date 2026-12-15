@@ -48,9 +48,6 @@
 }
 .lm-catalog .lm-featured-grid { margin-top: 16px; }
 .lm-catalog .lm-featured-filters { gap: 8px; }
-@media (min-width: 1024px) {
-  .lm-catalog .lm-featured-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
-}
 @media (max-width: 960px) {
   .lm-catalog-sort { width: 100%; }
 }
