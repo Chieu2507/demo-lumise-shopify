@@ -229,15 +229,7 @@ if (page) {
     heading.focus({preventScroll: true});
     picks.scrollIntoView();
   }
-  for (const [index, card] of cards.entries()) {
-    card.hidden = index >= 5;
-    const id = card.querySelector('a').href;
-    card.append(button('Add to cart', () => {
-      change(id, 1);
-      page.querySelector('h1').focus({preventScroll: true});
-      page.scrollIntoView();
-    }, 'Add ' + catalog.get(id).name + ' to cart'));
-  }
+  cards.slice(5).forEach(card => { card.hidden = true; });
   document.querySelectorAll('[data-view-group]').forEach(link => {
     link.addEventListener('click', () => {
       const matches = cards.filter(card => card.dataset.productCategory === link.dataset.viewGroup);

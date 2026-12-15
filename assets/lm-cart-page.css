@@ -34,8 +34,6 @@
 .lm-basket-total strong { font: 600 22px var(--lm-display-font); }
 .lm-basket aside small { text-align: center; margin: -8px 0 0; }
 .lm-basket-picks { margin-top: clamp(48px,5vw,96px); }
-.lm-basket-picks .lm-featured-product > button { margin: 10px 0 0; padding: 10px; min-height: 44px; border: 1px solid var(--lm-border); border-radius: 30px; font: 500 15px var(--lm-font); color: var(--lm-accent-ink); background: white; cursor: pointer; transition: background .2s; }
-.lm-basket-picks .lm-featured-product > button:hover { background: var(--lm-mint); }
 @media(max-width: 850px) {
   .lm-basket-body:not([hidden]) { grid-template-columns: minmax(0,1fr); gap: 20px; }
   .lm-basket header { margin: 16px 0 22px; font-size: 14px; }
