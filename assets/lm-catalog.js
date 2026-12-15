@@ -47,3 +47,33 @@ setupSearch(products, (matches, query) => {
 catalog.querySelector('.lm-catalog-tools').hidden = false;
 filter('all');
 reorder();
+
+// Use the cart's history and keep copies out of the menu and filter datasets.
+const recentSection = document.querySelector('[data-catalog-recent]');
+const recentGrid = recentSection.querySelector('ul');
+const cardsByUrl = new Map(products.map(card => [card.querySelector('a').href, card]));
+function refreshRecent() {
+  let history;
+  try {
+    history = JSON.parse(localStorage.getItem('lumise.demo.cart.v1'))?.recent;
+  } catch { history = []; }
+  const urls = [...new Set(Array.isArray(history) ? history : [])]
+    .filter(url => cardsByUrl.has(url)).slice(0, 5);
+  const items = urls.map(url => {
+    const card = cardsByUrl.get(url).cloneNode(true);
+    card.removeAttribute('data-product-category');
+    card.removeAttribute('data-lm-reveal-waiting');
+    card.hidden = false;
+    return card;
+  });
+  recentGrid.replaceChildren(...items);
+  recentSection.hidden = !items.length;
+}
+window.addEventListener('pageshow', refreshRecent);
+window.addEventListener('storage', event => {
+  if (!event.key || event.key === 'lumise.demo.cart.v1') refreshRecent();
+});
+document.addEventListener('click', event => {
+  if (cardsByUrl.has(event.target.closest('a')?.href)) setTimeout(refreshRecent, 0);
+}, true);
+refreshRecent();
