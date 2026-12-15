@@ -63,7 +63,15 @@
 .lm-cart-line .lm-cart-design > div > :is(a,button) { display:inline-flex; align-items:center; min-height:30px; padding:0; background:none; border:0; font:500 14px/1.4 var(--lm-font); color:var(--lm-accent); cursor:pointer; }
 .lm-tee-photo { position:relative; container-type:inline-size; }
 .lm-tee-photo img { width:100%; height:auto; display:block; border-radius:20px; }
-.lm-tee-photo span { position:absolute; top:62%; left:35%; width:30%; color:#ebd9b9; font:600 1.75cqw/1.2 var(--lm-display-font); letter-spacing:.03em; text-align:center; overflow-wrap:anywhere; }
+.lm-tee-photo span { position:absolute; top:62%; left:34%; width:32%; color:var(--tee-ink,#ebd9b9); font:600 3cqw/1.2 var(--lm-display-font); letter-spacing:.01em; text-align:center; white-space:nowrap; }
 .lm-design-preview { width:min(94vw,82dvh,720px); padding:0; margin:auto; border:none; border-radius:20px; }
 .lm-design-preview::backdrop { background:rgb(10 20 29 / .55); }
 .lm-design-preview button { position:absolute; right:12px; top:12px; border:none; border-radius:50%; width:44px; height:44px; font-size:24px; background:white; cursor:pointer; }
+
+.lm-tee [data-ink="Cream"], .lm-design-preview [data-ink="Cream"] { --tee-ink:#ebd9b9; }
+.lm-tee [data-ink="Mint"], .lm-design-preview [data-ink="Mint"] { --tee-ink:#91e4cb; }
+.lm-tee [data-ink="Peach"], .lm-design-preview [data-ink="Peach"] { --tee-ink:#ffa98c; }
+.lm-tee [data-ink="Sky"], .lm-design-preview [data-ink="Sky"] { --tee-ink:#a5c8ff; }
+.lm-tee [data-ink="White"], .lm-design-preview [data-ink="White"] { --tee-ink:white; }
+:is(.lm-tee,.lm-design-preview) span[data-lettering="Classic"] { font-family:Georgia,serif; font-style:italic; }
+:is(.lm-tee,.lm-design-preview) span[data-lettering="Bold"] { font-family:Impact,'Arial Black',sans-serif; font-weight:900; text-transform:uppercase; }

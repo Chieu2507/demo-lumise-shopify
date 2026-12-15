@@ -144,6 +144,18 @@ for (const group of document.querySelectorAll('.lm-mega-side [data-collection]')
   find('[data-cart-collections]').append(link);
 }
 
+function applyPrint(el, properties) {
+  el.textContent = properties.Message;
+  el.dataset.ink = properties['Ink color'] || 'Cream';
+  el.dataset.lettering = properties.Lettering || 'Modern';
+  // Reserve the same printable width in the gallery and cart preview.
+  if (el.hasAttribute('data-proof')) return;
+  el.style.fontSize = '3cqw';
+  if (el.scrollWidth > el.clientWidth && el.clientWidth) {
+    el.style.fontSize = (2.95 * el.clientWidth / el.scrollWidth) + 'cqw';
+  }
+}
+
 function previewDesign(item, view = 'front') {
   const modal = document.createElement('dialog');
   modal.className = 'lm-design-preview';
@@ -155,13 +167,14 @@ function previewDesign(item, view = 'front') {
   img.src = item.image;
   img.alt = item.product_title;
   const caption = document.createElement('span');
-  caption.textContent = item.properties.Message;
+
   frame.append(img, caption);
   modal.append(frame, button('×', () => modal.close(), 'Close preview'));
   modal.onclose = () => modal.remove();
   modal.onclick = e => { if (e.target === modal) modal.close(); };
   document.body.append(modal);
   modal.showModal();
+  applyPrint(caption, item.properties);
 }
 
 function line(id, item, onPage = false) {
@@ -196,6 +209,11 @@ function line(id, item, onPage = false) {
     const message = document.createElement('small');
     message.textContent = [item.properties.Size && 'Size ' + item.properties.Size, item.properties.Message].filter(Boolean).join(' · ');
     label.append(message);
+    if (item.properties.Lettering) {
+      const print = document.createElement('small');
+      print.textContent = [item.properties.Lettering, item.properties['Ink color']].filter(Boolean).join(' · ');
+      label.append(print);
+    }
   }
   const controls = document.createElement('div');
   controls.className = 'lm-qty';
@@ -274,6 +292,7 @@ function setupTee() {
     stage.dataset.view = view;
     model.hidden = view !== 'model';
     photo.hidden = !model.hidden;
+    if (!photo.hidden) applyPrint(photo.querySelector('[data-caption]'), design());
     for (const el of views) el.setAttribute('aria-pressed', String(el.dataset.view === view));
   }
   for (const el of views) el.onclick = () => showView(el.dataset.view);
@@ -287,22 +306,34 @@ function setupTee() {
     const index = views.findIndex(el => el.dataset.view === stage.dataset.view);
     showView(views[(index + views.length - Math.sign(dx)) % views.length].dataset.view);
   });
+  function design() {
+    return {
+      Message: input.value.trim(),
+      Size: tee.elements.size.value,
+      Lettering: tee.elements.lettering.value,
+      'Ink color': tee.elements.ink.value
+    };
+  }
   function enlarge(view) {
     const image = view === 'model' ? model : photo.querySelector('img');
-    previewDesign({image:image.src, product_title:image.alt, properties:{Message:view === 'model' ? '' : input.value.trim()}}, view);
+    previewDesign({image:image.src, product_title:image.alt, properties:view === 'model' ? {Message:''} : design()}, view);
   }
   stage.querySelector('button').onclick = () => enlarge(stage.dataset.view);
   tee.querySelector('[data-preview-tee]').onclick = () => enlarge('front');
   const [minus, plus] = tee.querySelectorAll('.tee-stepper button');
   function sync() {
     minus.disabled = !(quantity.valueAsNumber > 1);
-    photo.querySelector('[data-caption]').textContent = input.value.trim();
+    const properties = design();
+    applyPrint(photo.querySelector('[data-caption]'), properties);
+    applyPrint(tee.querySelector('[data-proof]'), properties);
+    tee.querySelector('[data-ink-label]').textContent = properties['Ink color'];
     tee.querySelector('#TeeCount').textContent = input.value.length + ' / ' + input.maxLength;
   }
   minus.onclick = () => { quantity.stepDown(); sync(); };
   plus.onclick = () => { quantity.stepUp(); sync(); };
   quantity.oninput = sync;
-  input.oninput = () => { showView('front'); sync(); };
+  tee.querySelector('.tee-custom').oninput = () => { showView('front'); sync(); };
+  document.fonts.ready.then(sync);
   if (editKey && !item) {
     submit.disabled = true;
     return report('This design has changed. Please reopen it from your cart.');
@@ -310,6 +341,8 @@ function setupTee() {
   if (item) {
     input.value = item.properties.Message;
     if (item.properties.Size) tee.elements.size.value = item.properties.Size;
+    tee.elements.lettering.value = item.properties.Lettering || 'Modern';
+    tee.elements.ink.value = item.properties['Ink color'] || 'Cream';
     quantity.value = item.quantity;
     submit.firstChild.textContent = 'Update cart';
     const caption = submit.querySelector('.lm-fill-caption');
@@ -321,7 +354,7 @@ function setupTee() {
     event.preventDefault();
     if (submit.disabled || busy) return;
     perform(async () => {
-      const properties = {...item?.properties, Message:input.value.trim(), Size:tee.elements.size.value};
+      const properties = {...item?.properties, ...design()};
       const count = quantity.valueAsNumber;
       submit.disabled = true;
       try {

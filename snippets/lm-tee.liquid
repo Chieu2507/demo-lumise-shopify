@@ -18,7 +18,7 @@
     <div class="tee-stage" data-view="front">
       <div class="lm-tee-photo">
         {{ product.featured_image | image_url: width: 1000 | image_tag: loading: 'eager', alt: product.title, widths: '480,720,1000', sizes: '(max-width: 800px) 100vw, 50vw' }}
-        <span data-caption></span>
+        <span data-caption>Best friends</span>
       </div>
       <img src="{{ lifestyle }}" width="1000" height="1000" alt="The Otis T-shirt worn by a model" hidden>
       <button type="button" aria-label="Enlarge photo" aria-haspopup="dialog">
@@ -34,7 +34,7 @@
   <form data-tee data-variant="{{ variant.id }}" data-available="{{ variant.available }}">
     <h1 id="TeeTitle">{{ product.title | escape }}</h1>
     <strong>{{ variant.price | money_with_currency }}</strong>
-    <p>Give Otis a new catchphrase. Your message appears just below his portrait on this navy tee.</p>
+    <p>Add your own words below Otis’s portrait.</p>
     <fieldset>
       <legend>Size</legend>
       <div class="tee-sizes">
@@ -43,14 +43,38 @@
         {% endfor %}
       </div>
     </fieldset>
-    <div class="tee-field">
+    <section class="tee-custom" aria-labelledby="TeePersonalize">
+      <div class="tee-field">
+        <h2 id="TeePersonalize">Personalize your tee</h2>
+        <button type="button" data-preview-tee aria-haspopup="dialog"><svg width="18" height="18" aria-hidden="true"><use href="{{ icons }}#eye"/></svg>Preview</button>
+      </div>
       <label for="TeeMessage">Your message</label>
-      <button type="button" data-preview-tee aria-haspopup="dialog"><svg width="18" height="18" aria-hidden="true"><use href="{{ icons }}#eye"/></svg>Preview design</button>
-    </div>
-    <div class="tee-input">
-      <input id="TeeMessage" required maxlength="16" pattern=".*\S.*" placeholder="e.g. Best friends" autocomplete="off" aria-describedby="TeeCount">
-      <span id="TeeCount">0 / 16</span>
-    </div>
+      <div class="tee-input">
+        <input id="TeeMessage" required maxlength="16" pattern=".*\S.*" value="Best friends" placeholder="Enter a short message" autocomplete="off" aria-describedby="TeeCount">
+        <span id="TeeCount">12 / 16</span>
+      </div>
+      <div class="tee-options">
+        <fieldset>
+          <legend>Lettering</legend>
+          <div class="tee-type">
+            {% assign lettering = 'Modern,Classic,Bold' | split: ',' %}
+            {% for style in lettering %}
+              <label><input type="radio" name="lettering" value="{{ style }}" aria-label="{{ style }}" {% if forloop.first %}checked{% endif %}><span data-lettering="{{ style }}" title="{{ style }}">Aa</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Ink color <span data-ink-label>Cream</span></legend>
+          <div class="tee-colors">
+            {% assign inks = 'Cream,Mint,Peach,Sky,White' | split: ',' %}
+            {% for ink in inks %}
+              <label><input type="radio" name="ink" value="{{ ink }}" aria-label="{{ ink }}" {% if forloop.first %}checked{% endif %}><span data-ink="{{ ink }}" title="{{ ink }}"></span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+      </div>
+      <div class="tee-proof" aria-hidden="true"><span data-proof></span></div>
+    </section>
     <p role="alert"></p>
     <div class="tee-buy">
       <div class="tee-stepper">
@@ -66,7 +90,7 @@
     </details>
     <details>
       <summary>Can I change my design?</summary>
-      <p>Yes. Open your cart and choose Edit design to change the message or size before checkout. To order two different messages, add each shirt separately.</p>
+      <p>Yes. Open your cart and choose Edit design to adjust your lettering, ink color, message or size before checkout. To order two different messages, add each shirt separately.</p>
     </details>
   </form>
 </section>

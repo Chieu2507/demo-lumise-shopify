@@ -4,7 +4,7 @@
 .tee-path a { color:inherit; text-decoration:none; }
 .tee-path a:hover { color:var(--lm-accent); }
 .tee-path [aria-current] { color:var(--lm-ink); }
-.lm-tee { display:grid; grid-template-columns:1.32fr 1fr; gap:clamp(36px,5vw,88px); align-items:start; color:var(--lm-ink); }
+.lm-tee { display:grid; grid-template-columns:1.27fr 1fr; gap:clamp(36px,5vw,88px); align-items:start; color:var(--lm-ink); }
 .lm-tee :is(form,.tee-gallery) { min-width:0; }
 .tee-gallery { display:grid; grid-template-columns:clamp(64px,6vw,88px) minmax(0,1fr); gap:16px; }
 .tee-stage { grid-area:1/2; position:relative; border-radius:22px; overflow:hidden; background:#f3f8f7; aspect-ratio:1; }
@@ -21,27 +21,55 @@
 .lm-tee form { padding-top:6px; }
 .lm-tee h1 { margin:0 0 14px; font:600 clamp(32px,3.1vw,48px)/1.08 var(--lm-display-font); letter-spacing:-.045em; text-wrap:balance; }
 .lm-tee strong { font:500 24px/1.3 var(--lm-display-font); letter-spacing:-.03em; color:var(--lm-accent); }
-.lm-tee p { font-size:16px; line-height:1.55; margin:14px 0 22px; color:var(--lm-muted); text-wrap:pretty; }
+.lm-tee p { font-size:16px; line-height:1.55; margin:10px 0 18px; color:var(--lm-muted); text-wrap:pretty; }
 .lm-tee fieldset { border:none; padding:0; margin:0 0 14px; }
-.lm-tee legend, .tee-field label, .lm-tee summary { font:500 16px/1.45 var(--lm-display-font); letter-spacing:-.02em; padding:0; }
+.lm-tee legend, .tee-custom > label, .lm-tee summary { font:500 16px/1.45 var(--lm-display-font); letter-spacing:-.02em; padding:0; }
 .tee-sizes, .tee-field, .tee-buy, .tee-stepper, .tee-field button { display:flex; align-items:center; gap:10px; }
-.tee-sizes { margin-top:12px; }
+.tee-sizes { margin-top:10px; }
 .tee-sizes label { position:relative; width:min(60px,18%); }
 .tee-sizes input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; margin:0; }
 .tee-sizes span { display:grid; place-items:center; border:1px solid var(--lm-border); height:44px; border-radius:12px; font-weight:500; transition:background .2s,border-color .2s; }
 .tee-sizes input:checked + span { background:var(--lm-mint); color:var(--lm-accent); border-color:currentColor; }
 .tee-sizes input:hover + span { border-color:var(--lm-accent); }
 .tee-sizes input:focus-visible + span { outline:2px solid var(--lm-accent); outline-offset:3px; }
-.tee-field { justify-content:space-between; margin-bottom:4px; }
+.tee-field { justify-content:space-between; margin-bottom:12px; }
 .tee-field button { gap:6px; font-size:14px; min-height:44px; color:var(--lm-accent); font-weight:500; }
-.tee-field button:hover { text-decoration:underline; text-underline-offset:4px; }
-.tee-input { position:relative; }
+.tee-custom { margin-top:22px; border:1px solid #dce9e7; border-radius:20px; padding:14px clamp(16px,1.6vw,24px) 20px; background:#f5faf9; container-type:inline-size; }
+.tee-field h2 { font:600 21px/1.2 var(--lm-display-font); letter-spacing:-.035em; margin:0; }
+.tee-field button { background:white; border:1px solid #c8ddda; border-radius:30px; padding-inline:15px; min-height:40px; }
+.tee-field button:hover { background:var(--lm-mint); text-decoration:none; }
+.tee-custom :is(legend,label) { font-size:14px; font-weight:500; }
+.tee-input { position:relative; margin-top:7px; }
+.tee-options { display:flex; flex-wrap:wrap; column-gap:clamp(20px,7cqw,44px); row-gap:10px; margin-top:16px; }
+.tee-options fieldset { margin:0; min-width:0; }
+.tee-options legend { margin-bottom:6px; }
+.tee-options legend span { color:var(--lm-muted); margin-left:5px; font:400 14px var(--lm-font); }
+.tee-type, .tee-colors { display:flex; }
+.tee-type { gap:7px; }
+.tee-options label { position:relative; display:grid; place-items:center; width:44px; height:44px; }
+.tee-options input { position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.tee-type span { background:white; font:500 19px var(--lm-display-font); border:1px solid var(--lm-border); width:100%; height:100%; display:grid; place-items:center; border-radius:10px; }
+.tee-type input:checked + span { border-color:var(--lm-accent); color:var(--lm-accent); background:var(--lm-mint); }
+.tee-colors span { background:var(--tee-ink); width:32px; height:32px; border-radius:50%; border:1px solid #16072f15; }
+.tee-colors input:checked + span { outline:2px solid var(--lm-accent); outline-offset:3px; }
+.tee-options input:hover + span { border-color:var(--lm-accent); }
+.tee-options input:focus-visible + span { outline:2px solid var(--lm-ink); outline-offset:3px; }
+.tee-proof { display:none; }
+@media(max-width:800px) {
+  .tee-proof { margin-top:14px; text-align:center; border-radius:10px; background:#182134; padding:12px 4px; display:grid; place-items:center; min-height:52px; }
+  .tee-proof span { color:var(--tee-ink); font:600 min(5.5cqw,21px)/1.2 var(--lm-display-font); overflow-wrap:anywhere; }
+}
+@container(max-width:385px) {
+  .tee-field h2 { font-size:18px; }
+  .tee-field button { padding-inline:10px; }
+}
+
 .tee-input input { font:inherit; font-size:16px; padding:14px 78px 14px 16px; width:100%; height:54px; border:1px solid var(--lm-border); border-radius:12px; }
 .tee-input input:focus { outline:2px solid var(--lm-accent); outline-offset:-2px; }
 .tee-input span { position:absolute; right:16px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--lm-muted); pointer-events:none; }
 .lm-tee [role=alert]:empty { display:none; }
 .lm-tee [role=alert] { color:#972438; }
-.tee-buy { gap:14px; margin-block:24px 28px; }
+.tee-buy { gap:14px; margin-block:18px 24px; }
 .tee-stepper { background:var(--lm-surface); gap:0; border-radius:50px; }
 .tee-stepper button { width:44px; height:54px; font-size:20px; }
 .tee-stepper input { width:40px; appearance:textfield; border:0; font:500 16px var(--lm-font); background:none; text-align:center; padding:0; }
@@ -55,7 +83,7 @@
 .lm-tee summary::after { content:'+'; font:400 23px var(--lm-font); }
 .lm-tee details[open] summary::after { content:'−'; }
 .lm-tee details p { margin-top:0; }
-@media(min-width:801px) and (min-height:850px) { .tee-gallery { position:sticky; top:108px; } }
+@media(min-width:801px) and (min-height:730px) { .tee-gallery { position:sticky; top:108px; } }
 @media(max-width:1100px) {
   .tee-gallery { grid-template-columns:1fr; gap:10px; }
   .tee-stage { grid-area:1/1; }
