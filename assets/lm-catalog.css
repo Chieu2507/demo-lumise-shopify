@@ -199,6 +199,8 @@
   padding: 5px;
 }
 .lm-results-intro form:focus-within { border-color: var(--lm-accent); }
+.lm-results-intro input:focus { outline: none; }
+.lm-results-intro input::-webkit-search-cancel-button { display: none; }
 .lm-results-intro input {
   flex: 1;
   min-width: 0;
