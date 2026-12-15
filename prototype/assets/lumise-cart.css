@@ -58,3 +58,4 @@
   .lm-cart-line > button { padding-inline: 12px; }
   .lm-cart-scroll { padding-block: 18px; gap: 10px; }
 }
+.lm-cart .lm-view-cart { display: block; text-align: center; margin-top: 8px; padding: 10px; font-weight: 500; color: var(--lm-accent-ink); text-underline-offset: 4px; }

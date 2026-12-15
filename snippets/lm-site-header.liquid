@@ -308,6 +308,7 @@
           <h2>Your cart is<br>currently empty.</h2>
           <p>Not sure where to start?<br>Try these collections.</p>
           <div data-cart-collections></div>
+          <a class="lm-view-cart" href="{{ routes.cart_url }}">View cart</a>
         </div>
         <div class="lm-cart-content" hidden>
           <div class="lm-cart-scroll">
@@ -326,6 +327,7 @@
             <div><span>Subtotal</span><strong data-total></strong></div>
             <p>Demo cart · No payment will be taken.</p>
             <button type="button" class="lm-button lm-button--primary" data-review>Review order →</button>
+            <a class="lm-view-cart" href="{{ routes.cart_url }}">View cart</a>
           </footer>
         </div>
       </div>

@@ -41,6 +41,7 @@ function share(name, pattern) {
   html = html.replace(fragment, "{% render '" + name + "' %}");
 }
 html = html.replaceAll('https://demo.lumise.com/woocommerce/shop/', '{{ routes.all_products_collection_url }}')
+  .replaceAll('href="/cart"', 'href="{{ routes.cart_url }}"')
   .replaceAll('href="#live-demos" data-view-group="all"', 'href="{{ routes.all_products_collection_url }}"');
 share('lm-catalog-cards', /<li class="lm-featured-product"[\s\S]*?(?=\s*<\/ul>)/);
 share('lm-site-header', /<a href="#MainContent"[\s\S]*?(?=\s*<main id="MainContent")/);
@@ -52,6 +53,7 @@ if (parts.length !== names.length) throw Error('Check homepage sections');
 const sections = {};
 parts.forEach((part,i) => {
   const id = names[i].toLowerCase().replaceAll(' ','_');
+  if (id === 'featured_products') part = part.replace('</ul>', "</ul>\n        <template data-cart-extras>{% render 'lm-catalog-extras' %}</template>");
   const type = 'lm-web-' + id.replaceAll('_','-');
   sections[id] = {type,settings:{}};
   const schema = {name:names[i],class:'lm-web-section',settings:[]};

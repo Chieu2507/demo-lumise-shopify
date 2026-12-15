@@ -1,0 +1,31 @@
+<section class="lm-shell lm-basket" aria-labelledby="BasketTitle">
+  <nav aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / Cart</nav>
+  <header>
+    <h1 id="BasketTitle" class="lm-section-title" tabindex="-1">Your <span class="lm-title-accent">cart</span></h1>
+    <a href="{{ routes.all_products_collection_url }}">Continue shopping →</a>
+  </header>
+  <div class="lm-basket-empty" data-empty>
+    <svg width="52" height="52" aria-hidden="true"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#shopping-cart"/></svg>
+    <h2>Your cart is empty</h2>
+    <p>Pick a product below or explore all the demos.</p>
+    <a class="lm-button lm-button--primary" href="{{ routes.all_products_collection_url }}">Explore products →</a>
+  </div>
+  <div class="lm-basket-body" hidden>
+    <div data-page-lines></div>
+    <aside aria-labelledby="BasketSummary">
+      <h2 id="BasketSummary">Order summary</h2>
+      <div class="lm-shipping"><p></p><progress max="4000" aria-label="Free shipping progress"></progress></div>
+      <label>Order note<textarea maxlength="500" rows="2" placeholder="Add a note to your order"></textarea></label>
+      <div class="lm-basket-total" role="status"><span></span><strong></strong></div>
+      <button class="lm-button lm-button--primary" type="button" aria-haspopup="dialog">Review order →</button>
+      <small>Demo only · No payment will be taken.</small>
+    </aside>
+  </div>
+</section>
+<section class="lm-shell lm-featured lm-catalog-extra lm-basket-picks" id="live-demos" aria-labelledby="BasketPicks">
+  <header><h2 id="BasketPicks" class="lm-section-title" tabindex="-1">You may <span class="lm-title-accent">also like</span></h2></header>
+  <ul class="lm-featured-grid" role="list">
+    {% render 'lm-catalog-cards' %}
+    {% render 'lm-catalog-extras' %}
+  </ul>
+</section>

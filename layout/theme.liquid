@@ -1,4 +1,8 @@
 {%- liquid
+  assign demo_cart = false
+  if request.page_type == 'cart' and cart.item_count == 0 and template.suffix == blank
+    assign demo_cart = true
+  endif
   assign redirect_catalog = false
   if request.page_type == 'blog' or request.page_type == 'article' or request.page_type == 'list-collections'
     unless request.design_mode
@@ -20,14 +24,17 @@
   </head>
   <body><a href="{{ routes.all_products_collection_url }}">Explore products</a></body>
 </html>
-{% elsif request.page_type == '404' or request.page_type == 'collection' and collection.handle == 'all' and template.suffix == blank %}
+{% elsif demo_cart or request.page_type == '404' or request.page_type == 'collection' and collection.handle == 'all' and template.suffix == blank %}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
-    {% if request.page_type == '404' %}
+    {% if demo_cart %}
+      <title>Your cart | Lumise</title>
+      <meta name="robots" content="noindex">
+    {% elsif request.page_type == '404' %}
       {% unless request.design_mode %}
         <script>
           // Shopify can render unknown blog handles without a Liquid request path.
@@ -60,7 +67,9 @@
     <script src="{{ 'lm-web-lumise-entrance.js' | asset_url }}" defer></script>
     <link rel="canonical" href="{{ canonical_url }}">
     {{ 'lm-catalog.css' | asset_url | stylesheet_tag }}
-    {% if request.page_type == '404' %}
+    {% if demo_cart %}
+      {{ 'lm-cart-page.css' | asset_url | stylesheet_tag }}
+    {% elsif request.page_type == '404' %}
       {{ 'lm-404.css' | asset_url | stylesheet_tag }}
       <script type="module" src="{{ 'lm-404.js' | asset_url }}"></script>
     {% else %}
@@ -70,7 +79,13 @@
   </head>
   <body class="lumise-home lm-scheme lm-scheme--scheme-lumise-cloud" id="top" data-homepage-rebuild>
     {% render 'lm-site-header' %}
-    <main id="MainContent" tabindex="-1">{{ content_for_layout }}</main>
+    <main id="MainContent" tabindex="-1">
+      {% if demo_cart %}
+        {% render 'lm-cart-page' %}
+      {% else %}
+        {{ content_for_layout }}
+      {% endif %}
+    </main>
     {% render 'lm-site-footer' %}
   </body>
 </html>
