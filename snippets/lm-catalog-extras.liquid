@@ -1,0 +1,31 @@
+{% comment %}Collection-only demos. Each fragment keeps a distinct cart and history key for the shared editor.{% endcomment %}
+{% capture demos %}
+Floral Name Tote|accessories|18|lm-web-lumise-collection-bag-small|stores/bags/product/everyday-cotton-tote
+Best Friends Photo Mug|drinkware|8|lm-web-lumise-collection-mug-small|woocommerce/product/cup
+Pet Portrait Tee|apparel|8|lm-web-lumise-collection-tee-small|woocommerce/product/tshirt
+Striped Pet Phone Case|accessories|19|lm-web-lumise-collection-phone-small|woocommerce/product/phone-case
+Wedding Photo Card|accessories|5|lm-web-lumise-collection-print-small|woocommerce/product/greeting-card
+Floral Baby Bodysuit|apparel|29|lumise-featured-baby-shirt|woocommerce/product/baby-shirt
+Black Enamel Mug|drinkware|18|lumise-featured-enamel-camping-mug|stores/mugs/product/enamel-camping-mug
+Wedding Favor Stickers|accessories|3|lumise-featured-sticker|woocommerce/product/sticker
+Red Trim Team Jersey|apparel|59|lumise-featured-football-jersey|woocommerce/product/football-jersey
+Keepsake Photo Book|accessories|79|lumise-featured-photobook|woocommerce/product/photobook
+{% endcapture %}
+{% assign rows = demos | strip | newline_to_br | split: '<br />' %}
+{% for row in rows %}
+  {% assign fields = row | strip | split: '|' %}
+  <li class="lm-featured-product" data-product-category="{{ fields[1] }}">
+    <a class="lm-featured-card" href="https://demo.lumise.com/{{ fields[4] }}/#{{ fields[0] | handleize }}">
+      <div class="lm-featured-image">
+        <img class="lm-product-primary" src="{{ fields[3] | append: '.webp' | asset_url }}" width="640" height="640" alt="" loading="lazy" decoding="async">
+      </div>
+      <div class="lm-featured-info">
+        <h3>{{ fields[0] | escape }}</h3>
+        <div class="lm-featured-meta">
+          <p>${{ fields[2] }}.00</p>
+          <span class="lm-featured-action"><span>View Demo</span> <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#arrow-right"/></svg></span>
+        </div>
+      </div>
+    </a>
+  </li>
+{% endfor %}

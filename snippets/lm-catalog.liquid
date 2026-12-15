@@ -35,7 +35,10 @@
     </div>
   </div>
   <button type="button" class="lm-search-reset" hidden></button>
-  <ul id="CatalogGrid" class="lm-featured-grid" role="list">{% render 'lm-catalog-cards' %}</ul>
+  <ul id="CatalogGrid" class="lm-featured-grid" role="list">
+    {% render 'lm-catalog-cards' %}
+    {% render 'lm-catalog-extras' %}
+  </ul>
   <div class="lm-catalog-more" hidden>
     <p aria-live="polite" aria-atomic="true"></p>
     <progress aria-label="Products shown"></progress>
