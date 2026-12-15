@@ -89,8 +89,12 @@
 .lm-post-grid p { margin: 20px 0 10px; color: var(--lm-accent-ink); }
 .lm-post-grid h3 {
   margin: 0;
-  font: var(--lm-weight-section) clamp(19px,1.55vw,28px)/1.22 var(--lm-display-font);
-  letter-spacing: -.035em;
+  font: 500 22px/1.35 var(--lm-display-font);
+  letter-spacing: -.5px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   text-wrap: balance;
 }
 .lm-post-grid a:is(:hover,:focus-visible) h3 { color: var(--lm-accent-ink); }
@@ -104,4 +108,5 @@
   .lm-catalog-extra > header .lm-button { padding-inline: 0; border: none; min-height: 44px; background: transparent; color: var(--lm-accent-ink); }
   .lm-post-grid { grid-template-columns: 1fr; gap: 24px; }
   .lm-post-grid p { margin: 14px 0 6px; }
+  .lm-post-grid h3 { font-size: 18px; letter-spacing: -.3px; }
 }
