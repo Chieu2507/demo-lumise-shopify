@@ -1,21 +1,79 @@
-{% assign variant = product.selected_or_first_available_variant %}
+{% doc %}
+  Personalized Otis tee, with size and caption stored as line item properties.
+  @param {product} product - The Shopify T-shirt product.
+{% enddoc %}
+{% liquid
+  assign variant = product.selected_or_first_available_variant
+  assign icons = 'lm-web-lumise-heroicons.svg' | asset_url
+  assign lifestyle = 'lm-web-featured-products-catalog-otis-tee-lifestyle.webp' | asset_url
+  assign sizes = 'S,M,L,XL,2XL' | split: ','
+%}
+<nav class="lm-shell tee-path" aria-label="Breadcrumb">
+  <a href="{{ routes.root_url }}">Home</a><span>/</span>
+  <a href="{{ routes.all_products_collection_url }}">All products</a><span>/</span>
+  <span aria-current="page">{{ product.title | escape }}</span>
+</nav>
 <section class="lm-shell lm-tee" aria-labelledby="TeeTitle">
-  <div class="lm-tee-photo">
-    {{ product.featured_image | image_url: width: 1000 | image_tag: loading: 'eager', alt: product.title }}
-    <span data-caption></span>
+  <div class="tee-gallery">
+    <div class="tee-stage" data-view="front">
+      <div class="lm-tee-photo">
+        {{ product.featured_image | image_url: width: 1000 | image_tag: loading: 'eager', alt: product.title, widths: '480,720,1000', sizes: '(max-width: 800px) 100vw, 50vw' }}
+        <span data-caption></span>
+      </div>
+      <img src="{{ lifestyle }}" width="1000" height="1000" alt="The Otis T-shirt worn by a model" hidden>
+      <button type="button" aria-label="Enlarge photo" aria-haspopup="dialog">
+        <svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5M7 10h6m-3-3v6"/></svg>
+      </button>
+    </div>
+    <div class="tee-thumbs" role="group" aria-label="Product images">
+      <button type="button" data-view="front" aria-label="Front view" aria-pressed="true">{{ product.featured_image | image_url: width: 180 | image_tag: alt: '' }}</button>
+      <button type="button" data-view="model" aria-label="On model" aria-pressed="false"><img src="{{ lifestyle }}" width="1000" height="1000" alt=""></button>
+      <button type="button" data-view="detail" aria-label="Print detail" aria-pressed="false">{{ product.featured_image | image_url: width: 500 | image_tag: alt: '' }}</button>
+    </div>
   </div>
-  <form data-tee data-variant="{{ variant.id }}">
-    <a href="{{ routes.all_products_collection_url }}">← All products</a>
-    <h1 class="lm-section-title" id="TeeTitle">{{ product.title | escape }}</h1>
+  <form data-tee data-variant="{{ variant.id }}" data-available="{{ variant.available }}">
+    <h1 id="TeeTitle">{{ product.title | escape }}</h1>
     <strong>{{ variant.price | money_with_currency }}</strong>
-    <p>Add a short message below the portrait of Otis. See how it looks as you type.</p>
-    <label for="TeeMessage">Your message</label>
-    <input id="TeeMessage" required maxlength="16" pattern=".*\S.*" placeholder="Best friends" autocomplete="off">
+    <p>Give Otis a new catchphrase. Your message appears just below his portrait on this navy tee.</p>
+    <fieldset>
+      <legend>Size</legend>
+      <div class="tee-sizes">
+        {% for size in sizes %}
+          <label><input type="radio" name="size" value="{{ size }}" required {% if size == 'M' %}checked{% endif %}><span>{{ size }}</span></label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <div class="tee-field">
+      <label for="TeeMessage">Your message</label>
+      <button type="button" data-preview-tee aria-haspopup="dialog"><svg width="18" height="18" aria-hidden="true"><use href="{{ icons }}#eye"/></svg>Preview design</button>
+    </div>
+    <div class="tee-input">
+      <input id="TeeMessage" required maxlength="16" pattern=".*\S.*" placeholder="e.g. Best friends" autocomplete="off" aria-describedby="TeeCount">
+      <span id="TeeCount">0 / 16</span>
+    </div>
     <p role="alert"></p>
-    <button type="submit" class="lm-button lm-button--primary" disabled>{% if variant.available %}Add to cart{% else %}Sold out{% endif %}</button>
+    <div class="tee-buy">
+      <div class="tee-stepper">
+        <button type="button" aria-label="Decrease quantity" disabled>−</button>
+        <input type="number" name="quantity" min="1" value="1" required aria-label="Quantity" inputmode="numeric">
+        <button type="button" aria-label="Increase quantity">+</button>
+      </div>
+      <button type="submit" class="lm-button lm-button--primary" disabled>{% if variant.available %}Add to cart{% else %}Sold out{% endif %}<svg width="20" height="20" aria-hidden="true"><use href="{{ icons }}#shopping-bag"/></svg></button>
+    </div>
+    <details>
+      <summary>Product details</summary>
+      <p>Navy crew neck with short sleeves and a golden retriever print. The OTIS lettering and portrait stay fixed. You can add up to 16 characters underneath.</p>
+    </details>
+    <details>
+      <summary>Can I change my design?</summary>
+      <p>Yes. Open your cart and choose Edit design to change the message or size before checkout. To order two different messages, add each shirt separately.</p>
+    </details>
   </form>
 </section>
 <section class="lm-shell lm-featured lm-catalog-extra" id="live-demos">
-  <h2 class="lm-section-title">More to <span class="lm-title-accent">personalize</span></h2>
+  <header>
+    <h2 class="lm-section-title" tabindex="-1">More to <span class="lm-title-accent">personalize</span></h2>
+    <a class="lm-button lm-button--secondary" href="{{ routes.all_products_collection_url }}">View all →</a>
+  </header>
   <ul class="lm-featured-grid" role="list">{% render 'lm-catalog-cards' %}{% render 'lm-catalog-extras' %}</ul>
 </section>

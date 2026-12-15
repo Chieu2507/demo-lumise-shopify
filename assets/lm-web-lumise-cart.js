@@ -109,7 +109,7 @@ for (const el of checkout) el.onclick = () => perform(async () => {
   await saveNote();
   location.assign(root + 'checkout');
 });
-window.addEventListener('pageshow', event => { if (event.persisted) perform(refresh); });
+window.addEventListener('pageshow', event => { if (event.persisted) perform(async () => { await refresh(); if (tee) setupTee(); }); });
 
 function selectTab(tab) {
   for (const button of tabs) {
@@ -144,12 +144,13 @@ for (const group of document.querySelectorAll('.lm-mega-side [data-collection]')
   find('[data-cart-collections]').append(link);
 }
 
-function previewDesign(item) {
+function previewDesign(item, view = 'front') {
   const modal = document.createElement('dialog');
   modal.className = 'lm-design-preview';
   modal.setAttribute('aria-label','Preview design');
   const frame = document.createElement('div');
   frame.className = 'lm-tee-photo';
+  modal.dataset.view = view;
   const img = new Image();
   img.src = item.image;
   img.alt = item.product_title;
@@ -193,7 +194,7 @@ function line(id, item, onPage = false) {
     info.append(product, actions);
     row.replaceChildren(info);
     const message = document.createElement('small');
-    message.textContent = item.properties.Message;
+    message.textContent = [item.properties.Size && 'Size ' + item.properties.Size, item.properties.Message].filter(Boolean).join(' · ');
     label.append(message);
   }
   const controls = document.createElement('div');
@@ -259,34 +260,84 @@ function render() {
   suggest();
 }
 function setupTee() {
-  const input = tee.querySelector('input');
-  const submit = tee.querySelector('button');
+  const input = tee.querySelector('#TeeMessage');
+  const quantity = tee.elements.quantity;
+  const submit = tee.querySelector('[type=submit]');
   const editKey = new URLSearchParams(location.search).get('edit');
   const item = cart.items.find(entry => entry.key === editKey && String(entry.variant_id) === tee.dataset.variant);
-  if (editKey && !item) return report('This design has changed. Please reopen it from your cart.');
-  const show = () => { document.querySelector('[data-caption]').textContent = input.value.trim(); };
-  input.oninput = show;
+  const gallery = document.querySelector('.tee-gallery');
+  const stage = gallery.querySelector('.tee-stage');
+  const photo = stage.querySelector('.lm-tee-photo');
+  const model = stage.querySelector(':scope > img');
+  const views = [...gallery.querySelectorAll('.tee-thumbs button')];
+  function showView(view) {
+    stage.dataset.view = view;
+    model.hidden = view !== 'model';
+    photo.hidden = !model.hidden;
+    for (const el of views) el.setAttribute('aria-pressed', String(el.dataset.view === view));
+  }
+  for (const el of views) el.onclick = () => showView(el.dataset.view);
+  let touch;
+  stage.addEventListener('touchstart', e => { touch = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+  stage.addEventListener('touchend', e => {
+    if (!touch || e.touches.length) return;
+    const dx = e.changedTouches[0].clientX - touch.clientX;
+    const dy = e.changedTouches[0].clientY - touch.clientY;
+    if (Math.abs(dx) < Math.max(45, Math.abs(dy))) return;
+    const index = views.findIndex(el => el.dataset.view === stage.dataset.view);
+    showView(views[(index + views.length - Math.sign(dx)) % views.length].dataset.view);
+  });
+  function enlarge(view) {
+    const image = view === 'model' ? model : photo.querySelector('img');
+    previewDesign({image:image.src, product_title:image.alt, properties:{Message:view === 'model' ? '' : input.value.trim()}}, view);
+  }
+  stage.querySelector('button').onclick = () => enlarge(stage.dataset.view);
+  tee.querySelector('[data-preview-tee]').onclick = () => enlarge('front');
+  const [minus, plus] = tee.querySelectorAll('.tee-stepper button');
+  function sync() {
+    minus.disabled = !(quantity.valueAsNumber > 1);
+    photo.querySelector('[data-caption]').textContent = input.value.trim();
+    tee.querySelector('#TeeCount').textContent = input.value.length + ' / ' + input.maxLength;
+  }
+  minus.onclick = () => { quantity.stepDown(); sync(); };
+  plus.onclick = () => { quantity.stepUp(); sync(); };
+  quantity.oninput = sync;
+  input.oninput = () => { showView('front'); sync(); };
+  if (editKey && !item) {
+    submit.disabled = true;
+    return report('This design has changed. Please reopen it from your cart.');
+  }
   if (item) {
     input.value = item.properties.Message;
-    show();
+    if (item.properties.Size) tee.elements.size.value = item.properties.Size;
+    quantity.value = item.quantity;
     submit.firstChild.textContent = 'Update cart';
     const caption = submit.querySelector('.lm-fill-caption');
-    if (caption) caption.textContent = 'Update cart';
+    if (caption) caption.firstChild.textContent = 'Update cart';
   }
-  submit.disabled = !item && submit.firstChild.textContent === 'Sold out';
+  sync();
+  submit.disabled = !item && tee.dataset.available !== 'true';
   tee.onsubmit = event => {
     event.preventDefault();
+    if (submit.disabled || busy) return;
     perform(async () => {
-      const properties = {...item?.properties, Message:input.value.trim()};
-      if (item) {
-        await request('cart/change', {id:item.key, quantity:item.quantity, properties});
-      } else {
-        await request('cart/add', {items:[{id: Number(tee.dataset.variant), quantity:1, properties}]});
+      const properties = {...item?.properties, Message:input.value.trim(), Size:tee.elements.size.value};
+      const count = quantity.valueAsNumber;
+      submit.disabled = true;
+      try {
+        if (item) {
+          await request('cart/change', {id:item.key, quantity:count, properties});
+        } else {
+          await request('cart/add', {items:[{id:Number(tee.dataset.variant), quantity:count, properties}]});
+        }
+        location.assign(root + 'cart');
+      } finally {
+        submit.disabled = false;
       }
-      location.assign(root + 'cart');
     });
   };
 }
+
 render();
 if (window.Shopify || page || tee) perform(async () => {
   await refresh();
@@ -304,7 +355,9 @@ if (page || tee) {
     heading.focus({preventScroll: true});
     picks.scrollIntoView();
   }
-  cards.slice(5).forEach(card => { card.hidden = true; });
+  const recommendations = tee ? cards.filter(card => card.querySelector('a').pathname !== location.pathname) : cards;
+  const initial = recommendations.slice(0, 5);
+  cards.forEach(card => card.hidden = !initial.includes(card));
   document.querySelectorAll('[data-view-group]').forEach(link => {
     link.addEventListener('click', () => {
       const matches = cards.filter(card => card.dataset.productCategory === link.dataset.viewGroup);
