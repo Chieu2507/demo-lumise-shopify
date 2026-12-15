@@ -197,7 +197,7 @@ function render() {
   if (!state.recent.length) find('#CartHistory').textContent = 'Products you open will appear here.';
   find('details').hidden = review;
   const reviewButton = find('[data-review]');
-  reviewButton.firstChild.textContent = review ? 'Back to cart' : 'Review order →';
+  reviewButton.firstChild.textContent = review ? 'Back to cart' : 'Checkout →';
   const caption = reviewButton.querySelector('.lm-fill-caption');
   if (caption) caption.textContent = reviewButton.firstChild.textContent;
   find('footer p').textContent = review ? 'Order preview only. No order has been placed.' : 'Demo cart · No payment will be taken.';
