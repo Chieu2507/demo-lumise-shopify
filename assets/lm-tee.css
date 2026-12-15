@@ -112,7 +112,7 @@
 .tee-upload label:focus-within { outline:2px solid var(--lm-accent); outline-offset:2px; }
 .tee-upload b, .tee-upload small { display:block; }
 .tee-upload b { font-weight:600; }
-.tee-upload small { font:400 13px/1.4 var(--lm-font); letter-spacing:0; color:var(--lm-muted); margin-top:3px; }
+.tee-upload small { text-wrap:balance; font:400 13px/1.4 var(--lm-font); letter-spacing:0; color:var(--lm-muted); margin-top:3px; }
 .tee-upload img { object-fit:cover; border-radius:9px; flex:none; }
 .tee-upload button, .tee-upload svg { flex:none; color:var(--lm-accent); }
 .tee-upload button { min-height:44px; font-size:14px; }
