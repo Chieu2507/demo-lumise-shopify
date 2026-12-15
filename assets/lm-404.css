@@ -12,10 +12,9 @@ html { overflow-x: clip; }
   font: 600 clamp(76px, 10vw, 148px)/1 var(--lm-display-font);
 }
 .lm-missing-number img {
-  width: 1.06em;
+  width: auto;
   height: 1em;
-  object-fit: cover;
-  object-position: left;
+  object-fit: contain;
 }
 .lm-missing .lm-catalog-banner h1 { font-size: clamp(32px, 3.6vw, 60px); }
 .lm-missing .lm-catalog-banner p { text-wrap: balance; }
