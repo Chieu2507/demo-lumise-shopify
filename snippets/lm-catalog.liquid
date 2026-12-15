@@ -35,7 +35,15 @@
     </div>
   </div>
   <button type="button" class="lm-search-reset" hidden></button>
-  <ul class="lm-featured-grid" role="list">{% render 'lm-catalog-cards' %}</ul>
+  <ul id="CatalogGrid" class="lm-featured-grid" role="list">{% render 'lm-catalog-cards' %}</ul>
+  <div class="lm-catalog-more" hidden>
+    <p aria-live="polite" aria-atomic="true"></p>
+    <progress aria-label="Products shown"></progress>
+    <button class="lm-button lm-button--secondary lm-button--outline" type="button" aria-controls="CatalogGrid">
+      Load more
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#chevron-down"/></svg>
+    </button>
+  </div>
 </section>
 
 <section class="lm-shell lm-catalog-extra" aria-labelledby="CatalogBlog">

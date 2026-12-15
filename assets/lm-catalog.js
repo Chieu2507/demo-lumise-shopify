@@ -17,20 +17,47 @@ const orders = {
   title: (a, b) => a.title.localeCompare(b.title, 'en')
 };
 
+const more = catalog.querySelector('.lm-catalog-more');
+const loadMore = more.querySelector('button');
+const progress = more.querySelector('progress');
+const pageSize = 10;
+let limit = pageSize;
+let results = products;
+
+function showPage() {
+  const shown = Math.min(limit, results.length);
+  const visible = new Set(results.slice(0, shown));
+  for (const card of products) card.hidden = !visible.has(card);
+  more.hidden = results.length <= pageSize;
+  loadMore.hidden = shown === results.length;
+  progress.max = results.length || 1;
+  progress.value = shown;
+  more.querySelector('p').textContent = `Showing ${shown} of ${results.length} products`;
+}
+loadMore.addEventListener('click', () => {
+  const firstNew = results[limit];
+  limit += pageSize;
+  showPage();
+  firstNew?.querySelector('a').focus({ preventScroll: true });
+});
+
 function reorder() {
   const ordered = [...details];
   if (orders[sort.value]) ordered.sort(orders[sort.value]);
   grid.append(...ordered.map(item => item.card));
+  const selected = new Set(results);
+  results = ordered.map(item => item.card).filter(card => selected.has(card));
+  showPage();
 }
 function filter(category, matches, query) {
   for (const button of filters) button.setAttribute('aria-pressed', button.dataset.featuredFilter === category);
   reset.hidden = !matches;
   reset.textContent = matches ? 'Clear search “' + query + '” ×' : '';
-  let count = 0;
-  for (const card of products) {
-    card.hidden = matches ? !matches.includes(card) : category !== 'all' && card.dataset.productCategory !== category;
-    if (!card.hidden) count++;
-  }
+  limit = pageSize;
+  results = Array.from(grid.children).filter(card =>
+    matches ? matches.includes(card) : category === 'all' || card.dataset.productCategory === category);
+  showPage();
+  const count = results.length;
   catalog.querySelector('[role=status]').textContent = count + (count === 1 ? ' product' : ' products');
 }
 filters.forEach(button => button.addEventListener('click', () => filter(button.dataset.featuredFilter)));

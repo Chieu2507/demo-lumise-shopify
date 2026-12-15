@@ -47,6 +47,27 @@
   font: inherit;
 }
 .lm-catalog .lm-featured-grid { margin-top: 16px; }
+.lm-catalog-more:not([hidden]) {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: clamp(28px, 3vw, 48px);
+}
+.lm-catalog-more p { margin: 0; font-size: 14px; color: var(--lm-muted); }
+.lm-catalog-more progress {
+  appearance: none;
+  width: 200px;
+  height: 3px;
+  background: var(--lm-border);
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.lm-catalog-more progress::-webkit-progress-bar { background: var(--lm-border); }
+.lm-catalog-more progress::-webkit-progress-value { background: var(--lm-accent); }
+.lm-catalog-more progress::-moz-progress-bar { background: var(--lm-accent); }
+.lm-catalog-more button { margin-top: 8px; min-width: 172px; }
+.lm-catalog-more button[hidden] { display: none; }
 .lm-catalog .lm-featured-filters { gap: 8px; }
 @media (max-width: 960px) {
   .lm-catalog-sort { width: 100%; }
