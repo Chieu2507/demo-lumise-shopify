@@ -1,12 +1,41 @@
-{% if request.page_type == 'collection' and collection.handle == 'all' and template.suffix == blank %}
+{%- liquid
+  assign path = request.path | remove_first: routes.root_url | prepend: '/' | replace: '//', '/'
+  assign parts = path | split: '/'
+  assign redirect_catalog = false
+  if request.page_type == 'blog' or request.page_type == 'article' or request.page_type == 'list-collections' or parts[1] == 'blogs'
+    unless request.design_mode
+      assign redirect_catalog = true
+    endunless
+  endif
+-%}
+{% if redirect_catalog %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All products | Lumise</title>
+    <link rel="canonical" href="{{ request.origin }}{{ routes.all_products_collection_url }}">
+    <script>window.location.replace({{ routes.all_products_collection_url | json }});</script>
+    <noscript><meta http-equiv="refresh" content="0;url={{ routes.all_products_collection_url }}"></noscript>
+    {{ content_for_header }}
+  </head>
+  <body><a href="{{ routes.all_products_collection_url }}">Explore products</a></body>
+</html>
+{% elsif request.page_type == '404' or request.page_type == 'collection' and collection.handle == 'all' and template.suffix == blank %}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
+    {% if request.page_type == '404' %}
+      <title>Page not found | Lumise</title>
+      <meta name="robots" content="noindex">
+    {% else %}
     <meta name="description" content="Let shoppers personalize products with text, photos, and templates using Lumise.">
     <title>All products | Lumise</title>
+    {% endif %}
     <link rel="icon" href="{{ 'lumise-mascot-favicon.png' | asset_url }}">
     <link rel="stylesheet" href="{{ 'lm-web-fonts.css' | asset_url }}">
     <link rel="stylesheet" href="{{ 'lm-web-lumise-system.css' | asset_url }}">
@@ -24,7 +53,12 @@
     <script src="{{ 'lm-web-lumise-entrance.js' | asset_url }}" defer></script>
     <link rel="canonical" href="{{ canonical_url }}">
     {{ 'lm-catalog.css' | asset_url | stylesheet_tag }}
-    <script type="module" src="{{ 'lm-catalog.js' | asset_url }}"></script>
+    {% if request.page_type == '404' %}
+      {{ 'lm-404.css' | asset_url | stylesheet_tag }}
+      <script type="module" src="{{ 'lm-404.js' | asset_url }}"></script>
+    {% else %}
+      <script type="module" src="{{ 'lm-catalog.js' | asset_url }}"></script>
+    {% endif %}
     {{ content_for_header }}
   </head>
   <body class="lumise-home lm-scheme lm-scheme--scheme-lumise-cloud" id="top" data-homepage-rebuild>

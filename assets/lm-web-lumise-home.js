@@ -179,7 +179,7 @@ for (const group of groups) {
   group.addEventListener('click', () => showCollection(group));
 }
 for (const link of navigation.querySelectorAll('[data-view-group]')) {
-  link.addEventListener('click', () => document.querySelector('[data-featured-filter="' + link.dataset.viewGroup + '"]').click());
+  link.addEventListener('click', () => document.querySelector('[data-featured-filter="' + link.dataset.viewGroup + '"]')?.click());
 }
 
 let closeTimer;

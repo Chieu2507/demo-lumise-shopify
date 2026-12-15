@@ -132,7 +132,7 @@
     <header class="lm-storefront-header">
       <div class="lm-storefront-main">
         <div class="lm-shell lm-storefront-header-row">
-        <a class="lm-storefront-logo" href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#top" aria-label="Lumise home" data-vi-label="Trang chủ Lumise">
+        <a class="lm-storefront-logo" href="{% if request.page_type != 'index' %}{{ routes.root_url }}{% endif %}#top" aria-label="Lumise home" data-vi-label="Trang chủ Lumise">
           <img src="{{ 'lumise-logo-light.webp' | asset_url }}" width="480" height="149" alt="Lumise">
         </a>
         <nav class="lm-storefront-nav" aria-label="Main navigation" data-vi-label="Điều hướng chính">
@@ -147,15 +147,15 @@
                     <button type="button" data-collection="drinkware" aria-pressed="false"><img width="640" height="480" src="{{ 'lm-web-lumise-collection-mug-small.webp' | asset_url }}" alt="">Drinkware</button>
                     <button type="button" data-collection="accessories" aria-pressed="false"><img width="640" height="480" src="{{ 'lm-web-lumise-collection-bag-small.webp' | asset_url }}" alt="">Gifts &amp; accessories</button>
                   </div>
-                  <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#how-it-works"><span class="lm-menu-label">How it works</span></a>
-                  <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#what-you-can-make"><span class="lm-menu-label">Free Christmas designs</span></a>
+                  <a href="{% if request.page_type != 'index' %}{{ routes.root_url }}{% endif %}#how-it-works"><span class="lm-menu-label">How it works</span></a>
+                  <a href="{% if request.page_type != 'index' %}{{ routes.root_url }}{% endif %}#what-you-can-make"><span class="lm-menu-label">Free Christmas designs</span></a>
                   <a href="{{ routes.all_products_collection_url }}">View all products <span aria-hidden="true">→</span></a>
                 </div>
                 <div class="lm-mega-center">
                   <div class="lm-mega-heading"><span>Featured products</span><a href="#live-demos" data-view-group="apparel">All apparel →</a></div>
                   <div class="lm-mega-items"></div>
                 </div>
-                <a class="lm-mega-promo" href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#try-product-options">
+                <a class="lm-mega-promo" href="{% if request.page_type != 'index' %}{{ routes.root_url }}{% endif %}#try-product-options">
                   <img width="1939" height="811" src="{{ 'lm-web-lumise-design-desk.webp' | asset_url }}" alt="">
                   <span>Make it yours<br><small>Try Custom Studio &nbsp; →</small></span>
                 </a>
@@ -171,7 +171,7 @@
                 <li><a class="lm-storefront-link" href="https://demo.lumise.com/showcase/mug/" data-vi="Cốc"><span class="lm-menu-label">Mugs</span></a></li>
                 <li><a class="lm-storefront-link" href="https://demo.lumise.com/woocommerce/product/phone-case/" data-vi="Ốp điện thoại"><span class="lm-menu-label">Phone cases</span></a></li>
                 <li><a class="lm-storefront-link" href="https://demo.lumise.com/woocommerce/product-category/card/" data-vi="Thiệp và ấn phẩm"><span class="lm-menu-label">Cards &amp; prints</span></a></li>
-                <li><a class="lm-storefront-link" href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#product-categories" data-vi="Tất cả danh mục"><span class="lm-menu-label">All categories</span></a></li>
+                <li><a class="lm-storefront-link" href="{% if request.page_type != 'index' %}{{ routes.root_url }}{% endif %}#product-categories" data-vi="Tất cả danh mục"><span class="lm-menu-label">All categories</span></a></li>
               </ul>
             </div>
           </details>
@@ -190,7 +190,7 @@
       </div>
       </div>
       <nav class="lm-storefront-mobile" aria-label="Mobile navigation" data-vi-label="Điều hướng di động">
-        <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#top">
+        <a href="{% if request.page_type != 'index' %}{{ routes.root_url }}{% endif %}#top">
           <svg aria-hidden="true" viewBox="0 0 24 24"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#home"/></svg>
           <span data-vi="Trang chủ">Home</span>
         </a>
@@ -220,9 +220,9 @@
         <div data-panel="demos" hidden>
           <button type="button" data-back>Live Demos</button>
           <div class="lm-menu-promos">
-            <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#try-product-options"><img width="640" height="800" src="{{ 'lm-web-lumise-collection-tee-small.webp' | asset_url }}" alt="" loading="lazy"><span>Try Custom Studio</span></a>
-            <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#what-you-can-make"><img width="2000" height="1130" src="{{ 'lm-web-banner_xmas.webp' | asset_url }}" alt="" loading="lazy"><span>Free Christmas designs</span></a>
-            <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#how-it-works"><img width="640" height="480" src="{{ 'lm-web-lumise-collection-mug-small.webp' | asset_url }}" alt="" loading="lazy"><span>How it works</span></a>
+            <a href="{% if request.page_type != 'index' %}{{ routes.root_url }}{% endif %}#try-product-options"><img width="640" height="800" src="{{ 'lm-web-lumise-collection-tee-small.webp' | asset_url }}" alt="" loading="lazy"><span>Try Custom Studio</span></a>
+            <a href="{% if request.page_type != 'index' %}{{ routes.root_url }}{% endif %}#what-you-can-make"><img width="2000" height="1130" src="{{ 'lm-web-banner_xmas.webp' | asset_url }}" alt="" loading="lazy"><span>Free Christmas designs</span></a>
+            <a href="{% if request.page_type != 'index' %}{{ routes.root_url }}{% endif %}#how-it-works"><img width="640" height="480" src="{{ 'lm-web-lumise-collection-mug-small.webp' | asset_url }}" alt="" loading="lazy"><span>How it works</span></a>
             <a href="{{ routes.all_products_collection_url }}"><img width="640" height="480" src="{{ 'lm-web-lumise-collection-bag-small.webp' | asset_url }}" alt="" loading="lazy"><span>View all products</span></a>
           </div>
         </div>
@@ -276,10 +276,10 @@
           </div>
           <h3>Info</h3>
           <div class="lm-search-links">
-            <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#how-it-works">How it works</a>
-            <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#try-product-options">Custom Studio</a>
-            <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#what-you-can-make">Free Christmas designs</a>
-            <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#faqs">FAQs</a>
+            <a href="{% if request.page_type != 'index' %}{{ routes.root_url }}{% endif %}#how-it-works">How it works</a>
+            <a href="{% if request.page_type != 'index' %}{{ routes.root_url }}{% endif %}#try-product-options">Custom Studio</a>
+            <a href="{% if request.page_type != 'index' %}{{ routes.root_url }}{% endif %}#what-you-can-make">Free Christmas designs</a>
+            <a href="{% if request.page_type != 'index' %}{{ routes.root_url }}{% endif %}#faqs">FAQs</a>
             <a href="https://lumise.com/contact/">Contact support</a>
           </div>
         </div>

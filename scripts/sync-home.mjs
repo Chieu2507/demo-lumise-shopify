@@ -36,7 +36,7 @@ function share(name, pattern) {
   const fragment = html.match(pattern)?.[0];
   if (!fragment) throw Error('Missing storefront fragment: ' + name);
   const markup = fragment.replace(/href="#(top|how-it-works|what-you-can-make|product-categories|try-product-options|faqs)"/g,
-    'href="{% if request.page_type == \'collection\' %}{{ routes.root_url }}{% endif %}#$1"');
+    'href="{% if request.page_type != \'index\' %}{{ routes.root_url }}{% endif %}#$1"');
   writeFileSync('snippets/' + name + '.liquid', '{% doc %}Generated from prototype/index.html by scripts/sync-home.mjs.{% enddoc %}\n' + markup.trimEnd() + '\n');
   html = html.replace(fragment, "{% render '" + name + "' %}");
 }
