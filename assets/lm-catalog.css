@@ -218,3 +218,17 @@
   .lm-results-intro input { padding-inline: 10px 0; }
   .lm-results-intro button { padding-inline: 18px; }
 }
+.lm-results-empty:not([hidden]) ~ #CatalogGrid { display: none; }
+.lm-results-picks h2 { margin: 0 0 var(--lm-section-heading-space); }
+@media (max-width: 760px) {
+  .lm-results-empty { padding-block: 28px 40px; }
+  .lm-results-picks .lm-featured-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(70vw, 270px);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-block: 4px;
+  }
+  .lm-results-picks li { scroll-snap-align: start; }
+}

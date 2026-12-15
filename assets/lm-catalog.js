@@ -1,7 +1,7 @@
 import { setupSearch } from './lm-web-lumise-search.js?v=search-page-1';
 
 const catalog = document.querySelector('.lm-catalog');
-const grid = catalog.querySelector('.lm-featured-grid');
+const grid = catalog.querySelector('#CatalogGrid');
 const products = Array.from(grid.children);
 const filters = [...catalog.querySelectorAll('[data-featured-filter]')];
 const sort = catalog.querySelector('select');
@@ -54,6 +54,14 @@ function reorder() {
   results = ordered.map(item => item.card).filter(card => selected.has(card));
   showPage();
 }
+function copyCard(product) {
+  const card = product.cloneNode(true);
+  card.removeAttribute('data-product-category');
+  card.removeAttribute('data-lm-reveal-waiting');
+  card.hidden = false;
+  return card;
+}
+
 function filter(category) {
   for (const button of filters) button.setAttribute('aria-pressed', button.dataset.featuredFilter === category);
   limit = pageSize;
@@ -61,6 +69,12 @@ function filter(category) {
     matching.has(card) && (category === 'all' || card.dataset.productCategory === category));
   if (empty) {
     empty.hidden = results.length > 0;
+    const picks = catalog.querySelector('.lm-results-picks');
+    picks.hidden = empty.hidden;
+    if (!picks.hidden) {
+      const suggestions = products.filter(card => category === 'all' || card.dataset.productCategory === category);
+      picks.querySelector('ul').replaceChildren(...suggestions.slice(0, 5).map(copyCard));
+    }
     empty.querySelector('p').textContent = matching.size
       ? 'Try another category or select All to see every match.'
       : 'Try a different keyword or browse all product demos.';
@@ -86,13 +100,7 @@ function refreshRecent() {
   } catch { history = []; }
   const urls = [...new Set(Array.isArray(history) ? history : [])]
     .filter(url => cardsByUrl.has(url)).slice(0, 5);
-  const items = urls.map(url => {
-    const card = cardsByUrl.get(url).cloneNode(true);
-    card.removeAttribute('data-product-category');
-    card.removeAttribute('data-lm-reveal-waiting');
-    card.hidden = false;
-    return card;
-  });
+  const items = urls.map(url => copyCard(cardsByUrl.get(url)));
   recentGrid.replaceChildren(...items);
   recentSection.hidden = !items.length;
 }

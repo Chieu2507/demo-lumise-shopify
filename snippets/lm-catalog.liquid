@@ -53,6 +53,10 @@
       <p>Try a different keyword or browse all product demos.</p>
       <a class="lm-button lm-button--secondary lm-button--outline" href="{{ routes.all_products_collection_url }}">Explore products</a>
     </div>
+    <section class="lm-results-picks" aria-labelledby="SearchPicks" hidden>
+      <h2 class="lm-section-title" id="SearchPicks">You may <span class="lm-title-accent">also like</span></h2>
+      <ul class="lm-featured-grid" role="list"></ul>
+    </section>
   {% endif %}
   <ul id="CatalogGrid" class="lm-featured-grid" role="list">
     {% render 'lm-catalog-cards' %}
