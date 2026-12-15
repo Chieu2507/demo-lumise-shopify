@@ -319,7 +319,8 @@ function setupTee() {
   const model = stage.querySelector(':scope > img');
   const uploader = tee.querySelector('.tee-upload');
   const picker = uploader.querySelector('input');
-  const remove = uploader.querySelector('button');
+  const remove = uploader.querySelector('[data-remove-pet]');
+  const sample = uploader.querySelector('[data-sample]');
   const thumb = uploader.querySelector('img');
   const hint = uploader.querySelector('small');
   const originalHint = hint.textContent;
@@ -331,6 +332,7 @@ function setupTee() {
     const src = localPhoto || savedPhoto;
     setPet(photo, src);
     thumb.hidden = remove.hidden = !src;
+    sample.hidden = !!src;
     uploader.querySelector('svg').toggleAttribute('hidden', !!src);
     uploader.querySelector('b').textContent = src ? 'Change photo' : 'Upload a pet photo';
     hint.textContent = src ? 'Center crop · Check preview' : originalHint;
@@ -345,9 +347,25 @@ function setupTee() {
     showView('front');
     displayPhoto();
   }
-  picker.onchange = async () => {
+  picker.onchange = () => {
     const next = picker.files[0];
     picker.value = '';
+    selectPet(next);
+  };
+  sample.onclick = async () => {
+    sample.disabled = picker.disabled = submit.disabled = true;
+    try {
+      const result = await fetch(sample.dataset.sample);
+      if (!result.ok) throw Error();
+      await selectPet(await result.blob());
+    } catch {
+      report('Sample unavailable. Try uploading a photo.');
+    } finally {
+      sample.disabled = picker.disabled = false;
+      submit.disabled = !item && tee.dataset.available !== 'true';
+    }
+  };
+  async function selectPet(next) {
     if (!next) return;
     const current = ++version;
     report('');
@@ -366,7 +384,7 @@ function setupTee() {
     } finally {
       if (version === current) submit.disabled = !item && tee.dataset.available !== 'true';
     }
-  };
+  }
   remove.onclick = () => {
     version++;
     replacePhoto(null, '');
@@ -423,7 +441,7 @@ function setupTee() {
   tee.querySelector('.tee-custom').oninput = () => { showView('front'); sync(); };
   document.fonts.ready.then(sync);
   if (editKey && !item) {
-    picker.disabled = remove.disabled = submit.disabled = true;
+    sample.disabled = picker.disabled = remove.disabled = submit.disabled = true;
     return report('This design has changed. Please reopen it from your cart.');
   }
   if (item) {
@@ -446,7 +464,7 @@ function setupTee() {
       delete properties['Pet photo'];
       if (savedPhoto) properties['Pet photo'] = savedPhoto;
       const count = quantity.valueAsNumber;
-      picker.disabled = remove.disabled = submit.disabled = true;
+      sample.disabled = picker.disabled = remove.disabled = submit.disabled = true;
       tee.setAttribute('aria-busy', 'true');
       try {
         if (file) {
@@ -464,7 +482,7 @@ function setupTee() {
         location.assign(root + 'cart');
       } finally {
         tee.removeAttribute('aria-busy');
-        picker.disabled = remove.disabled = submit.disabled = false;
+        sample.disabled = picker.disabled = remove.disabled = submit.disabled = false;
       }
     });
   };

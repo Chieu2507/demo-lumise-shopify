@@ -55,7 +55,8 @@
           <span><b>Upload a pet photo</b><small id="TeePhotoHint">JPG, PNG or WebP · Up to 5 MB</small></span>
           <input type="file" id="TeePet" accept="image/jpeg,image/png,image/webp" aria-describedby="TeePhotoHint">
         </label>
-        <button type="button" hidden>Remove</button>
+        <button type="button" data-sample="{{ 'lm-web-featured-products-catalog-buddy-sticker.webp' | asset_url }}">Try sample</button>
+        <button type="button" data-remove-pet hidden>Remove</button>
       </div>
       <label for="TeeMessage">Your message</label>
       <div class="tee-input">
