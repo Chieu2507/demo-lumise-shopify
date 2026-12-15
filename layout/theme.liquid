@@ -3,8 +3,12 @@
   if request.page_type == 'search' and template.suffix == blank
     assign demo_search = true
   endif
+  assign demo_product = false
+  if request.page_type == 'product' and product.handle == 'personalized-t-shirt' and template.suffix == blank
+    assign demo_product = true
+  endif
   assign demo_cart = false
-  if request.page_type == 'cart' and cart.item_count == 0 and template.suffix == blank
+  if request.page_type == 'cart' and template.suffix == blank
     assign demo_cart = true
   endif
   assign redirect_catalog = false
@@ -28,14 +32,16 @@
   </head>
   <body><a href="{{ routes.all_products_collection_url }}">Explore products</a></body>
 </html>
-{% elsif demo_search or demo_cart or request.page_type == '404' or request.page_type == 'collection' and collection.handle == 'all' and template.suffix == blank %}
+{% elsif demo_product or demo_search or demo_cart or request.page_type == '404' or request.page_type == 'collection' and collection.handle == 'all' and template.suffix == blank %}
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
-    {% if demo_search %}
+    {% if demo_product %}
+      <title>{{ product.title | escape }} | Lumise</title>
+    {% elsif demo_search %}
       <title>Search{% if search.terms != blank %} for {{ search.terms | escape }}{% endif %} | Lumise</title>
       <meta name="robots" content="noindex">
     {% elsif demo_cart %}
@@ -74,7 +80,9 @@
     <script src="{{ 'lm-web-lumise-entrance.js' | asset_url }}" defer></script>
     <link rel="canonical" href="{{ canonical_url }}">
     {{ 'lm-catalog.css' | asset_url | stylesheet_tag }}
-    {% if demo_cart %}
+    {% if demo_product %}
+      {{ 'lm-tee.css' | asset_url | stylesheet_tag }}
+    {% elsif demo_cart %}
       {{ 'lm-cart-page.css' | asset_url | stylesheet_tag }}
     {% elsif request.page_type == '404' %}
       {{ 'lm-404.css' | asset_url | stylesheet_tag }}
@@ -87,7 +95,9 @@
   <body class="lumise-home lm-scheme lm-scheme--scheme-lumise-cloud" id="top" data-homepage-rebuild>
     {% render 'lm-site-header' %}
     <main id="MainContent" tabindex="-1">
-      {% if demo_search %}
+      {% if demo_product %}
+        {% render 'lm-tee', product: product %}
+      {% elsif demo_search %}
         {% render 'lm-catalog', search_page: true %}
       {% elsif demo_cart %}
         {% render 'lm-cart-page' %}

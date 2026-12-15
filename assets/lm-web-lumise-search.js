@@ -1,5 +1,6 @@
 import { setupDrawer } from './lm-web-lumise-drawer.js?v=69474bdb6a74';
 const aliases = {
+  'personalized-t-shirt': 't-shirts tshirt tshirts tees áo thun áo phông',
   tshirt: 't-shirts tshirts tees áo thun áo phông',
   cup: 'mugs cups cốc ly',
   'everyday-cotton-tote': 'tote bags túi vải',

@@ -4,8 +4,8 @@ const dialog = document.querySelector('#LumiseCart');
 setupDrawer(dialog);
 const find = selector => dialog.querySelector(selector);
 const tabs = [...dialog.querySelectorAll('[role=tab]')];
-const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-const price = cents => money.format(cents / 100);
+const root = window.Shopify?.routes?.root || '/';
+const price = (cents, currency = cart.currency) => new Intl.NumberFormat('en-US', {style:'currency', currency}).format(cents / 100);
 const catalog = new Map();
 const storageKey = 'lumise.demo.cart.v1';
 const note = find('textarea');
@@ -15,7 +15,11 @@ const pageLines = page?.querySelector('[data-page-lines]');
 const extras = document.querySelector('[data-cart-extras]')?.content;
 const productSelector = '.lm-featured-product[data-product-category]';
 let suggestion = 0;
-let review = false;
+let cart = {items: [], item_count: 0, total_price: 0, currency: 'USD'};
+const tee = document.querySelector('[data-tee]');
+const checkout = [...document.querySelectorAll('[data-checkout]')];
+let busy = false;
+let noteDirty = false;
 
 function button(label, action, name = label) {
   const el = document.createElement('button');
@@ -35,46 +39,77 @@ for (const item of [...document.querySelectorAll(productSelector), ...extras?.qu
   catalog.set(id, { name, cents: Math.round(Number(amount[1]) * 100), image: item.querySelector('img') });
 }
 
-function load() {
-  let saved;
-  try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch { /* Session only. */ }
-  const quantities = new Map();
-  for (const id of catalog.keys()) {
-    const qty = saved?.items?.[id];
-    if (Number.isInteger(qty) && qty > 0 && qty <= 99) quantities.set(id, qty);
-  }
-  const recent = Array.isArray(saved?.recent) ? saved.recent.filter(id => catalog.has(id)) : [];
-  note.value = typeof saved?.note === 'string' ? saved.note : '';
-  return { quantities, recent };
+function readHistory() {
+  try { return JSON.parse(localStorage.getItem(storageKey)) || {}; } catch { return {}; }
 }
-let state = load();
-function save() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify({items: Object.fromEntries(state.quantities), recent: state.recent, note: note.value}));
-  } catch { /* Keep the in-memory cart available. */ }
-}
-window.addEventListener('storage', event => {
-  if (event.key === storageKey) { state = load(); render(); }
-});
-note.addEventListener('input', () => {
-  if (pageNote) pageNote.value = note.value;
-  save();
-});
-pageNote?.addEventListener('input', () => {
-  note.value = pageNote.value;
-  save();
-});
-window.addEventListener('pageshow', event => {
-  if (event.persisted) { state = load(); render(); }
-});
 function remember(id) {
-  state.recent = [id, ...state.recent.filter(url => url !== id)].slice(0, 8);
-  save();
+  const saved = readHistory();
+  const recent = Array.isArray(saved.recent) ? saved.recent : [];
+  saved.recent = [id, ...recent.filter(url => url !== id)].slice(0, 8);
+  try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch { /* Storage unavailable. */ }
 }
 document.addEventListener('click', event => {
   const id = event.target.closest('a')?.href;
   if (catalog.has(id)) remember(id);
 }, true);
+
+async function request(path, body) {
+  const response = await fetch(root + path + '.js', body ? {
+    method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body)
+  } : {cache: 'no-store'});
+  const data = await response.json();
+  if (!response.ok || data.errors) throw new Error(data.description || data.message || 'Cart unavailable');
+  return data;
+}
+function report(message) {
+  const host = dialog.open ? find('#CartItems') : tee || page || find('#CartItems');
+  let alert = host.querySelector('[role=alert]');
+  if (!alert && message) {
+    alert = document.createElement('p');
+    alert.setAttribute('role','alert');
+    host.prepend(alert);
+  }
+  if (alert) alert.textContent = message;
+}
+async function perform(action) {
+  if (busy) return;
+  busy = true;
+  checkout.forEach(el => el.disabled = true);
+  report('');
+  try { await action(); }
+  catch (error) { report(error.message || 'Please refresh the page and try again.'); }
+  finally {
+    busy = false;
+    checkout.forEach(el => el.disabled = !cart.item_count);
+  }
+}
+async function refresh() {
+  cart = await request('cart');
+  if (!noteDirty) note.value = cart.note || '';
+  render();
+}
+let noteTimer;
+async function saveNote() {
+  clearTimeout(noteTimer);
+  if (!noteDirty) return;
+  const value = note.value;
+  await request('cart/update', {note:value});
+  noteDirty = note.value !== value;
+}
+for (const field of [note, pageNote].filter(Boolean)) {
+  field.oninput = () => {
+    note.value = field.value;
+    if (pageNote) pageNote.value = field.value;
+    noteDirty = true;
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => perform(saveNote), 600);
+  };
+}
+for (const el of checkout) el.onclick = () => perform(async () => {
+  await saveNote();
+  location.assign(root + 'checkout');
+});
+window.addEventListener('pageshow', event => { if (event.persisted) perform(refresh); });
 
 function selectTab(tab) {
   for (const button of tabs) {
@@ -91,9 +126,9 @@ tabs.forEach((tab, index) => {
     tabs[1-index].focus();
   };
 });
-function openCart(preview = false) {
+function openCart() {
   document.querySelectorAll('.lm-storefront-header details[open]').forEach(menu => menu.open = false);
-  review = preview;
+  perform(refresh);
   selectTab(tabs[0]);
   render();
   dialog.showModal();
@@ -109,65 +144,80 @@ for (const group of document.querySelectorAll('.lm-mega-side [data-collection]')
   find('[data-cart-collections]').append(link);
 }
 
-function change(id, delta) {
-  const qty = Math.min(99, (state.quantities.get(id) || 0) + delta);
-  if (qty > 0) state.quantities.set(id, qty);
-  else state.quantities.delete(id);
-  if (!state.quantities.size) { note.value = ''; review = false; }
-  if (delta > 0) remember(id);
-  else save();
-  render();
+function previewDesign(item) {
+  const modal = document.createElement('dialog');
+  modal.className = 'lm-design-preview';
+  modal.setAttribute('aria-label','Preview design');
+  const frame = document.createElement('div');
+  frame.className = 'lm-tee-photo';
+  const img = new Image();
+  img.src = item.image;
+  img.alt = item.product_title;
+  const caption = document.createElement('span');
+  caption.textContent = item.properties.Message;
+  frame.append(img, caption);
+  modal.append(frame, button('×', () => modal.close(), 'Close preview'));
+  modal.onclose = () => modal.remove();
+  modal.onclick = e => { if (e.target === modal) modal.close(); };
+  document.body.append(modal);
+  modal.showModal();
 }
 
-function line(id, qty, onPage = false) {
-  const { name, image, cents } = catalog.get(id);
+function line(id, item, onPage = false) {
   const row = document.createElement('div');
   row.className = 'lm-cart-line';
   const product = document.createElement('a');
   product.href = id;
-  const preview = [...document.querySelectorAll('.lm-mega-items a')].find(card => card.href === id);
-  const photo = (preview || image.parentElement).querySelector('img').cloneNode();
+  const name = item ? item.title : catalog.get(id).name;
+  const photo = new Image();
+  photo.alt = '';
+  photo.src = item ? item.image || '' : catalog.get(id).image.src;
   const label = document.createElement('span');
   const cost = document.createElement('small');
-  cost.textContent = price(cents);
+  cost.textContent = item ? price(item.final_price) : price(catalog.get(id).cents, 'USD');
   label.append(name, cost);
   product.append(photo, label);
   row.append(product);
-  if (!qty) {
-    row.append(button('+ Add', () => {
-      change(id, 1);
-      selectTab(tabs[0]);
-      review = false;
-      tabs[0].focus();
-    }, 'Add ' + name + ' to cart'));
-  } else if (review && !onPage) {
-    const quantity = document.createElement('span');
-    quantity.textContent = 'Qty: ' + qty;
-    row.append(quantity);
-  } else {
-    const controls = document.createElement('div');
-    controls.className = 'lm-qty';
-    const adjust = delta => {
-      change(id, delta);
-      const list = onPage ? pageLines : find('[data-lines]');
-      const replacement = [...list.children].find(el => el.querySelector('a').href === id);
-      const target = replacement?.querySelectorAll('button')[delta < 0 ? 0 : 1];
-      const fallback = onPage ? page.querySelector('h1') : tabs[0];
-      (target && !target.disabled ? target : replacement?.querySelector('button:enabled') || fallback).focus({preventScroll:true});
-    };
-    const minus = button('−', () => adjust(-1), 'Decrease ' + name);
-    const plus = button('+', () => adjust(1), 'Increase ' + name);
-    minus.disabled = qty === 1;
-    plus.disabled = qty === 99;
-    controls.append(minus, String(qty), plus, button('Remove', () => adjust(-qty), 'Remove ' + name));
-    row.append(controls);
+  if (!item) return row;
+  row.dataset.key = item.key;
+  if (item.handle === 'personalized-t-shirt' && item.properties?.Message) {
+    const info = document.createElement('div');
+    info.className = 'lm-cart-design';
+    const actions = document.createElement('div');
+    const edit = document.createElement('a');
+    const url = new URL(id, location.origin);
+    url.searchParams.set('edit', item.key);
+    edit.href = url.href;
+    edit.textContent = 'Edit design';
+    actions.append(edit, button('Preview design', () => previewDesign(item)));
+    info.append(product, actions);
+    row.replaceChildren(info);
+    const message = document.createElement('small');
+    message.textContent = item.properties.Message;
+    label.append(message);
   }
+  const controls = document.createElement('div');
+  controls.className = 'lm-qty';
+  const adjust = quantity => perform(async () => {
+    cart = await request('cart/change', {id:item.key, quantity});
+    render();
+    const list = onPage ? pageLines : find('[data-lines]');
+    const replacement = [...list.children].find(el => el.dataset.key === item.key);
+    const target = replacement?.querySelectorAll('.lm-qty button')[quantity < item.quantity ? 0 : 1];
+    const fallback = onPage ? page.querySelector('h1') : tabs[0];
+    (target && !target.disabled ? target : replacement?.querySelector('.lm-qty button:enabled') || fallback).focus({preventScroll:true});
+  });
+  const minus = button('−', () => adjust(item.quantity - 1), 'Decrease ' + name);
+  const plus = button('+', () => adjust(item.quantity + 1), 'Increase ' + name);
+  minus.disabled = item.quantity === 1;
+  controls.append(minus, String(item.quantity), plus, button('Remove', () => adjust(0), 'Remove ' + name));
+  row.append(controls);
   return row;
 }
 
 function suggest() {
-  const options = [...catalog.keys()].filter(id => !state.quantities.has(id));
-  find('.lm-cart-related').hidden = !options.length || review;
+  const options = [...catalog.keys()].filter(id => !cart.items.some(item => new URL(id).pathname === new URL(item.url, location.origin).pathname));
+  find('.lm-cart-related').hidden = !options.length;
   if (!options.length) return;
   suggestion = (suggestion + options.length) % options.length;
   find('[data-prev]').disabled = find('[data-next]').disabled = options.length < 2;
@@ -177,9 +227,10 @@ find('[data-prev]').onclick = () => { suggestion--; suggest(); };
 find('[data-next]').onclick = () => { suggestion++; suggest(); };
 
 function render() {
-  const entries = [...state.quantities];
-  const count = entries.reduce((sum,[,qty]) => sum + qty, 0);
-  const total = entries.reduce((sum,[id,qty]) => sum + catalog.get(id).cents * qty, 0);
+  const {items:entries, item_count:count, total_price:total} = cart;
+  const history = readHistory().recent;
+  const recent = Array.isArray(history) ? history.filter(id => catalog.has(id)) : [];
+  document.querySelectorAll('.lm-shipping').forEach(el => el.hidden = cart.currency !== 'USD');
   document.querySelectorAll('[data-cart-count]').forEach(badge => {
     badge.hidden = !count;
     badge.textContent = count;
@@ -188,23 +239,17 @@ function render() {
   find('sup').textContent = count || '';
   find('.lm-cart-empty').hidden = !!count;
   find('.lm-cart-content').hidden = !count;
-  find('[data-lines]').replaceChildren(...entries.map(([id,qty]) => line(id,qty)));
+  find('[data-lines]').replaceChildren(...entries.map(item => line(item.url,item)));
   find('[data-total]').textContent = price(total);
   find('[role=status]').textContent = count + ' items, subtotal ' + price(total);
   find('.lm-shipping p').textContent = total >= 4000 ? 'You qualify for free shipping.' : 'Add ' + price(4000-total) + ' more for free shipping.';
   find('progress').value = Math.min(total, 4000);
-  find('#CartHistory').replaceChildren(...state.recent.map(id => line(id)));
-  if (!state.recent.length) find('#CartHistory').textContent = 'Products you open will appear here.';
-  find('details').hidden = review;
-  const reviewButton = find('[data-review]');
-  reviewButton.firstChild.textContent = review ? 'Back to cart' : 'Checkout →';
-  const caption = reviewButton.querySelector('.lm-fill-caption');
-  if (caption) caption.textContent = reviewButton.firstChild.textContent;
-  find('footer p').textContent = review ? 'Order preview only. No order has been placed.' : 'Demo cart · No payment will be taken.';
+  find('#CartHistory').replaceChildren(...recent.map(id => line(id)));
+  if (!recent.length) find('#CartHistory').textContent = 'Products you open will appear here.';
   if (page) {
     page.querySelector('[data-empty]').hidden = !!count;
     page.querySelector('.lm-basket-body').hidden = !count;
-    pageLines.replaceChildren(...entries.map(([id, qty]) => line(id, qty, true)));
+    pageLines.replaceChildren(...entries.map(item => line(item.url, item, true)));
     pageNote.value = note.value;
     page.querySelector('.lm-shipping p').textContent = find('.lm-shipping p').textContent;
     page.querySelector('progress').value = find('progress').value;
@@ -213,17 +258,43 @@ function render() {
   }
   suggest();
 }
-find('[data-review]').onclick = () => {
-  review = !review;
-  render();
-  find('.lm-cart-scroll').scrollTop = 0;
-};
+function setupTee() {
+  const input = tee.querySelector('input');
+  const submit = tee.querySelector('button');
+  const editKey = new URLSearchParams(location.search).get('edit');
+  const item = cart.items.find(entry => entry.key === editKey && String(entry.variant_id) === tee.dataset.variant);
+  if (editKey && !item) return report('This design has changed. Please reopen it from your cart.');
+  const show = () => { document.querySelector('[data-caption]').textContent = input.value.trim(); };
+  input.oninput = show;
+  if (item) {
+    input.value = item.properties.Message;
+    show();
+    submit.firstChild.textContent = 'Update cart';
+    const caption = submit.querySelector('.lm-fill-caption');
+    if (caption) caption.textContent = 'Update cart';
+  }
+  submit.disabled = !item && submit.firstChild.textContent === 'Sold out';
+  tee.onsubmit = event => {
+    event.preventDefault();
+    perform(async () => {
+      const properties = {...item?.properties, Message:input.value.trim()};
+      if (item) {
+        await request('cart/change', {id:item.key, quantity:item.quantity, properties});
+      } else {
+        await request('cart/add', {items:[{id: Number(tee.dataset.variant), quantity:1, properties}]});
+      }
+      location.assign(root + 'cart');
+    });
+  };
+}
 render();
+if (window.Shopify || page || tee) perform(async () => {
+  await refresh();
+  if (tee) setupTee();
+});
 
-if (page) {
-  page.querySelector('aside button').onclick = () => openCart(true);
-  dialog.querySelectorAll('.lm-view-cart').forEach(link => link.hidden = true);
-  const picks = document.querySelector('.lm-basket-picks');
+if (page || tee) {
+  const picks = document.querySelector('.lm-basket-picks, .lm-tee + section');
   const cards = [...picks.querySelectorAll(productSelector)];
   const heading = picks.querySelector('h2');
   function display(matches, title) {

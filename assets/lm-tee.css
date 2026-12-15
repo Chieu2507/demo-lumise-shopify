@@ -1,0 +1,9 @@
+.lm-tee { display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(24px,6vw,100px); align-items:center; padding-block:32px 64px; }
+.lm-tee form { display:grid; gap:18px; max-width:520px; }
+.lm-tee form a { color:var(--lm-accent); text-decoration:none; }
+.lm-tee form p { color:var(--lm-muted); margin:0; }
+.lm-tee [role=alert]:empty { display:none; }
+.lm-tee form strong { font-size:22px; }
+.lm-tee form input { font:inherit; padding:14px 18px; border:1px solid var(--lm-border); border-radius:12px; width:100%; margin-top:-10px; }
+.lm-tee + section li:first-child, .lm-tee + section li:nth-child(n+6) { display:none; }
+@media(max-width:749px) { .lm-tee { grid-template-columns:1fr; padding-block:12px 48px; } }

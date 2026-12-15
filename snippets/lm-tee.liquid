@@ -1,0 +1,21 @@
+{% assign variant = product.selected_or_first_available_variant %}
+<section class="lm-shell lm-tee" aria-labelledby="TeeTitle">
+  <div class="lm-tee-photo">
+    {{ product.featured_image | image_url: width: 1000 | image_tag: loading: 'eager', alt: product.title }}
+    <span data-caption></span>
+  </div>
+  <form data-tee data-variant="{{ variant.id }}">
+    <a href="{{ routes.all_products_collection_url }}">← All products</a>
+    <h1 class="lm-section-title" id="TeeTitle">{{ product.title | escape }}</h1>
+    <strong>{{ variant.price | money_with_currency }}</strong>
+    <p>Add a short message below the portrait of Otis. See how it looks as you type.</p>
+    <label for="TeeMessage">Your message</label>
+    <input id="TeeMessage" required maxlength="16" pattern=".*\S.*" placeholder="Best friends" autocomplete="off">
+    <p role="alert"></p>
+    <button type="submit" class="lm-button lm-button--primary" disabled>{% if variant.available %}Add to cart{% else %}Sold out{% endif %}</button>
+  </form>
+</section>
+<section class="lm-shell lm-featured lm-catalog-extra" id="live-demos">
+  <h2 class="lm-section-title">More to <span class="lm-title-accent">personalize</span></h2>
+  <ul class="lm-featured-grid" role="list">{% render 'lm-catalog-cards' %}{% render 'lm-catalog-extras' %}</ul>
+</section>
