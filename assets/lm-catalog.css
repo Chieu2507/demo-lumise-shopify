@@ -79,8 +79,11 @@
 .lm-catalog-extra .lm-featured-grid { margin-top: 0; }
 .lm-post-grid {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: var(--lm-grid-gap);
+}
+@media (max-width: 1199px) {
+  .lm-post-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 .lm-post-grid a { display: block; color: var(--lm-text); text-decoration: none; }
 .lm-post-grid a > div { border-radius: var(--lm-radius-media); overflow: hidden; background: var(--lm-surface); }
