@@ -75,3 +75,10 @@
 .lm-tee [data-ink="White"], .lm-design-preview [data-ink="White"] { --tee-ink:white; }
 :is(.lm-tee,.lm-design-preview) span[data-lettering="Classic"] { font-family:Georgia,serif; font-style:italic; }
 :is(.lm-tee,.lm-design-preview) span[data-lettering="Bold"] { font-family:Impact,'Arial Black',sans-serif; font-weight:900; text-transform:uppercase; }
+.lm-pet-thumb { flex:none; position:relative; }
+.lm-cart-line .lm-pet-thumb > img:first-child { height:auto; aspect-ratio:1; display:block; }
+.lm-tee-photo img.lm-pet-print, .lm-cart-line .lm-pet-thumb img.lm-pet-print {
+  position:absolute; inset:29% auto auto 34%; display:block; width:32%; height:32%; object-fit:cover;
+  border-radius:7%; box-sizing:border-box; background:#ede3cd; border:0.45cqw solid #ede3cd;
+}
+.lm-cart-line .lm-pet-thumb img.lm-pet-print { border-width:1px; }

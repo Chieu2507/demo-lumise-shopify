@@ -105,3 +105,16 @@
 .lm-design-preview[data-view=detail] { overflow:hidden; }
 .lm-design-preview[data-view=detail] .lm-tee-photo { transform:scale(2.65); transform-origin:50% 46%; }
 .lm-tee + section .lm-featured-grid > [hidden] { display:none; }
+.tee-upload { display:flex; align-items:center; padding:0 14px; gap:8px; border-radius:12px; background:white; border:1px dashed #88b8b2; margin-bottom:14px; }
+.tee-upload:focus-within, .tee-upload:hover { border-color:var(--lm-accent); background:#effbf8; }
+.tee-upload label { display:flex; align-items:center; position:relative; gap:12px; padding:12px 0; flex:1; min-width:0; }
+.tee-upload input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.tee-upload label:focus-within { outline:2px solid var(--lm-accent); outline-offset:2px; }
+.tee-upload b, .tee-upload small { display:block; }
+.tee-upload b { font-weight:600; }
+.tee-upload small { font:400 13px/1.4 var(--lm-font); letter-spacing:0; color:var(--lm-muted); margin-top:3px; }
+.tee-upload img { object-fit:cover; border-radius:9px; flex:none; }
+.tee-upload button, .tee-upload svg { flex:none; color:var(--lm-accent); }
+.tee-upload button { min-height:44px; font-size:14px; }
+.tee-upload [hidden] { display:none; }
+.lm-tee [aria-busy=true] .tee-buy button { cursor:wait; }
