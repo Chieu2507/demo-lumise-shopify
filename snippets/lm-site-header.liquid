@@ -1,0 +1,334 @@
+{% doc %}Generated from prototype/index.html by scripts/sync-home.mjs.{% enddoc %}
+<a href="#MainContent" class="lm-skip">Skip to content</a>
+    <header class="announcement-bar" role="region" aria-label="Announcements" data-lm-scheme="night">
+      <div class="announcement-bar__inner">
+
+        <!-- Left: Social Icons -->
+        <ul class="announcement-socials" aria-label="Social media">
+          <li>
+            <a href="#facebook" class="announcement-socials__link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.7v3.2h2.8V21h3z" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="#instagram" class="announcement-socials__link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.8 3h8.4A4.8 4.8 0 0 1 21 7.8v8.4a4.8 4.8 0 0 1-4.8 4.8H7.8A4.8 4.8 0 0 1 3 16.2V7.8A4.8 4.8 0 0 1 7.8 3zm0 1.8A3 3 0 0 0 4.8 7.8v8.4a3 3 0 0 0 3 3h8.4a3 3 0 0 0 3-3V7.8a3 3 0 0 0-3-3H7.8zm4.2 3.1a4.1 4.1 0 1 1 0 8.2 4.1 4.1 0 0 1 0-8.2zm0 1.8a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6zm4.4-2.4a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="#tiktok" class="announcement-socials__link" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16.6 3c.4 1.8 1.5 3.1 3.4 3.5v2.7c-1.3 0-2.5-.4-3.4-1v6.4a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v2.8a3 3 0 1 0 2.1 2.8V3h2.7z" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="#youtube" class="announcement-socials__link" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21.6 7.2a2.9 2.9 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Center: Announcement Carousel -->
+        <div class="announcement-carousel" data-announcement-carousel>
+          <button type="button" class="announcement-carousel__arrow announcement-carousel__arrow--prev" aria-label="Previous announcement" data-announcement-prev>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4M10 18l-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div class="announcement-carousel__viewport" aria-live="polite">
+            <div class="announcement-slide is-active" data-announcement-slide>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M1 3h15v13H1z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 8h4l3 3v5h-7V8z" />
+                <circle cx="5.5" cy="18.5" r="2.5" />
+                <circle cx="18.5" cy="18.5" r="2.5" />
+              </svg>
+              <span>Free shipping over $40</span>
+            </div>
+
+            <a href="#live-demos" class="announcement-slide" data-announcement-slide>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8L20 10.7l-5.2 3.8 2 6.1L12 16.9l-4.8 3.7 2-6.1L4 10.7l6.1-1.9L12 3z" />
+              </svg>
+              <span>Explore live demos</span>
+            </a>
+          </div>
+
+          <button type="button" class="announcement-carousel__arrow announcement-carousel__arrow--next" aria-label="Next announcement" data-announcement-next>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M14 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right: Localization Popovers -->
+        <div class="localization-group">
+          <!-- Language -->
+          <details class="localization-item" data-localization data-lumise-menu name="lumise-localization">
+            <summary class="localization-trigger" aria-haspopup="menu" aria-controls="LumiseLanguageMenu" aria-label="Language">
+              <svg class="localization-trigger__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+              </svg>
+              <span data-localization-label>English</span>
+              <svg class="localization-trigger__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+              </svg>
+            </summary>
+
+            <ul class="localization-popover" id="LumiseLanguageMenu" role="menu" aria-label="Language">
+              <li role="none">
+                <button type="button" class="localization-option is-selected" role="menuitemradio" aria-checked="true" data-value="English"><span class="lm-menu-label">English</span></button>
+              </li>
+              <li role="none">
+                <button type="button" class="localization-option" role="menuitemradio" aria-checked="false" data-value="Deutsch"><span class="lm-menu-label">Deutsch</span></button>
+              </li>
+              <li role="none">
+                <button type="button" class="localization-option" role="menuitemradio" aria-checked="false" data-value="Français"><span class="lm-menu-label">Français</span></button>
+              </li>
+            </ul>
+          </details>
+
+          <!-- Country / Currency -->
+          <details class="localization-item" data-localization data-lumise-menu name="lumise-localization">
+            <summary class="localization-trigger" aria-haspopup="menu" aria-controls="LumiseCountryMenu" aria-label="Country and currency">
+              <svg class="localization-trigger__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <ellipse cx="9" cy="7" rx="5" ry="2.5" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v5c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 12v5c0 1.4 2.2 2.5 5 2.5 1.3 0 2.5-.2 3.3-.6" />
+                <ellipse cx="16.5" cy="14" rx="4.5" ry="2.2" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14v4c0 1.2 2 2.2 4.5 2.2s4.5-1 4.5-2.2v-4" />
+              </svg>
+              <span data-localization-label>United States (USD $)</span>
+              <svg class="localization-trigger__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" />
+              </svg>
+            </summary>
+
+            <ul class="localization-popover" id="LumiseCountryMenu" role="menu" aria-label="Country and currency">
+              <li role="none">
+                <button type="button" class="localization-option is-selected" role="menuitemradio" aria-checked="true" data-value="United States (USD $)"><span class="lm-menu-label">United States (USD $)</span></button>
+              </li>
+              <li role="none">
+                <button type="button" class="localization-option" role="menuitemradio" aria-checked="false" data-value="European Union (EUR €)"><span class="lm-menu-label">European Union (EUR €)</span></button>
+              </li>
+              <li role="none">
+                <button type="button" class="localization-option" role="menuitemradio" aria-checked="false" data-value="United Kingdom (GBP £)"><span class="lm-menu-label">United Kingdom (GBP £)</span></button>
+              </li>
+            </ul>
+          </details>
+        </div>
+
+      </div>
+    </header>
+    <header class="lm-storefront-header">
+      <div class="lm-storefront-main">
+        <div class="lm-shell lm-storefront-header-row">
+        <a class="lm-storefront-logo" href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#top" aria-label="Lumise home" data-vi-label="Trang chủ Lumise">
+          <img src="{{ 'lumise-logo-light.webp' | asset_url }}" width="480" height="149" alt="Lumise">
+        </a>
+        <nav class="lm-storefront-nav" aria-label="Main navigation" data-vi-label="Điều hướng chính">
+          <details class="lm-storefront-demo lm-mega" data-lumise-demos>
+            <summary><span data-vi="Demo trực tiếp">Live Demos</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#chevron-down"/></svg></summary>
+            <div class="lm-nav-panel">
+              <div class="lm-shell lm-mega-grid">
+                <div class="lm-mega-side">
+                  <strong>Collections</strong>
+                  <div role="group" aria-label="Product collections">
+                    <button type="button" data-collection="apparel" aria-pressed="true"><img width="640" height="800" src="{{ 'lm-web-lumise-collection-tee-small.webp' | asset_url }}" alt="">Apparel</button>
+                    <button type="button" data-collection="drinkware" aria-pressed="false"><img width="640" height="480" src="{{ 'lm-web-lumise-collection-mug-small.webp' | asset_url }}" alt="">Drinkware</button>
+                    <button type="button" data-collection="accessories" aria-pressed="false"><img width="640" height="480" src="{{ 'lm-web-lumise-collection-bag-small.webp' | asset_url }}" alt="">Gifts &amp; accessories</button>
+                  </div>
+                  <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#how-it-works"><span class="lm-menu-label">How it works</span></a>
+                  <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#what-you-can-make"><span class="lm-menu-label">Free Christmas designs</span></a>
+                  <a href="{{ routes.all_products_collection_url }}">View all products <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="lm-mega-center">
+                  <div class="lm-mega-heading"><span>Featured products</span><a href="#live-demos" data-view-group="apparel">All apparel →</a></div>
+                  <div class="lm-mega-items"></div>
+                </div>
+                <a class="lm-mega-promo" href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#try-product-options">
+                  <img width="1939" height="811" src="{{ 'lm-web-lumise-design-desk.webp' | asset_url }}" alt="">
+                  <span>Make it yours<br><small>Try Custom Studio &nbsp; →</small></span>
+                </a>
+              </div>
+            </div>
+          </details>
+          <details class="lm-storefront-demo lm-submenu" data-lumise-demos>
+            <summary><span data-vi="Danh mục">Categories</span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#chevron-down"/></svg></summary>
+            <div class="lm-nav-panel">
+              <ul>
+                <li><a class="lm-storefront-link" href="https://demo.lumise.com/showcase/t-shirts/" data-vi="Áo thun"><span class="lm-menu-label">T-shirts</span></a></li>
+                <li><a class="lm-storefront-link" href="https://demo.lumise.com/showcase/bag/" data-vi="Túi"><span class="lm-menu-label">Bags</span></a></li>
+                <li><a class="lm-storefront-link" href="https://demo.lumise.com/showcase/mug/" data-vi="Cốc"><span class="lm-menu-label">Mugs</span></a></li>
+                <li><a class="lm-storefront-link" href="https://demo.lumise.com/woocommerce/product/phone-case/" data-vi="Ốp điện thoại"><span class="lm-menu-label">Phone cases</span></a></li>
+                <li><a class="lm-storefront-link" href="https://demo.lumise.com/woocommerce/product-category/card/" data-vi="Thiệp và ấn phẩm"><span class="lm-menu-label">Cards &amp; prints</span></a></li>
+                <li><a class="lm-storefront-link" href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#product-categories" data-vi="Tất cả danh mục"><span class="lm-menu-label">All categories</span></a></li>
+              </ul>
+            </div>
+          </details>
+          <a class="lm-storefront-link" href="https://lumise.com/docs/product-personalizer/" data-vi="Tài liệu">Docs</a>
+          <a class="lm-storefront-link" href="https://lumise.com/changelog/product-personalizer/#shopify" data-vi="Nhật ký cập nhật">Changelog</a>
+          <a class="lm-storefront-link" href="https://lumise.com/pricing/" data-vi="Bảng giá">Pricing</a>
+        </nav>
+        <div class="lm-storefront-actions">
+          <button type="button" class="lm-storefront-tool lm-storefront-search" data-open-search aria-haspopup="dialog" aria-controls="LumiseSearch" aria-label="Search" data-vi-label="Tìm kiếm"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#magnifying-glass"/></svg></button>
+          <a class="lm-storefront-tool" href="https://demo.lumise.com/woocommerce/my-account/" aria-label="Login" data-vi-label="Đăng nhập"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#user"/></svg></a>
+          <button class="lm-storefront-tool" type="button" data-open-cart aria-haspopup="dialog" aria-controls="LumiseCart" aria-label="Cart"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#shopping-cart"/></svg><span data-cart-count hidden></span></button>
+          <a class="lm-button lm-button--primary lm-button--accent lm-storefront-install" href="https://apps.shopify.com/lumise-personalizer">
+            <span data-vi="Cài trên Shopify">Install on Shopify</span> <svg aria-hidden="true" viewBox="0 0 24 24"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#arrow-right"/></svg>
+          </a>
+        </div>
+      </div>
+      </div>
+      <nav class="lm-storefront-mobile" aria-label="Mobile navigation" data-vi-label="Điều hướng di động">
+        <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#top">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#home"/></svg>
+          <span data-vi="Trang chủ">Home</span>
+        </a>
+        <button type="button" class="lm-mobile-menu" aria-haspopup="dialog" aria-controls="LumiseMenu">
+            <svg aria-hidden="true" class="lm-storefront-menu-icon" viewBox="0 0 24 24"><path d="M3.75 6.75h16.5"/><path d="M3.75 12h16.5"/><path d="M3.75 17.25h16.5"/></svg>
+            <span data-vi="Menu">Menu</span>
+        </button>
+        <button type="button" class="lm-mobile-search" data-open-search aria-haspopup="dialog" aria-controls="LumiseSearch" aria-label="Search" data-vi-label="Tìm kiếm"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#magnifying-glass"/></svg><span data-vi="Tìm kiếm">Search</span></button>
+        <a href="{{ routes.all_products_collection_url }}">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#squares-2x2"/></svg>
+          <span data-vi="Demo">Demos</span>
+        </a>
+        <button class="lm-mobile-cart" type="button" data-open-cart aria-haspopup="dialog" aria-controls="LumiseCart" aria-label="Cart"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#shopping-cart"/></svg><span>Cart</span><span data-cart-count hidden></span></button>
+      </nav>
+    </header>
+
+    <dialog id="LumiseMenu" class="lm-drawer lm-menu-sheet" aria-label="Menu">
+      <header><button type="button" data-drawer-close aria-label="Close menu">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button></header>
+      <nav aria-label="Mobile menu">
+        <div data-panel="main">
+          <button type="button" data-next="demos">Live Demos</button>
+          <button type="button" data-next="categories">Categories</button>
+          <a href="https://lumise.com/contact/">Support</a>
+        </div>
+        <div data-panel="demos" hidden>
+          <button type="button" data-back>Live Demos</button>
+          <div class="lm-menu-promos">
+            <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#try-product-options"><img width="640" height="800" src="{{ 'lm-web-lumise-collection-tee-small.webp' | asset_url }}" alt="" loading="lazy"><span>Try Custom Studio</span></a>
+            <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#what-you-can-make"><img width="2000" height="1130" src="{{ 'lm-web-banner_xmas.webp' | asset_url }}" alt="" loading="lazy"><span>Free Christmas designs</span></a>
+            <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#how-it-works"><img width="640" height="480" src="{{ 'lm-web-lumise-collection-mug-small.webp' | asset_url }}" alt="" loading="lazy"><span>How it works</span></a>
+            <a href="{{ routes.all_products_collection_url }}"><img width="640" height="480" src="{{ 'lm-web-lumise-collection-bag-small.webp' | asset_url }}" alt="" loading="lazy"><span>View all products</span></a>
+          </div>
+        </div>
+        <div data-panel="categories" hidden>
+          <button type="button" data-back>Categories</button>
+        </div>
+      </nav>
+      <div class="lm-menu-base">
+        <div class="lm-menu-locales"></div>
+        <div class="lm-menu-account">
+          <a href="https://demo.lumise.com/woocommerce/my-account/"><svg width="16" height="16" aria-hidden="true"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#user"/></svg> Login</a>
+          <a href="https://www.facebook.com/lumisecom" aria-label="Facebook"></a>
+          <a href="https://twitter.com/lumisecom" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2h6.3L22 22h-6.3zM21 2 3 22" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a href="https://www.instagram.com/lumise_com/" aria-label="Instagram"></a>
+          <a href="https://www.youtube.com/@lumisecom" aria-label="YouTube"></a>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="LumiseLocale" class="lm-drawer lm-locale-sheet" aria-labelledby="LumiseLocaleTitle">
+      <header>
+        <h2 class="lm-visually-hidden" id="LumiseLocaleTitle"></h2>
+        <button type="button" data-drawer-close aria-label="Close options">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="lm-locale-options"></div>
+    </dialog>
+    <script type="module" src="{{ 'lm-web-lumise-mobile-menu.js' | asset_url }}"></script>
+
+    <dialog id="LumiseSearch" class="lm-drawer lm-search" aria-labelledby="LumiseSearchTitle">
+      <header>
+        <h2 id="LumiseSearchTitle">Search</h2>
+        <button type="button" data-drawer-close aria-label="Close search">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <form role="search" id="LumiseSearchForm">
+        <label for="LumiseQuickSearch" class="lm-visually-hidden">Search products</label>
+        <input id="LumiseQuickSearch" type="search" placeholder="T-shirts, mugs, tote bags…" autocomplete="off" enterkeyhint="search" autofocus maxlength="80">
+        <button type="button" data-search-clear hidden>Clear</button>
+      </form>
+      <div class="lm-search-body">
+        <div data-search-suggestions>
+          <h3>Popular categories</h3>
+          <div class="lm-search-links">
+            <button type="button">T-shirts</button>
+            <button type="button">Mugs</button>
+            <button type="button">Tote bags</button>
+            <button type="button">Phone cases</button>
+            <button type="button">Cards &amp; prints</button>
+          </div>
+          <h3>Info</h3>
+          <div class="lm-search-links">
+            <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#how-it-works">How it works</a>
+            <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#try-product-options">Custom Studio</a>
+            <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#what-you-can-make">Free Christmas designs</a>
+            <a href="{% if request.page_type == 'collection' %}{{ routes.root_url }}{% endif %}#faqs">FAQs</a>
+            <a href="https://lumise.com/contact/">Contact support</a>
+          </div>
+        </div>
+        <p class="lm-visually-hidden" data-search-status role="status"></p>
+        <section data-search-results hidden>
+          <h3>Products</h3>
+          <div data-search-list></div>
+          <p data-search-empty hidden>No products found. Try a different name or category.</p>
+        </section>
+      </div>
+      <footer hidden><button class="lm-button lm-button--primary" type="submit" form="LumiseSearchForm">See all results <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><use href="{{ 'lm-web-lumise-heroicons.svg' | asset_url }}#arrow-right"/></svg></button></footer>
+    </dialog>
+
+    <dialog id="LumiseCart" class="lm-drawer lm-cart" aria-label="Shopping cart">
+      <header>
+        <div role="tablist" aria-label="Shopping">
+          <button type="button" id="CartTab" role="tab" aria-selected="true" aria-controls="CartItems">Cart<sup></sup></button>
+          <button type="button" id="RecentTab" role="tab" aria-selected="false" aria-controls="CartHistory" tabindex="-1">Recently viewed</button>
+        </div>
+        <button type="button" data-drawer-close aria-label="Close cart">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div id="CartItems" role="tabpanel" aria-labelledby="CartTab">
+        <div class="lm-cart-empty">
+          <h2>Your cart is<br>currently empty.</h2>
+          <p>Not sure where to start?<br>Try these collections.</p>
+          <div data-cart-collections></div>
+        </div>
+        <div class="lm-cart-content" hidden>
+          <div class="lm-cart-scroll">
+            <div class="lm-shipping"><p></p><progress max="4000" aria-label="Free shipping progress"></progress></div>
+            <div data-lines></div>
+            <section class="lm-cart-related">
+              <div><h3>You may also like</h3>
+                <button type="button" data-prev aria-label="Previous suggestion">←</button>
+                <button type="button" data-next aria-label="Next suggestion">→</button>
+              </div>
+              <div data-recommendation></div>
+            </section>
+            <details><summary>Order note</summary><textarea maxlength="500" rows="3" aria-label="Order note" placeholder="Add a note to your order"></textarea></details>
+          </div>
+          <footer>
+            <div><span>Subtotal</span><strong data-total></strong></div>
+            <p>Demo cart · No payment will be taken.</p>
+            <button type="button" class="lm-button lm-button--primary" data-review>Review order →</button>
+          </footer>
+        </div>
+      </div>
+      <div id="CartHistory" role="tabpanel" aria-labelledby="RecentTab" hidden></div>
+      <p class="lm-visually-hidden" role="status"></p>
+    </dialog>

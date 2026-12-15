@@ -1,3 +1,5 @@
+{% if request.page_type == 'collection' and collection.handle == 'all' and template.suffix == blank %}
+{% else %}
 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
 {{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
 
@@ -45,6 +47,7 @@
   </div>
 </div>
 
+{% endif %}
 {% schema %}
 {
   "name": "t:sections.main-collection-banner.name",

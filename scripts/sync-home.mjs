@@ -31,6 +31,20 @@ let html = readFileSync('prototype/index.html','utf8')
     ['gift','gingerbread','tree'].map(k => k + ': "' + url('holiday-' + k + '.svg') + '"').join(', ') + '})[design.holiday]')
   .replace('</head>', '{{ content_for_header }}\n  </head>');
 if (html.includes('./assets/')) throw Error('Unresolved asset');
+// Share navigation, footer and demo inventory between the homepage and /collections/all.
+function share(name, pattern) {
+  const fragment = html.match(pattern)?.[0];
+  if (!fragment) throw Error('Missing storefront fragment: ' + name);
+  const markup = fragment.replace(/href="#(top|how-it-works|what-you-can-make|product-categories|try-product-options|faqs)"/g,
+    'href="{% if request.page_type == \'collection\' %}{{ routes.root_url }}{% endif %}#$1"');
+  writeFileSync('snippets/' + name + '.liquid', '{% doc %}Generated from prototype/index.html by scripts/sync-home.mjs.{% enddoc %}\n' + markup.trimEnd() + '\n');
+  html = html.replace(fragment, "{% render '" + name + "' %}");
+}
+html = html.replaceAll('https://demo.lumise.com/woocommerce/shop/', '{{ routes.all_products_collection_url }}')
+  .replaceAll('href="#live-demos" data-view-group="all"', 'href="{{ routes.all_products_collection_url }}"');
+share('lm-catalog-cards', /<li class="lm-featured-product"[\s\S]*?(?=\s*<\/ul>)/);
+share('lm-site-header', /<a href="#MainContent"[\s\S]*?(?=\s*<main id="MainContent")/);
+share('lm-site-footer', /<footer class="lm-storefront-footer"[\s\S]*?<\/footer>/);
 const main = html.match(/<main id="MainContent"[^>]*>([\s\S]*?)<\/main>/)[1];
 const parts = main.trim().split(/\n      (?=<section )/);
 const names = ['Slideshow','Customer logos','Categories','How it works','Featured products','Holiday designs','Custom studio','Before and after','Testimonials','Install Lumise','FAQs'];

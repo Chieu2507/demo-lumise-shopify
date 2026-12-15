@@ -1,3 +1,6 @@
+{% if request.page_type == 'collection' and collection.handle == 'all' and template.suffix == blank %}
+  {% render 'lm-catalog' %}
+{% else %}
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
@@ -195,6 +198,7 @@
   {%- endif -%}
 </div>
 
+{% endif %}
 {% schema %}
 {
   "name": "t:sections.main-collection-product-grid.name",

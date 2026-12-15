@@ -1,0 +1,39 @@
+{% doc %}All Lumise product demos, using the same cards as Featured Products.{% enddoc %}
+<section class="lm-shell lm-featured lm-catalog" id="live-demos" aria-labelledby="CatalogTitle">
+  <header class="lm-catalog-banner">
+    <div>
+      <nav aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> <span aria-hidden="true">/</span> Live demos</nav>
+      <h1 class="lm-section-title" id="CatalogTitle">All <span class="lm-title-accent">products</span></h1>
+      <p>Pick a product and try your own photo, text or artwork.</p>
+    </div>
+    <div class="lm-catalog-prints" aria-hidden="true">
+      {% for item in (1..3) %}
+        {% case item %}
+          {% when 1 %}{% assign photo = 'lm-web-lumise-collection-bag-small.webp' %}
+          {% when 2 %}{% assign photo = 'lm-web-lumise-collection-tee-small.webp' %}
+          {% when 3 %}{% assign photo = 'lm-web-lumise-collection-mug-small.webp' %}
+        {% endcase %}
+        <img src="{{ photo | asset_url }}" alt="" width="640" height="480" loading="eager">
+      {% endfor %}
+    </div>
+  </header>
+  <div class="lm-catalog-tools" hidden>
+    <div class="lm-featured-filters" role="group" aria-label="Filter products">
+      <button type="button" data-featured-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-featured-filter="apparel" aria-pressed="false">Apparel</button>
+      <button type="button" data-featured-filter="drinkware" aria-pressed="false">Drinkware</button>
+      <button type="button" data-featured-filter="accessories" aria-pressed="false">Gifts &amp; Accessories</button>
+    </div>
+    <div class="lm-catalog-sort">
+      <span role="status"></span>
+      <select aria-label="Sort products">
+        <option value="featured">Featured</option>
+        <option value="low">Price, low to high</option>
+        <option value="high">Price, high to low</option>
+        <option value="title">Name, A–Z</option>
+      </select>
+    </div>
+  </div>
+  <button type="button" class="lm-search-reset" hidden></button>
+  <ul class="lm-featured-grid" role="list">{% render 'lm-catalog-cards' %}</ul>
+</section>

@@ -1,3 +1,39 @@
+{% if request.page_type == 'collection' and collection.handle == 'all' and template.suffix == blank %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Let shoppers personalize products with text, photos, and templates using Lumise.">
+    <title>All products | Lumise</title>
+    <link rel="icon" href="{{ 'lumise-mascot-favicon.png' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'lm-web-fonts.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'lm-web-lumise-system.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'lm-web-lumise-chrome.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'lm-web-lumise-home.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'lm-web-lumise-studio.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'lm-web-lumise-storefront-chrome.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'lm-web-lumise-cart.css' | asset_url }}">
+    <script type="module" src="{{ 'lm-web-lumise-cart.js' | asset_url }}"></script>
+    <link rel="stylesheet" href="{{ 'lm-web-lumise-showcase.css' | asset_url }}">
+    <link rel="stylesheet" href="{{ 'lm-web-lumise-lower-home.css' | asset_url }}">
+    <script type="module" src="{{ 'lm-web-lumise-announcement.js' | asset_url }}"></script>
+    <script type="module" src="{{ 'lm-web-lumise-button-motion.js' | asset_url }}"></script>
+    <script src="{{ 'lm-web-lumise-home.js' | asset_url }}" defer></script>
+    <script src="{{ 'lm-web-lumise-entrance.js' | asset_url }}" defer></script>
+    <link rel="canonical" href="{{ canonical_url }}">
+    {{ 'lm-catalog.css' | asset_url | stylesheet_tag }}
+    <script type="module" src="{{ 'lm-catalog.js' | asset_url }}"></script>
+    {{ content_for_header }}
+  </head>
+  <body class="lumise-home lm-scheme lm-scheme--scheme-lumise-cloud" id="top" data-homepage-rebuild>
+    {% render 'lm-site-header' %}
+    <main id="MainContent" tabindex="-1">{{ content_for_layout }}</main>
+    {% render 'lm-site-footer' %}
+  </body>
+</html>
+{% else %}
 <!doctype html>
 <html class="js" lang="{{ request.locale.iso_code }}">
   <head>
@@ -372,3 +408,5 @@
     {%- endif -%}
   </body>
 </html>
+
+{% endif %}
