@@ -8,7 +8,7 @@
       <nav aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> <span aria-hidden="true">/</span> Search</nav>
       <h1 class="lm-section-title" id="CatalogTitle">Search <span class="lm-title-accent">products</span></h1>
       <form action="{{ routes.search_url }}" method="get" role="search" aria-label="Search catalog">
-        <input aria-label="Search all products" type="search" name="q" maxlength="80" placeholder="T-shirts, mugs, tote bags…" value="{{ search.terms | escape }}">
+        <input aria-label="Search all products" type="text" role="searchbox" inputmode="search" enterkeyhint="search" style="outline: none" name="q" maxlength="80" placeholder="T-shirts, mugs, tote bags…" value="{{ search.terms | escape }}">
         <button class="lm-button lm-button--primary" type="submit">Search</button>
       </form>
     </div>
