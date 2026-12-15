@@ -1,3 +1,4 @@
+html { overflow-x: clip; }
 .lm-missing .lm-catalog-banner {
   flex-direction: column;
   text-align: center;

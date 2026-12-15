@@ -1,8 +1,6 @@
 {%- liquid
-  assign path = request.path | remove_first: routes.root_url | prepend: '/' | replace: '//', '/'
-  assign parts = path | split: '/'
   assign redirect_catalog = false
-  if request.page_type == 'blog' or request.page_type == 'article' or request.page_type == 'list-collections' or parts[1] == 'blogs'
+  if request.page_type == 'blog' or request.page_type == 'article' or request.page_type == 'list-collections'
     unless request.design_mode
       assign redirect_catalog = true
     endunless
@@ -30,6 +28,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
     {% if request.page_type == '404' %}
+      {% unless request.design_mode %}
+        <script>
+          // Shopify can render unknown blog handles without a Liquid request path.
+          const blogPath = {{ routes.root_url | json }}.replace(/\/$/, '') + '/blogs';
+          if (location.pathname === blogPath || location.pathname.startsWith(blogPath + '/')) {
+            location.replace({{ routes.all_products_collection_url | json }});
+          }
+        </script>
+      {% endunless %}
       <title>Page not found | Lumise</title>
       <meta name="robots" content="noindex">
     {% else %}
